@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《自卑与超越》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《自卑与超越》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">📚 本多媒体书含 8 节课 · 9 个互动游戏 · 9 枚成就徽章 · 语音领读 · BGM。前 5 节免费试读，解锁后可读全部章节、玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>自卑与超越</h1>
+    <p>阿尔弗雷德·阿德勒 · 个体心理学</p>
+    <span class="tag">自卑感</span><span class="tag">社会兴趣</span><span class="tag">生活任务</span><span class="tag">教育</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎬 开场 · 语音领读</div>
+  <div class="card">
+    <p>自卑不是缺陷，而是每个人都会有的“不足感”。阿德勒认为，人会用追求优越来补偿自卑；补偿走对了，变成成长，走歪了，变成炫耀、控制与逃避。关键不在于你有没有自卑，而在于你把自卑变成了什么。</p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="自卑与超越"></div>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 自卑从哪里来（免费）</div>
+  <div class="card">
+    <h3>理解 · 不足感是人类的起点</h3>
+    <p><span class="q">阿德勒说，人一出生就处在“依赖他人”的状态。孩子发现自己弱小、不能控制世界，于是产生不足感。这不是病，而是成长的动力来源。</span></p><p><span class="q">真正的问题不是自卑本身，而是你把自卑解释成什么。有人把它当成“我还不够好，所以去学”，有人把它当成“我不如人，所以躲起来”。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="自卑从哪里来"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 不足感来自现实差距<br>② 自卑可以转化为行动<br>③ 解释方式决定方向</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「自卑从哪里来」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 优越情结（免费）</div>
+  <div class="card">
+    <h3>理解 · 越缺什么，越要证明什么</h3>
+    <p><span class="q">当自卑太痛，人可能用优越感遮盖它：贬低别人、炫耀成就、控制关系、追求虚假的完美。阿德勒把这叫“优越情结”。</span></p><p><span class="q">优越情结看起来像自信，底层却是害怕被看见不足。它需要不断的外部证明，一旦没人鼓掌，就会塌陷。</span></p>
+    <div class="imgbox"><img src="art_1.jpg" alt="优越情结"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 优越情结是自卑的伪装<br>② 靠外部证明维持，容易塌陷<br>③ 看见它在保护什么</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「优越情结」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 家庭与童年（免费）</div>
+  <div class="card">
+    <h3>理解 · 出生顺序不是命运，关系才是</h3>
+    <p><span class="q">阿德勒关注家庭互动：被溺爱的孩子容易索取，被忽视的孩子容易退缩，被比较的孩子容易竞争。出生顺序会影响位置感，但不决定命运。</span></p><p><span class="q">关键是孩子有没有学会合作。一个总被拿来比较的孩子，会把世界看成赛场；一个被允许参与的孩子，更容易把世界看成共同体。</span></p>
+    <div class="imgbox"><img src="art_2.jpg" alt="家庭与童年"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 溺爱与忽视会塑造不同策略<br>② 比较会制造竞争型生活风格<br>③ 合作经验是最重要的保护因素</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「家庭与童年」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 社会兴趣（免费）</div>
+  <div class="card">
+    <h3>理解 · 把“我”放回“我们”</h3>
+    <p><span class="q">社会兴趣是阿德勒的核心概念：一个人是否愿意与他人合作、是否感到自己是共同体的一部分。它不是讨好，而是承认彼此依存。</span></p><p><span class="q">社会兴趣高的人，不需要通过压过别人来确认价值。他能在贡献中找到位置，也能在关系中保留自我。</span></p>
+    <div class="imgbox"><img src="art_3.jpg" alt="社会兴趣"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 社会兴趣不是讨好<br>② 贡献感能替代比较<br>③ 合作让人不必独自证明</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「社会兴趣」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 三大生活任务（免费）</div>
+  <div class="card">
+    <h3>理解 · 职业、社群与爱</h3>
+    <p><span class="q">阿德勒把生活分成三个任务：职业、社会关系、亲密关系。一个人如何回应这三件事，构成他的“生活风格”。</span></p><p><span class="q">逃避任何一个任务，都会把压力转移到另外两个。比如用工作逃避亲密，或用关系填补职业挫败。平衡不是平均，而是愿意面对。</span></p>
+    <div class="imgbox"><img src="art_4.jpg" alt="三大生活任务"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 职业、社群、爱是三项基本任务<br>② 逃避会把压力转移<br>③ 愿意面对，才有调整空间</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「三大生活任务」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 6-8 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：错误生活风格、教育与咨询、真正的超越 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 6-8 课完整内容（错误生活风格、教育与咨询、真正的超越）+ 全部 9 个互动游戏 + 全部 9 枚徽章。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+<div class="sec">
+  <div class="sec-t">第 6 课 · 错误的生活风格</div>
+  <div class="card">
+    <h3>理解 · 支配、索取与逃避</h3>
+    <p><span class="q">错误的生活风格常见三种：用控制获得安全，用索取获得关注，用逃避避免失败。它们短期有效，长期会耗尽关系与自我。</span></p><p><span class="q">识别方法：当压力出现时，你第一反应是控制别人、要求别人、还是消失？那个重复出现的反应，就是你的模式。</span></p>
+    <div class="imgbox"><img src="art_5.jpg" alt="错误的生活风格"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 控制、索取、逃避是常见补偿<br>② 短期有效，长期代价高<br>③ 压力下的第一反应暴露模式</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「错误的生活风格」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 教育与咨询</div>
+  <div class="card">
+    <h3>理解 · 鼓励，不是贴标签</h3>
+    <p><span class="q">阿德勒式教育不急着判断“你是谁”，而是问“你正在用什么方式保护自己”。鼓励不是表扬结果，而是看见努力与选择。</span></p><p><span class="q">咨询的目标不是消灭自卑，而是把自卑从“我不行”翻译成“我想要什么、我愿意为它做什么”。</span></p>
+    <div class="imgbox"><img src="art_6.jpg" alt="教育与咨询"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 先理解保护策略，再谈改变<br>② 鼓励过程，不只表扬结果<br>③ 把自卑翻译成行动目标</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「教育与咨询」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 8 课 · 超越自卑</div>
+  <div class="card">
+    <h3>理解 · 接纳局限，然后把脚迈出去</h3>
+    <p><span class="q">超越不是变成完人，而是承认自己有局限，仍然选择向前。阿德勒的“超越”不是压过别人，而是成为更能合作、更有贡献的自己。</span></p><p><span class="q">你不需要等自卑消失才开始。恰恰是带着不足感去做事，才会发现：自卑可以成为方向，而不是枷锁。</span></p>
+    <div class="imgbox"><img src="art_7.jpg" alt="超越自卑"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 接纳局限，不等于放弃成长<br>② 用贡献替代比较<br>③ 行动比“等我变好”更重要</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「超越自卑」</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（9 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（9 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」心灵成长专题。配套阅读：《被讨厌的勇气》《活出生命的意义》《少有人走的路》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.mp3" type="audio/mpeg"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/mpeg"></audio>
+
+<script>
+const SLUG='inferiority';
+const FREE=5;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:"🌑",t:"自卑来源",d:"不足感",qs:[{q:"自卑是什么？",opts:["每个人都有的不足感","一种病","失败者标签"],a:0},{q:"自卑可以？",opts:["转化为成长动力","自动消失","只带来痛苦"],a:0},{q:"关键在？",opts:["如何解释自卑","是否自卑","别人评价"],a:0}]},
+ {ico:"🎭",t:"优越情结",d:"伪装自信",qs:[{q:"优越情结底层？",opts:["害怕被看见不足","真正自信","没有自卑"],a:0},{q:"它需要？",opts:["外部证明","独处","失败"],a:0},{q:"识别它要问？",opts:["在保护什么","赚多少钱","多受欢迎"],a:0}]},
+ {ico:"👨‍👩‍👧",t:"家庭",d:"互动模式",qs:[{q:"出生顺序？",opts:["影响位置感，不决定命运","决定一切","没有影响"],a:0},{q:"比较会制造？",opts:["竞争型生活风格","合作","安全感"],a:0},{q:"最重要的保护？",opts:["合作经验","物质条件","名校"],a:0}]},
+ {ico:"🤝",t:"社会兴趣",d:"共同体",qs:[{q:"社会兴趣是？",opts:["愿意合作与贡献","讨好所有人","没有边界"],a:0},{q:"它替代什么？",opts:["比较与证明","收入","教育"],a:0},{q:"高社会兴趣的人？",opts:["能在贡献中找到位置","必须压过别人","不需要关系"],a:0}]},
+ {ico:"🚪",t:"生活任务",d:"三扇门",qs:[{q:"三大任务？",opts:["职业、社群、爱","赚钱、买房、旅游","学习、考试、排名"],a:0},{q:"逃避一个会？",opts:["把压力转移到别处","没有影响","自动平衡"],a:0},{q:"平衡指？",opts:["愿意面对","平均分配","放弃一项"],a:0}]},
+ {ico:"🌀",t:"错误风格",d:"重复模式",qs:[{q:"常见错误风格？",opts:["控制、索取、逃避","合作、贡献、承担","学习、运动、休息"],a:0},{q:"它们短期？",opts:["有效","无效","有害无益"],a:0},{q:"模式藏在？",opts:["压力下的第一反应","朋友圈","简历"],a:0}]},
+ {ico:"💡",t:"教育",d:"鼓励",qs:[{q:"阿德勒式教育先问？",opts:["你用什么方式保护自己","你考几分","你聪明吗"],a:0},{q:"鼓励应？",opts:["看见努力与选择","只表扬结果","比较排名"],a:0},{q:"咨询目标？",opts:["把自卑翻译成行动","消灭自卑","诊断标签"],a:0}]},
+ {ico:"🌅",t:"超越",d:"带着局限前行",qs:[{q:"超越是？",opts:["接纳局限仍向前","变成完人","压过别人"],a:0},{q:"不需要等？",opts:["自卑消失才开始","有钱","被认可"],a:0},{q:"贡献能替代？",opts:["比较","合作","学习"],a:0}]},
+ {ico:"👑",t:"自卑与超越挑战",d:"终局测验",qs:[{q:"自卑的本质？",opts:["不足感与成长起点","疾病","羞耻"],a:0},{q:"优越情结是？",opts:["自卑的伪装","真正强大","没有代价"],a:0},{q:"家庭最关键？",opts:["合作经验","出生顺序","收入"],a:0},{q:"社会兴趣是？",opts:["共同体与合作","讨好","控制"],a:0},{q:"三大任务？",opts:["职业、社群、爱","房、车、钱","名、利、权"],a:0},{q:"错误风格常见？",opts:["控制、索取、逃避","合作、贡献","学习、休息"],a:0},{q:"教育应先？",opts:["理解保护策略","贴标签","排名"],a:0},{q:"真正的超越？",opts:["带着不完美参与","等完美再开始","超过所有人"],a:0}]}
+];
+const badges=["🌑","🎭","👨‍👩‍👧","🤝","🚪","🌀","💡","🌅","👑"];
+const badgeNames=["自卑观察员","优越情结侦探","家庭解码者","社会兴趣实践者","生活任务行者","模式破译者","鼓励型教育者","超越者","个体心理学入门"];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.mp3';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=8;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+</body>
+</html>

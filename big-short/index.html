@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《大空头》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《大空头》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">📚 本多媒体书含 8 节课 · 9 个互动游戏 · 9 枚成就徽章 · 语音领读 · BGM。前 5 节免费试读，解锁后可读全部章节、玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>大空头</h1>
+    <p>迈克尔·刘易斯 · 金融纪实</p>
+    <span class="tag">次贷危机</span><span class="tag">CDO</span><span class="tag">做空</span><span class="tag">金融监管</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎬 开场 · 语音领读</div>
+  <div class="card">
+    <p>2008 年之前，几乎所有人都相信房价不会全国性下跌。少数几个没有金融背景的局外人，翻开没人愿意读的房贷合同，发现整条证券化链条建立在“房价永远涨”的假设上。他们用信用违约互换做空，在狂欢最响的时候押注崩塌。</p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="大空头"></div>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 房贷的底层（免费）</div>
+  <div class="card">
+    <h3>理解 · 风险被卖给了下一个人</h3>
+    <p><span class="q">2008 年前，美国房贷从“银行自己持有”变成“打包卖给投资者”。放贷员不再关心借款人能不能还清，只关心这笔贷款能不能快速转手。收入证明、首付、还款能力，都被“房价会涨”的信念替代。</span></p><p><span class="q">可调利率贷款先给低月供，几年后利率重置，月供突然跳升。借款人以为自己在买房，实际上签下的是一份对房价持续上涨的看涨期权。房价一停，第一张多米诺骨牌就倒了。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="房贷的底层"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 放贷者的收入来自“卖出去”，不是“收回来”<br>② 低月供只是延迟暴露风险，不是降低风险<br>③ 整条链条建立在房价不会全国下跌的假设上</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「房贷的底层」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 证券化链条（免费）</div>
+  <div class="card">
+    <h3>理解 · 上千笔房贷被切成薄片</h3>
+    <p><span class="q">银行把上千笔房贷集中起来，切成不同层级：优先层先拿现金流，股权层先承担损失。评级机构给优先层贴上 AAA，投资者便把它当成安全资产。</span></p><p><span class="q">问题在于，评级模型把每笔房贷的违约当成相对独立的事件。现实是全国房价同时下跌时，所有贷款一起出问题。相关性被低估，分散化就成了幻觉。</span></p>
+    <div class="imgbox"><img src="art_1.jpg" alt="证券化链条"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① CDO 用分层结构重新分配风险<br>② AAA 来自模型假设，不是来自资产质量<br>③ 全国性下跌会让“独立违约”假设失效</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「证券化链条」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 评级的魔术（免费）</div>
+  <div class="card">
+    <h3>理解 · AAA 是买来的安心</h3>
+    <p><span class="q">评级机构按发行方付费，评级越复杂，费用越高。它们用历史数据回测，却很少真正逐笔审查借款人。竞争压力之下，给高评级成了留住客户的方式。</span></p><p><span class="q">更关键的是，评级把“违约概率”压缩成一个字母。投资者看到 AAA，就不再追问底层资产。字母越简洁，责任越模糊。</span></p>
+    <div class="imgbox"><img src="art_2.jpg" alt="评级的魔术"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 发行方付费会制造评级膨胀<br>② 历史数据无法覆盖全新的全国性风险<br>③ 字母评级让投资者停止追问底层资产</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「评级的魔术」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 做空工具（免费）</div>
+  <div class="card">
+    <h3>理解 · CDS 像保险，却不是保险</h3>
+    <p><span class="q">信用违约互换本质是一份对赌：如果债券不违约，买方持续付保费；如果违约，卖方赔付。它像保险，却不受保险监管，也不需要真正持有被保险的资产。</span></p><p><span class="q">你可以裸买 CDS，等于为邻居的房子买火灾险。房价越危险，保单越值钱。问题是，卖方可能根本没有能力赔付，对手方风险在暗处累积。</span></p>
+    <div class="imgbox"><img src="art_3.jpg" alt="做空工具"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① CDS 把违约风险变成可交易合约<br>② 裸买让投机者也能押注崩盘<br>③ 卖方集中违约时，保单可能变成废纸</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「做空工具」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 巴里（免费）</div>
+  <div class="card">
+    <h3>理解 · 在没人读的脚注里看见裂缝</h3>
+    <p><span class="q">迈克尔·巴里原本是医生，习惯逐页阅读。他发现很多次贷借款人的利率会在两年后大幅重置，而评级模型几乎没有认真处理这个条款。</span></p><p><span class="q">他买 CDS 时，华尔街觉得他在烧钱。投资者质疑、赎回压力、媒体嘲笑接踵而来。他坚持的理由不是预感，而是合同文本：月供会涨，借款人的收入却不会自动涨。</span></p>
+    <div class="imgbox"><img src="art_4.jpg" alt="巴里"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 逐页读合同，比听故事更接近真相<br>② 利率重置是写在条款里的定时炸弹<br>③ 坚持需要证据，不是固执</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「巴里」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 6-8 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：CDS 做空、崩盘时刻、危机余波 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 6-8 课完整内容（CDS 做空、崩盘时刻、危机余波）+ 全部 9 个互动游戏 + 全部 9 枚徽章。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+<div class="sec">
+  <div class="sec-t">第 6 课 · 艾斯曼</div>
+  <div class="card">
+    <h3>理解 · 走到现场，而不是只看模型</h3>
+    <p><span class="q">史蒂夫·艾斯曼从华尔街出发，去佛罗里达、去加州，看那些正在放贷的机构。他发现贷款标准已经失控：没有收入证明也能借，第二套房也能借，月供靠再融资维持。</span></p><p><span class="q">回到纽约，他和评级机构争论：如果房价不涨，这些贷款怎么还得上？对方答不上来。做空不是聪明，而是愿意承认模型之外还有真实的人。</span></p>
+    <div class="imgbox"><img src="art_5.jpg" alt="艾斯曼"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 实地调查能发现模型看不到的激励扭曲<br>② “靠再融资还月供”是不可持续的<br>③ 和评级机构争论，本质是在争假设</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「艾斯曼」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 崩盘</div>
+  <div class="card">
+    <h3>理解 · 音乐停下时，椅子不够了</h3>
+    <p><span class="q">2007 年开始，次贷违约率上升，贝尔斯登倒下，雷曼破产，AIG 被救助。回购市场冻结，货币基金跌破一美元，整个金融系统开始互相不信任。</span></p><p><span class="q">空头赚到了钱，但代价是整个系统承担。 rescue 不是免费的：失业、止赎、税收、代际机会，都被计入账单。做空者看对了方向，却也无法让系统免于受伤。</span></p>
+    <div class="imgbox"><img src="art_6.jpg" alt="崩盘"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 回购市场冻结会让正常企业也借不到钱<br>② 救助切断连锁反应，也制造道德风险<br>③ 空头盈利来自系统错价，不是社会净收益</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「崩盘」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 8 课 · 余波</div>
+  <div class="card">
+    <h3>理解 · 谁被惩罚，谁被拯救</h3>
+    <p><span class="q">危机之后，大银行被救助，部分高管保住奖金，普通家庭失去房子。监管改革提高了资本要求，却也不断被游说稀释。</span></p><p><span class="q">《大空头》留下的不是“如何做空”的秘籍，而是一张检查表：激励是否错位，模型是否假设了不存在的稳定，评级是否独立，杠杆是否透明。</span></p>
+    <div class="imgbox"><img src="art_7.jpg" alt="余波"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 救助银行不等于救助借款人<br>② 监管改革会在博弈中不断变形<br>③ 把危机拆成检查表，才能用于下一次</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「余波」</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（9 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（9 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」金融史专题。配套阅读：《门口的野蛮人》《大而不倒》《拯救华尔街》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.mp3" type="audio/mpeg"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/mpeg"></audio>
+
+<script>
+const SLUG='big-short';
+const FREE=5;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:"🏚️",t:"房贷底层",d:"激励错位",qs:[{q:"放贷员最关心什么？",opts:["贷款能否转手","借款人能否还清","社区是否稳定"],a:0},{q:"低月供的真相？",opts:["利率重置后月供上升","永远不用还","银行送钱"],a:0},{q:"整条链条的核心假设？",opts:["房价不会全国下跌","利率永远为零","人人都有存款"],a:0}]},
+ {ico:"🧩",t:"证券化",d:"风险分层",qs:[{q:"CDO 的优先层？",opts:["先拿现金流、后承担损失","先承担损失","没有风险"],a:0},{q:"评级模型低估了什么？",opts:["全国房价同时下跌的相关性","借款人的年龄","银行的租金"],a:0},{q:"分散化何时失效？",opts:["所有资产同时下跌","利率下降","房价上涨"],a:0}]},
+ {ico:"🔏",t:"评级",d:"AAA 幻觉",qs:[{q:"评级机构由谁付费？",opts:["发行方","纳税人","借款人"],a:0},{q:"AAA 意味着？",opts:["模型给出的高评级","绝对安全","政府担保"],a:0},{q:"字母评级让人？",opts:["停止追问底层资产","更了解贷款","更谨慎"],a:0}]},
+ {ico:"🛡️",t:"CDS",d:"对赌合约",qs:[{q:"CDS 像什么？",opts:["保险但不受保险监管","股票","存款"],a:0},{q:"裸买 CDS 等于？",opts:["为别人的资产买保险","存款","买房"],a:0},{q:"最大隐藏风险？",opts:["对手方可能赔不起","保费太便宜","合约太长"],a:0}]},
+ {ico:"👁️",t:"巴里",d:"读合同的人",qs:[{q:"巴里的优势来自？",opts:["逐页阅读合同","内幕消息","预测房价"],a:0},{q:"他发现什么条款？",opts:["利率会重置","房子会升值","银行会送钱"],a:0},{q:"面对质疑他靠什么？",opts:["合同文本与证据","运气","从众"],a:0}]},
+ {ico:"🔎",t:"艾斯曼",d:"现场调查",qs:[{q:"他去现场看到？",opts:["贷款标准失控","人人按时还款","房价稳定"],a:0},{q:"不可持续的模式？",opts:["靠再融资还月供","全款买房","固定利率"],a:0},{q:"与评级机构争什么？",opts:["房价不涨时怎么还","广告创意","人员工资"],a:0}]},
+ {ico:"📉",t:"崩盘",d:"系统连锁",qs:[{q:"雷曼之后？",opts:["回购市场冻结","一切恢复正常","房价立刻上涨"],a:0},{q:"救助的代价？",opts:["失业、止赎与税收","只损失银行","没有代价"],a:0},{q:"空头赚钱等于？",opts:["系统存在错价","社会净收益","政府补贴"],a:0}]},
+ {ico:"⚖️",t:"余波",d:"谁买单",qs:[{q:"谁被救助？",opts:["大银行","普通借款人","空头"],a:0},{q:"监管改革会？",opts:["被游说稀释","一劳永逸","自动执行"],a:0},{q:"读危机的正确方式？",opts:["形成检查表","学做空秘籍","嘲笑失败者"],a:0}]},
+ {ico:"👑",t:"大空头挑战",d:"终局测验",qs:[{q:"危机的起点？",opts:["房贷激励错位","股市上涨","降息"],a:0},{q:"AAA 的本质？",opts:["模型假设","资产质量","政府信用"],a:0},{q:"CDS 的对手方风险？",opts:["卖方可能赔不起","买方不付保费","合约不存在"],a:0},{q:"巴里靠什么坚持？",opts:["合同条款","内幕","直觉"],a:0},{q:"艾斯曼的方法？",opts:["现场调查","只看报表","听新闻"],a:0},{q:"崩盘的标志？",opts:["雷曼破产与回购冻结","房价上涨","IPO 增多"],a:0},{q:"救助的副作用？",opts:["道德风险","没有副作用","市场更自由"],a:0},{q:"最该带走的工具？",opts:["激励与假设检查表","做空代码","评级字母"],a:0}]}
+];
+const badges=["🏚️","🧩","🔏","🛡️","👁️","🔎","📉","⚖️","👑"];
+const badgeNames=["房贷观察员","证券化拆解者","评级侦探","CDS 守门人","脚注阅读者","现场调查员","崩盘见证者","余波清算人","大空头分析师"];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.mp3';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=8;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《赌金者》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《赌金者》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">📚 本多媒体书含 8 节课 · 9 个互动游戏 · 9 枚成就徽章 · 语音领读 · BGM。前 5 节免费试读，解锁后可读全部章节、玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>赌金者</h1>
+    <p>罗杰·洛温斯坦 · 金融纪实</p>
+    <span class="tag">LTCM</span><span class="tag">杠杆</span><span class="tag">债券套利</span><span class="tag">风险管理</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎬 开场 · 语音领读</div>
+  <div class="card">
+    <p>长期资本管理公司集合了最聪明的人：诺贝尔奖得主、顶级债券交易员、美联储前官员。他们相信市场会回归理性，用小价差加大杠杆，四年里创造惊人收益。1998 年，俄罗斯违约，流动性蒸发，模型失效，一家“不可能失败”的基金走到了崩塌边缘。</p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="赌金者"></div>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 天才集结（免费）</div>
+  <div class="card">
+    <h3>理解 · 最聪明的人走到同一张桌子</h3>
+    <p><span class="q">1994 年，约翰·梅里韦瑟离开所罗门兄弟，带走一批顶级债券交易员。他请来诺贝尔经济学奖得主、美联储前官员、套利专家，组成了华尔街仰望的“梦之队”。</span></p><p><span class="q">基金一开始就强调“市场中性”：不押方向，只赌价格关系会回归正常。听起来像把风险拿掉了，实际上只是把风险换了一种形式。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="天才集结"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 明星团队带来资源，也带来过度自信<br>② 市场中性不等于没有风险<br>③ 策略依赖历史关系继续成立</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「天才集结」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 市场中性（免费）</div>
+  <div class="card">
+    <h3>理解 · 赚的是微小价差的杠杆</h3>
+    <p><span class="q">LTCM 交易美国国债、新兴市场债、股票配对等。单笔价差可能只有几个基点，必须用高杠杆才能做出可观收益。</span></p><p><span class="q">价差小，不代表安全。它可能意味着市场没有定价错误，也可能意味着风险补偿很低。基金把“收敛”当成规律，却很少为“不收敛”留足空间。</span></p>
+    <div class="imgbox"><img src="art_1.jpg" alt="市场中性"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 市场中性是相对价格，不是绝对安全<br>② 价差越小，越需要问为什么存在<br>③ 杠杆把普通波动放大成生死问题</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「市场中性」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 杠杆的魔力（免费）</div>
+  <div class="card">
+    <h3>理解 · 用借来的钱控制巨大的资产</h3>
+    <p><span class="q">基金用回购、衍生品和保证金账户，把资本放大几十倍。资本金 47 亿美元时，控制的资产规模超过千亿美元。</span></p><p><span class="q">杠杆在顺风时是加速器，在逆风时是绞索。只要抵押品价值下跌，追加保证金就会逼你在最差的时刻卖出。</span></p>
+    <div class="imgbox"><img src="art_2.jpg" alt="杠杆的魔力"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 保证金机制会在下跌时强制卖出<br>② 抵押品折扣会在危机中突然收紧<br>③ 规模越大，退出越难</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「杠杆的魔力」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 俄罗斯违约（免费）</div>
+  <div class="card">
+    <h3>理解 · 小概率事件一起发生</h3>
+    <p><span class="q">1998 年 8 月，俄罗斯卢布贬值并违约。投资者涌向最安全的资产，风险价差急剧扩大。LTCM 押注的收敛交易同时反向。</span></p><p><span class="q">模型假设不同市场的相关性稳定，但危机中所有风险资产一起下跌。历史相关性不是自然规律，而是会在压力下重写的统计结果。</span></p>
+    <div class="imgbox"><img src="art_3.jpg" alt="俄罗斯违约"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 俄罗斯违约是触发器，不是全部原因<br>② flight to quality 会让价差继续扩大<br>③ 历史相关矩阵会在压力下失效</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「俄罗斯违约」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 流动性蒸发（免费）</div>
+  <div class="card">
+    <h3>理解 · 想卖的时候，市场没有买家</h3>
+    <p><span class="q">追加保证金接踵而至，基金被迫卖出。它持有的头寸太大，一卖就压低价格，越卖越亏，越亏越要卖。</span></p><p><span class="q">流动性不是常数。平时能几分钟成交的市场，在危机中可能几周都没有买家。LTCM 的问题不是看不懂价值，而是撑不到价值回归。</span></p>
+    <div class="imgbox"><img src="art_4.jpg" alt="流动性蒸发"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 大仓位会制造自己的市场冲击<br>② 保证金追缴会触发被动去杠杆<br>③ 能活到回归，比看对更重要</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「流动性蒸发」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 6-8 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：俄罗斯违约、流动性危机、美联储救助 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 6-8 课完整内容（俄罗斯违约、流动性危机、美联储救助）+ 全部 9 个互动游戏 + 全部 9 枚徽章。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+<div class="sec">
+  <div class="sec-t">第 6 课 · 救助</div>
+  <div class="card">
+    <h3>理解 · 不是救一家基金，是救一张网络</h3>
+    <p><span class="q">美联储没有直接注资，而是召集主要银行，组织私人救助团，注入约 36 亿美元，接管基金头寸，避免连锁抛售。</span></p><p><span class="q">救助避免系统崩溃，也留下道德风险：赢了归私人，输了由系统兜底。对监管者来说，这是两难，不是简单的对错。</span></p>
+    <div class="imgbox"><img src="art_5.jpg" alt="救助"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 救助目标是切断连锁反应<br>② 私人出资不等于没有道德风险<br>③ 监管要在稳定与约束之间取舍</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「救助」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 模型的边界</div>
+  <div class="card">
+    <h3>理解 · 正态分布看不见厚尾</h3>
+    <p><span class="q">LTCM 的风险模型依赖历史波动与相关性，假设价格变化大致服从正态分布。但极端事件发生的概率，比模型给出的高得多。</span></p><p><span class="q">模型不是错在算错，而是错在把“未知”当成“已知”。当所有人用相似模型，市场会变得更同质，尾部风险反而更大。</span></p>
+    <div class="imgbox"><img src="art_6.jpg" alt="模型的边界"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 厚尾事件比正态分布更频繁<br>② 相似模型会制造同质化交易<br>③ 压力测试要测“相关性失效”</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「模型的边界」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 8 课 · 教训</div>
+  <div class="card">
+    <h3>理解 · 聪明人也会被杠杆打败</h3>
+    <p><span class="q">LTCM 的失败不是因为没有知识，而是因为知识太多、杠杆太大、容错太小。它把“大概率正确”变成了“只能正确”。</span></p><p><span class="q">对普通投资者的意义：不要用借来的钱追求小价差；不要把所有判断压在一个假设上；不要因为过去长期正确，就取消止损。</span></p>
+    <div class="imgbox"><img src="art_7.jpg" alt="教训"></div>
+    <div class="mini">🧠 <b>三句话读懂：</b><br>① 避免用杠杆放大小价差<br>② 为“不收敛”预留生存空间<br>③ 尊重模型，但不要把它当现实</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「教训」</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（9 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（9 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」金融史专题。配套阅读：《大空头》《黑天鹅》《反脆弱》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.mp3" type="audio/mpeg"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/mpeg"></audio>
+
+<script>
+const SLUG='when-genius-failed';
+const FREE=5;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:"🧠",t:"天才团队",d:"共识盲点",qs:[{q:"LTCM 的团队特点？",opts:["明星经济学家与交易员","普通人","政府机构"],a:0},{q:"市场中性指？",opts:["不押方向，押价差","没有风险","只买股票"],a:0},{q:"团队最大风险？",opts:["过度自信与同质化","人手不足","工资太低"],a:0}]},
+ {ico:"📐",t:"市场中性",d:"价差交易",qs:[{q:"单笔价差通常？",opts:["很小","很大","为零"],a:0},{q:"为什么用杠杆？",opts:["把小价差放大","降低风险","为了合规"],a:0},{q:"价差小意味着？",opts:["风险补偿可能很低","绝对安全","没有交易"],a:0}]},
+ {ico:"⚖️",t:"杠杆",d:"保证金",qs:[{q:"杠杆顺风时？",opts:["加速收益","降低波动","没有影响"],a:0},{q:"逆风时？",opts:["追加保证金逼你卖出","自动止损","保护本金"],a:0},{q:"抵押品折扣在危机中？",opts:["突然收紧","永远宽松","消失"],a:0}]},
+ {ico:"❄️",t:"俄罗斯",d:"相关性失效",qs:[{q:"1998 年触发器？",opts:["俄罗斯违约","美国降息","科技泡沫"],a:0},{q:"危机中相关性？",opts:["风险资产一起下跌","完全无关","消失"],a:0},{q:"历史相关矩阵？",opts:["压力下会失效","永远有效","等于因果"],a:0}]},
+ {ico:"🌊",t:"流动性",d:"被动去杠杆",qs:[{q:"流动性是什么？",opts:["能否快速成交","利率高低","汇率"],a:0},{q:"大仓位卖出？",opts:["会压低价格","没有影响","提高价格"],a:0},{q:"LTCM 真正问题？",opts:["撑不到价值回归","看不懂价值","没有模型"],a:0}]},
+ {ico:"🏛️",t:"救助",d:"系统风险",qs:[{q:"美联储如何救？",opts:["组织私人救助团","直接送钱","什么都不做"],a:0},{q:"救助目标？",opts:["切断连锁反应","保护奖金","推高股价"],a:0},{q:"道德风险指？",opts:["赢了归私人，输了系统兜底","救助太少","监管太严"],a:0}]},
+ {ico:"📊",t:"模型",d:"厚尾风险",qs:[{q:"模型假设？",opts:["近似正态分布","永远正确","没有波动"],a:0},{q:"厚尾指？",opts:["极端事件比模型多","分布很薄","没有风险"],a:0},{q:"相似模型会？",opts:["制造同质化交易","增加分散","降低杠杆"],a:0}]},
+ {ico:"🧭",t:"教训",d:"生存优先",qs:[{q:"LTCM 失败核心？",opts:["杠杆太大、容错太小","没有人才","没有数据"],a:0},{q:"普通投资者应？",opts:["避免借钱放大小价差","模仿 LTCM","只做债券"],a:0},{q:"投资第一条？",opts:["活下来","赚最多","上杠杆"],a:0}]},
+ {ico:"👑",t:"赌金者挑战",d:"终局测验",qs:[{q:"梦之队包括？",opts:["诺奖得主与美联储前官员","只有散户","只有程序员"],a:0},{q:"市场中性真正风险？",opts:["价差不收敛","没有风险","利率为零"],a:0},{q:"杠杆的致命点？",opts:["保证金追缴","收益太高","员工太多"],a:0},{q:"俄罗斯违约后？",opts:["价差扩大","价差立刻收敛","市场关闭"],a:0},{q:"流动性危机中？",opts:["想卖卖不掉","随时能卖","价格不变"],a:0},{q:"救助的组织者？",opts:["美联储","联合国","交易所"],a:0},{q:"模型错在？",opts:["把未知当已知","算得太快","数据太多"],a:0},{q:"最重要的教训？",opts:["控制杠杆与容错","追求高收益","相信模型"],a:0}]}
+];
+const badges=["🧠","📐","⚖️","❄️","🌊","🏛️","📊","🧭","👑"];
+const badgeNames=["梦之队观察员","价差分析师","杠杆守门人","相关性侦探","流动性观察员","救助记录者","模型边界师","生存策略家","赌金者复盘者"];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.mp3';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=8;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+</body>
+</html>
