@@ -190,7 +190,7 @@ th{background:rgba(212,160,23,.1);color:var(--gold)}
   <div class="sec-t">第 7 课 · 崩盘</div>
   <div class="card">
     <h3>理解 · 音乐停下时，椅子不够了</h3>
-    <p><span class="q">2007 年开始，次贷违约率上升，贝尔斯登倒下，雷曼破产，AIG 被救助。回购市场冻结，货币基金跌破一美元，整个金融系统开始互相不信任。</span></p><p><span class="q">空头赚到了钱，但代价是整个系统承担。 rescue 不是免费的：失业、止赎、税收、代际机会，都被计入账单。做空者看对了方向，却也无法让系统免于受伤。</span></p>
+    <p><span class="q">2007 年开始，次贷违约率上升，贝尔斯登倒下，雷曼破产，AIG 被救助。回购市场冻结，货币基金跌破一美元，整个金融系统开始互相不信任。</span></p><p><span class="q">空头赚到了钱，但代价是整个系统承担。 救助不是免费的：失业、止赎、税收、代际机会，都被计入账单。做空者看对了方向，却也无法让系统免于受伤。</span></p>
     <div class="imgbox"><img src="art_6.jpg" alt="崩盘"></div>
     <div class="mini">🧠 <b>三句话读懂：</b><br>① 回购市场冻结会让正常企业也借不到钱<br>② 救助切断连锁反应，也制造道德风险<br>③ 空头盈利来自系统错价，不是社会净收益</div>
     <button class="btn" onclick="openGame(6)">🎮 练习：游戏「崩盘」</button>
@@ -254,13 +254,13 @@ const badgeNames=["房贷观察员","证券化拆解者","评级侦探","CDS 守
 let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
 function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
 function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
-function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function track(ev){try{const k='xz_events_'+SLUG;const q=JSON.parse(localStorage.getItem(k)||'[]');q.push({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest',ts:Date.now()});localStorage.setItem(k,JSON.stringify(q.slice(-100)));}catch(e){}}
 function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.mp3';v.load();v.play();track('chapter_read');}
 function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
 function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
 function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
 function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
-function updateProgress(){const total=8;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function updateProgress(){const p=unlocked?100:0;document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
 function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
 function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
 function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
