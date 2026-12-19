@@ -181,11 +181,14 @@ chips.addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if (!b) return;
   var capk = b.getAttribute('data-cap');
   if (capk){ state.cap = (state.cap === capk) ? '' : capk; }
-  else { state.tag = b.getAttribute('data-t'); }
+  else {
+    state.tag = b.getAttribute('data-t');
+    if (state.tag === '全部') state.cap = '';
+  }
   [].forEach.call(chips.children, function(c){
     var on = c.getAttribute('data-cap')
       ? state.cap === c.getAttribute('data-cap')
-      : state.tag === c.getAttribute('data-t');
+      : (!state.cap && state.tag === c.getAttribute('data-t'));
     c.classList.toggle('on', on);
   });
   render();
