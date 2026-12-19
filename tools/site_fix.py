@@ -130,7 +130,12 @@ h1{margin:0 0 12px;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;
 .meta{padding:10px 11px 13px}
 .nm{font-size:14.5px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden}
-.tg{margin-top:5px;color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{margin-top:6px;color:var(--dim);font-size:11.5px;display:flex;gap:6px;align-items:center;
+  white-space:nowrap;overflow:hidden}
+.tg span{flex:0 0 auto}
+.tg .bd{margin-left:auto;color:rgba(232,201,138,.62);letter-spacing:.02em}
+.ds{margin-top:5px;color:#9b9285;font-size:11.5px;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.3em}
 .go{margin-top:8px;color:var(--gold);font-size:11.5px;opacity:.85}
 #empty{display:none;padding:48px 0;text-align:center;color:var(--dim)}
 #empty span{color:var(--gold)}
@@ -169,10 +174,18 @@ var grid = document.getElementById('grid'), q = document.getElementById('q'),
     chips = document.getElementById('chips'), cnt = document.getElementById('cnt'),
     empty = document.getElementById('empty'), hint = document.getElementById('hint'),
     qClear = document.getElementById('qClear');
-var state = {tag: '全部', kw: ''};
+var state = {tag: '全部', kw: '', cap: ''};
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+var CAPS = [
+  {k: 'aud', t: '🔊 有朗读', ok: function(b){ return b.aud > 0; }},
+  {k: 'vid', t: '🎬 有影像', ok: function(b){ return b.vid > 0; }},
+  {k: 'long', t: '📖 正文 3000+ 字', ok: function(b){ return b.ch > 3000; }},
+  {k: 'img', t: '🖼 图文 8+', ok: function(b){ return b.img >= 8; }}
+];
+function countOf(list, fn){ var n = 0; list.forEach(function(b){ if (fn(b)) n++; }); return n; }
 
 function tally(){
   var t = {};
@@ -180,6 +193,10 @@ function tally(){
   var arr = Object.keys(t).map(function(k){ return [k, t[k]]; })
     .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 14);
   var html = '<button class="chip on" data-t="全部">全部</button>';
+  CAPS.forEach(function(c){
+    html += '<button class="chip" data-cap="' + c.k + '">' + c.t +
+      ' <span style="opacity:.6">' + countOf(DATA, c.ok) + '</span></button>';
+  });
   arr.forEach(function(kv){ html += '<button class="chip" data-t="' + esc(kv[0]) + '">' +
     esc(kv[0]) + ' <span style="opacity:.6">' + kv[1] + '</span></button>'; });
   chips.innerHTML = html;
@@ -187,9 +204,11 @@ function tally(){
 
 function render(){
   var kw = state.kw.trim().toLowerCase();
+  var cap = CAPS.filter(function(c){ return c.k === state.cap; })[0];
   var list = DATA.filter(function(b){
     var okTag = state.tag === '全部' || b.t === state.tag;
     if (!okTag) return false;
+    if (cap && !cap.ok(b)) return false;
     if (!kw) return true;
     return (b.n + ' ' + (b.d || '') + ' ' + (b.t || '')).toLowerCase().indexOf(kw) >= 0;
   });
@@ -198,10 +217,17 @@ function render(){
   grid.innerHTML = list.map(function(b){
     var cover = b.c ? '<img loading="lazy" src="' + esc(b.c) + '" alt="">'
                     : '<div class="ph">' + esc(b.n) + '</div>';
+    var bd = [];
+    if (b.aud) bd.push('声 ' + b.aud);
+    if (b.vid) bd.push('影 ' + b.vid);
+    if (b.img >= 8) bd.push('图 ' + b.img);
     return '<a class="card" href="' + esc(b.s) + '/index.html">' +
       '<div class="cv">' + cover + '</div>' +
       '<div class="meta"><div class="nm">《' + esc(b.n) + '》</div>' +
-      '<div class="tg">' + esc(b.t || '多媒体书') + '</div>' +
+      '<div class="ds">' + esc(b.d || '') + '</div>' +
+      '<div class="tg"><span>' + esc(b.t || '多媒体书') + '</span>' +
+      (bd.length ? '<span class="bd">' + bd.join(' · ') + '</span>' : '') +
+      '</div>' +
       '<div class="go">打开 →</div></div></a>';
   }).join('');
   return list;
@@ -209,9 +235,18 @@ function render(){
 
 chips.addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if (!b) return;
-  state.tag = b.getAttribute('data-t');
-  [].forEach.call(chips.children, function(c){ c.classList.toggle('on', c === b); });
-  render(); hint.textContent = state.tag === '全部' ? '全库' : '主题：' + state.tag;
+  var capk = b.getAttribute('data-cap');
+  if (capk){ state.cap = (state.cap === capk) ? '' : capk; }
+  else { state.tag = b.getAttribute('data-t'); }
+  [].forEach.call(chips.children, function(c){
+    var on = c.getAttribute('data-cap')
+      ? state.cap === c.getAttribute('data-cap')
+      : state.tag === c.getAttribute('data-t');
+    c.classList.toggle('on', on);
+  });
+  render();
+  var cp = CAPS.filter(function(c){ return c.k === state.cap; })[0];
+  hint.textContent = cp ? cp.t.replace(/^[^ ]+ /, '') : (state.tag === '全部' ? '全库' : '主题：' + state.tag);
 });
 q.addEventListener('input', function(){
   state.kw = q.value; qClear.style.display = q.value ? 'block' : 'none';
@@ -219,7 +254,7 @@ q.addEventListener('input', function(){
 });
 qClear.addEventListener('click', function(){ q.value = ''; state.kw = ''; qClear.style.display = 'none'; q.focus(); render(); });
 document.addEventListener('click', function(e){
-  if (e.target.id === 'hint' && !state.kw && state.tag === '全部'){
+  if (e.target.id === 'hint' && !state.kw && !state.cap && state.tag === '全部'){
     var b = DATA[Math.floor(Math.random() * DATA.length)];
     hint.textContent = '摇到：《' + b.n + '》';
     location.href = b.s + '/index.html';
@@ -280,6 +315,64 @@ def resolve_cover(slug, og):
     return ''
 
 
+IMG_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'}
+AUD_EXT = {'.mp3', '.wav', '.m4a', '.ogg', '.aac'}
+VID_EXT = {'.mp4', '.webm', '.mov', '.m3u8'}
+
+# 精选书的「一句话看点」：书面化、具体、不吹牛（其余书按规则从 meta description 清洗）
+OVERRIDE = {
+    '.': '埃克哈特·托利 · 活在当下的力量 · 图文声影一体精读',
+    'biancheng': '沈从文 · 一条溪、一座白塔、一个女孩 · 图景与朗读的慢读本',
+    'tang': '人教必背古诗 · 逐首朗读 + 注释 + 图景，三年级到五年级',
+    'tradingzone': '我看了三年盘才发现：打败交易者的不是行情，是自己',
+}
+
+BAD_HEAD = ('解锁你将获得', '解锁后', '购买后', '付费后')
+
+
+def scan_meta(slug):
+    """实际扫描目录：几张图、几段音频、几段视频、正文多少汉字。"""
+    p = ROOT if slug == '.' else os.path.join(ROOT, slug)
+    img = aud = vid = 0
+    for dp, _, fs in os.walk(p):
+        for f in fs:
+            e = os.path.splitext(f)[1].lower()
+            if e in IMG_EXT:
+                img += 1
+            elif e in AUD_EXT:
+                aud += 1
+            elif e in VID_EXT:
+                vid += 1
+    idx = os.path.join(p, 'index.html')
+    ch = 0
+    if os.path.exists(idx):
+        h = open(idx, encoding='utf-8', errors='ignore').read()
+        h = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', h)
+        h = re.sub(r'(?s)<[^>]+>', ' ', h)
+        ch = len(re.findall(r'[\u4e00-\u9fff]', h))
+    return {'img': img, 'aud': aud, 'vid': vid, 'ch': ch}
+
+
+def clean_desc(d, name, cat, slug):
+    """把 meta description 清洗成一句看点：去营销腔、去半句、限制在 52 字内。"""
+    if slug in OVERRIDE:
+        return OVERRIDE[slug]
+    d = (d or '').strip()
+    d = re.sub(r'^《[^》]*》多媒体(精读|书|课)[：:]\s*', '', d)
+    if not d or d.startswith(BAD_HEAD):
+        return cat + ' · 图·声·影·互动，15 分钟读完'
+    d = re.split(r'解锁|购买|第\s*\d+\s*[-–]\s*\d+\s*课', d)[0]
+    d = re.sub(r'\s+', ' ', d).strip('，。、； ')
+    if len(d) > 52:
+        cut = max(d.rfind('。', 0, 52), d.rfind('！', 0, 52), d.rfind('，', 0, 52),
+                  d.rfind('；', 0, 52), d.rfind('、', 0, 52))
+        d = d[:cut] if cut >= 18 else d[:52]
+        d = d.strip('，。、； ')
+    if d and d[-1] not in '。！？…':
+        d += '。'
+    return d
+
+
 def build_library(dry=False):
     books = {}
     for f in sorted(glob.glob(os.path.join(ROOT, '*/index.html'))):
@@ -303,6 +396,9 @@ def build_library(dry=False):
         books[nm] = {'n': nm, 's': '.', 'c': c, 't': '心理与成长',
                      'd': root_meta['desc'][:60], 'score': (0, 0)}
     items = [{k: v for k, v in b.items() if k != 'score'} for b in books.values()]
+    for it in items:
+        it.update(scan_meta(it['s']))
+        it['d'] = clean_desc(it.get('d', ''), it['n'], it['t'], it['s'])
     items.sort(key=lambda b: b['n'])
     import json
     data = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
@@ -322,8 +418,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--no-pill', action='store_true')
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--only-library', action='store_true', help='只重建书库页，不动 186 个书页')
     a = ap.parse_args()
-    if not a.no_pill:
+    if not a.no_pill and not a.only_library:
         fix_pages(a.dry)
     build_library(a.dry)
     return 0
