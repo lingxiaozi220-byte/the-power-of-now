@@ -429,10 +429,13 @@ def build_library(dry=False):
     for it in items:
         it.update(scan_meta(it['s']))
         # 封面缩略图：thumbs/<slug>.webp 存在则用作卡片图，原图留在 cf
-        tp = os.path.join(ROOT, 'thumbs', 'root.webp' if it['s'] == '.' else it['s'] + '.webp')
-        if os.path.exists(tp):
-            it['cf'] = it['c']
-            it['c'] = 'thumbs/' + os.path.basename(tp)
+        base = 'root' if it['s'] == '.' else it['s']
+        for ext in ('jpg', 'webp'):
+            tp = os.path.join(ROOT, 'thumbs', base + '.' + ext)
+            if os.path.exists(tp):
+                it['cf'] = it['c']
+                it['c'] = 'thumbs/' + base + '.' + ext
+                break
         it['d'] = clean_desc(it.get('d', ''), it['n'], it['t'], it['s'])
     items.sort(key=lambda b: b['n'])
     import json

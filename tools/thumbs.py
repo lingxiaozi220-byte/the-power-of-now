@@ -23,8 +23,9 @@ def load_data():
     return json.loads(html[i:j].strip().rstrip(';'))
 
 
+EXT = 'jpg'          # Pages 上 .webp 曾被 SPA 回落挡住，改 JPG 最稳
 def name_of(slug):
-    return 'root.webp' if slug == '.' else slug.replace('/', '_') + '.webp'
+    return ('root.' if slug == '.' else slug.replace('/', '_') + '.') + EXT
 
 
 def main():
@@ -50,7 +51,7 @@ def main():
                 w, h = im.size
                 nh = max(1, int(h * W / w))
                 im = im.resize((W, nh), Image.LANCZOS)
-                im.save(dst, 'WEBP', quality=Q, method=6)
+                im.save(dst, 'JPEG', quality=Q + 6, optimize=True, progressive=True)
             old += os.path.getsize(p)
             new += os.path.getsize(dst)
             made += 1
