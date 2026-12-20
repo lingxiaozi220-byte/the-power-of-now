@@ -297,36 +297,93 @@ document.addEventListener('DOMContentLoaded',boot);
 
 
 <script>
-/* 熙祺智书 · 阅读埋点 v2（view/chapter_read/finish，fetch+img兜底） */
+/* 熙祺智书 · 阅读埋点 v3（本地队列兜底：接口不可用时先存，恢复后自动补传） */
 (function(){try{
-var BK='tang',SEL='.poem-card',FIN='last';
-var API='https://4kyy5784jsu53.aiforce.cloud/openapi/reading-tracker/track';
-var vid=localStorage.getItem('xiqi_vid');
-if(!vid){vid='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});try{localStorage.setItem('xiqi_vid',vid);}catch(e){}}
+var BK='tang',SEL='.poem-card',FIN='last',API='https://4kyy5784jsu53.aiforce.cloud/openapi/reading-tracker/track';
+var QK='xz_q',MAXQ=200;
+var vid=(function(){try{var v=localStorage.getItem('xiqi_vid');if(!v){
+v='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;
+return (c==='x'?r:(r&0x3|0x8)).toString(16);});localStorage.setItem('xiqi_vid',v);}return v;}catch(e){return 'anon';}})();
+function rq(){try{return JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){return [];}}
+function sq(a){try{localStorage.setItem(QK,JSON.stringify(a.slice(-MAXQ)));}catch(e){}}
+function post(p){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify(p),keepalive:true}).then(function(r){return r.ok;}).catch(function(){return false;});}
+var flushing=false;
+function flush(){
+  if(flushing)return;
+  var q=rq(); if(!q.length)return;
+  flushing=true; var sent=0;
+  (function step(){
+    if(!q.length||sent>=8){flushing=false;return;}
+    post(q[0]).then(function(ok){
+      if(!ok){sq(q);flushing=false;return;}
+      q.shift(); sq(q); sent++; step();
+    });
+  })();
+}
 var last=0;
-function beacon(ev,ch){try{var q='?bookKey='+encodeURIComponent(BK)+'&eventType='+encodeURIComponent(ev)+'&chapterId='+encodeURIComponent(ch||'')+'&visitorId='+encodeURIComponent(vid);var img=new Image();img.src=API+q;}catch(e){}}
-function track(ev,ch){var n=Date.now();if(n-last<5000)return;last=n;try{fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:BK,eventType:ev,chapterId:ch||'',visitorId:vid}),keepalive:true}).catch(function(){beacon(ev,ch);});}catch(e){beacon(ev,ch);}}
+function track(ev,ch){
+  var n=Date.now(); if(ev==='view'&&n-last<5000)return; last=n;
+  sq(rq().concat([{bookKey:BK,eventType:ev,chapterId:ch||'',visitorId:vid,ts:n}]));
+  flush();
+}
 track('view');
 setInterval(function(){track('view');},30000);
+window.addEventListener('online',flush);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)flush();});
 function hook(){
-  var els=[].slice.call(document.querySelectorAll(SEL));
-  var done={},firedFin=false;
   if(!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll(SEL));
+  if(!els.length)return;
+  var done={},firedFin=false;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){
       if(!en.isIntersecting)return;
       var el=en.target,id=el.id||'';
-      if(id&&!done[id]&&!id.match(/^(wall|finalQuiz|finalQuiz2|fin)$/)){done[id]=1;track('chapter_read',id);}
-      var isLast=(FIN==='last')&&(el===els[els.length-1]);
-      var isFin=(FIN!=='last')&&el.matches(FIN);
-      if((isLast||isFin)&&!firedFin){firedFin=true;track('finish');}
+      if(id&&!done[id]&&!id.match(/^(wall|finalQuiz|finalQuiz2|fin|cover)$/)){done[id]=1;track('chapter_read','poem'+id);}
+      var isFin=(FIN==='last')?(el===els[els.length-1]):el.matches(FIN);
+      if(isFin&&!firedFin){firedFin=true;track('finish');}
     });
   },{threshold:0.25});
   els.forEach(function(el){io.observe(el);});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
+var tries=0;
+(function boot(){
+  if(document.readyState!=='loading')hook();
+  else document.addEventListener('DOMContentLoaded',hook);
+  setTimeout(function(){if(++tries<5){hook();setTimeout(boot,tries*1200);}},1200);
+})();
 }catch(e){}})();
 </script>
+
+<!-- xzna -->
+<style>
+#xzna{background:linear-gradient(180deg,#191613,#252019);color:#f2ece1;padding:30px 20px 34px;margin-top:36px;
+font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+#xzna .xzna-h{max-width:1000px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
+font-size:19px;font-weight:700;letter-spacing:.5px;color:#f7f1e4}
+#xzna .xzna-h small{font-size:12px;font-weight:400;color:#a89b86;letter-spacing:0}
+#xzna .xzna-h a{margin-left:auto;font-size:12px;font-weight:400;color:#e8c98a;text-decoration:none;
+border:1px solid rgba(232,201,138,.34);border-radius:999px;padding:5px 11px}
+#xzna .xzna-g{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#xzna .xzna-c{display:flex;gap:12px;padding:10px;border-radius:12px;background:#221d18;
+border:1px solid rgba(232,201,138,.16);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+#xzna .xzna-c:hover{transform:translateY(-2px);border-color:rgba(232,201,138,.45)}
+#xzna .xzna-c img{width:64px;height:86px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#2e2721}
+#xzna .xzna-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+#xzna .xzna-t b{font-size:15px;color:#f7f1e4;line-height:1.35}
+#xzna .xzna-t span{font-size:12.5px;line-height:1.5;color:#cbbfad;display:-webkit-box;-webkit-line-clamp:2;
+-webkit-box-orient:vertical;overflow:hidden}
+#xzna .xzna-t em{font-size:11px;font-style:normal;color:#948877}
+#xzna .xzna-ft{max-width:1000px;margin:14px auto 0;font-size:11.5px;color:#7d7263}
+@media(max-width:520px){#xzna{padding:24px 14px 28px}#xzna .xzna-g{grid-template-columns:1fr}}
+</style>
+<div id="xzna">
+  <div class="xzna-h">读完《人教语文·唐诗（三上·五上）》，下一本读什么<small>同主题精选 · 书库共 101 本</small>
+    <a href="../books.html">全部书库 →</a></div>
+  <div class="xzna-g"><a class="xzna-c" href="../biancheng/index.html"><img loading="lazy" src="../biancheng/art_cover.jpg" alt=""><div class="xzna-t"><b>《边城》</b><span>沈从文 · 一条溪、一座白塔、一个女孩 · 图景与朗读的慢读本</span><em>文学与人文 · 4209 字 · 声 2 · 图 17</em></div></a><a class="xzna-c" href="../jing/index.html"><img loading="lazy" src="../jing/art_cover.jpg" alt=""><div class="xzna-t"><b>《静》</b><span>沈从文 · 平淡之笔写悲戚世事 · 短篇杰作。10 节课，图·声·影·互动一体，每节课末有速测。</span><em>文学与人文 · 1573 字 · 声 3 · 图 16</em></div></a><a class="xzna-c" href="../sheepskin-songs/index.html"><img loading="lazy" src="../sheepskin-songs/art_cover.jpg" alt=""><div class="xzna-t"><b>《羊皮卷之歌》</b><span>有些句子，穿过一千年，仍然能击中你今天的心。我们读诗，不是为了考试，是为了在艰难的日子里。</span><em>文学与人文 · 1231 字 · 声 4 · 图 8</em></div></a></div>
+  <div class="xzna-ft">熙祺智书 · 一本书 15 分钟，图 · 文 · 声 · 影 · 测一体</div>
+</div>
 
 <a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
 <script>
