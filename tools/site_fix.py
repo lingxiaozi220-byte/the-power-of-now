@@ -428,6 +428,11 @@ def build_library(dry=False):
     items = [{k: v for k, v in b.items() if k != 'score'} for b in books.values()]
     for it in items:
         it.update(scan_meta(it['s']))
+        # 封面缩略图：thumbs/<slug>.webp 存在则用作卡片图，原图留在 cf
+        tp = os.path.join(ROOT, 'thumbs', 'root.webp' if it['s'] == '.' else it['s'] + '.webp')
+        if os.path.exists(tp):
+            it['cf'] = it['c']
+            it['c'] = 'thumbs/' + os.path.basename(tp)
         it['d'] = clean_desc(it.get('d', ''), it['n'], it['t'], it['s'])
     items.sort(key=lambda b: b['n'])
     import json
