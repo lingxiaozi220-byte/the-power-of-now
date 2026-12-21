@@ -141,6 +141,27 @@ h1{margin:0 0 12px;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;
 #empty span{color:var(--gold)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
   color:var(--dim);font-size:12px;line-height:1.9}
+.shelf{margin:0 0 14px;padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.shelf .sh-h{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+.shelf .sh-t{font-size:12px;letter-spacing:.22em;color:var(--gold)}
+.shelf .sh-s{margin-left:auto;font-size:11.5px;color:var(--dim)}
+.shelf .row{display:flex;flex-direction:column;gap:9px}
+.shelf .it{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.shelf .it .ic{flex:0 0 auto;font-size:15px}
+.shelf .it .tx{flex:1 1 auto;min-width:0}
+.shelf .it .nm2{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf .it .pb{margin-top:4px;height:4px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.shelf .it .pb i{display:block;height:100%;background:linear-gradient(90deg,#e8c98a,#a9d3a0)}
+.shelf .it .pc{flex:0 0 auto;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.shelf .it.done .pc{color:#a9d3a0}
+.shelf .it .cta{flex:0 0 auto;font-size:11.5px;color:var(--gold);border:1px solid rgba(232,201,138,.4);
+  border-radius:999px;padding:4px 10px}
+.achrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;padding-top:10px;
+  border-top:1px dashed rgba(255,255,255,.1)}
+.achrow .ab{font-size:11px;color:var(--dim);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:3px 9px}
+.achrow .ab.on{color:var(--gold);border-color:rgba(232,201,138,.5);background:rgba(232,201,138,.1)}
 .pick{margin:0 0 20px;padding:14px;border-radius:16px;background:rgba(232,201,138,.07);
   border:1px solid rgba(232,201,138,.26)}
 .pick a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
@@ -170,6 +191,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.0
   <div class="chips" id="chips"></div>
   <div class="bar"><span>共 <b id="cnt">__COUNT__</b> 本</span><span id="hint">从搜索开始，或摇一本</span></div>
   <section class="pick" id="pick"></section>
+  <section class="shelf" id="shelf" style="display:none"></section>
 </header>
 <main class="grid" id="grid">__CARDS__</main>
 <div id="empty">没找到这本书 —— 换个词试试，或点 <span>「全部」</span> 看全库。</div>
@@ -212,6 +234,74 @@ function tally(){
   chips.innerHTML = html;
 }
 
+function lsJ(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+
+// 三本公网书同源，书库可直接读它们的本地进度 —— 跨书「我的书架」
+var TRACK = [
+  {slug: '.', name: '当下的力量', ic: '🕯', total: 10, href: 'index.html',
+   stat: function(){
+     var arr = lsJ('pon_read'); arr = Array.isArray(arr) ? arr : [];
+     var last = lsJ('pon_last');
+     return {done: arr.length, cur: (typeof last === 'number' ? last : 0)};
+   }},
+  {slug: 'biancheng', name: '边城', ic: '⛵', total: 8, href: 'biancheng/index.html',
+   stat: function(){
+     var s = lsJ('bc_state') || {}, ra = s.readActs || {};
+     var n = Object.keys(ra).filter(function(k){ return /^act[1-8]$/.test(k); }).length;
+     return {done: n, cur: 0};
+   }},
+  {slug: 'tang', name: '唐诗（三上·五上）', ic: '🏮', total: 20, href: 'tang/index.html',
+   stat: function(){
+     var s = lsJ('tang') || {}, d = s.done;
+     return {done: Array.isArray(d) ? d.length : 0, cur: 0};
+   }}
+];
+
+function renderShelf(show){
+  var box = document.getElementById('shelf');
+  if (!box) return;
+  if (!show){ box.style.display = 'none'; return; }
+  var rows = [], chapters = 0, finished = 0;
+  TRACK.forEach(function(t){
+    var s = t.stat(); s.total = t.total; s.t = t;
+    chapters += s.done;
+    if (s.done >= t.total) finished++;
+    if (s.done > 0) rows.push(s);
+  });
+  box.style.display = 'block';
+  if (!rows.length){
+    box.innerHTML = '<div class="sh-h"><span class="sh-t">我 的 书 架</span>' +
+      '<span class="sh-s">读完会自动记在这里</span></div>' +
+      '<div style="color:var(--dim);font-size:12.5px;line-height:1.8">' +
+      '书架还空着 —— 挑一本开始，读到哪一页都会替你记住，下次打开直接接着读。</div>';
+    return;
+  }
+  var body = rows.map(function(s){
+    var pct = Math.min(100, Math.round(s.done / s.total * 100));
+    var isDone = s.done >= s.total;
+    var href = s.t.href;
+    if (s.t.slug === 'biancheng' && !isDone) href += '#act' + Math.min(8, s.done + 1);
+    var cta = isDone ? '已读完 ✓' : (s.cur ? '续读到第 ' + s.cur + ' 章' : '接着读');
+    return '<a class="it' + (isDone ? ' done' : '') + '" href="' + href + '">' +
+      '<span class="ic">' + s.t.ic + '</span>' +
+      '<span class="tx"><span class="nm2">《' + s.t.name + '》</span>' +
+      '<span class="pb"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="pc">' + s.done + '/' + s.total + '</span>' +
+      '<span class="cta">' + cta + '</span></a>';
+  }).join('');
+  var ach = [
+    {on: chapters >= 1, t: '开卷'},
+    {on: chapters >= 5, t: '读进去了'},
+    {on: chapters >= 15, t: '常客'},
+    {on: finished >= 1, t: '读完一本'}
+  ].map(function(a){ return '<span class="ab' + (a.on ? ' on' : '') + '">' +
+    (a.on ? '✓ ' : '') + a.t + '</span>'; }).join('');
+  box.innerHTML = '<div class="sh-h"><span class="sh-t">我 的 书 架</span>' +
+    '<span class="sh-s">已读 ' + chapters + ' 章 · 读完 ' + finished + ' 本</span></div>' +
+    '<div class="row">' + body + '</div>' +
+    '<div class="achrow">' + ach + '</div>';
+}
+
 function renderPick(show){
   var box = document.getElementById('pick');
   if (!show){ box.style.display = 'none'; return; }
@@ -228,19 +318,43 @@ function renderPick(show){
     '<div class="go2">开始读 →</div></a>';
 }
 
+function near(kw){
+  var chars = kw.replace(/\s+/g, '').split('').filter(Boolean);
+  if (!chars.length) return [];
+  return DATA.map(function(b){
+    var s = b.n + ' ' + (b.d || '') + ' ' + (b.t || '');
+    var h = 0; chars.forEach(function(c){ if (s.indexOf(c) >= 0) h++; });
+    return {b: b, h: h};
+  }).filter(function(x){ return x.h > 1; })
+    .sort(function(a, b){ return b.h - a.h; })
+    .slice(0, 3).map(function(x){ return x.b; });
+}
+
 function render(){
   var kw = state.kw.trim().toLowerCase();
   var cap = CAPS.filter(function(c){ return c.k === state.cap; })[0];
-  renderPick(!kw && !cap && state.tag === '全部');
+  var idle = !kw && !cap && state.tag === '全部';
+  renderPick(idle); renderShelf(idle);
+  var terms = kw.split(/\s+/).filter(Boolean);
   var list = DATA.filter(function(b){
     var okTag = state.tag === '全部' || b.t === state.tag;
     if (!okTag) return false;
     if (cap && !cap.ok(b)) return false;
-    if (!kw) return true;
-    return (b.n + ' ' + (b.d || '') + ' ' + (b.t || '')).toLowerCase().indexOf(kw) >= 0;
+    if (!terms.length) return true;
+    var hay = (b.n + ' ' + (b.d || '') + ' ' + (b.t || '') + ' ' + (b.s || '')).toLowerCase();
+    return terms.every(function(t){ return hay.indexOf(t) >= 0; });
   });
   cnt.textContent = list.length;
   empty.style.display = list.length ? 'none' : 'block';
+  if (!list.length && terms.length){
+    var nb = near(kw);
+    empty.innerHTML = '没找到「' + esc(state.kw.trim()) + '」 —— 换个词，或点 <span>「全部」</span> 看全库。' +
+      (nb.length ? '<div style="margin-top:18px;font-size:12.5px;color:var(--dim)">你可能想找：' +
+        nb.map(function(b){ return '<a style="color:var(--gold);text-decoration:none;margin:0 6px" href="' +
+          esc(b.s) + '/index.html">《' + esc(b.n) + '》</a>'; }).join('') + '</div>' : '');
+  } else {
+    empty.innerHTML = '没找到这本书 —— 换个词试试，或点 <span>「全部」</span> 看全库。';
+  }
   grid.innerHTML = list.map(function(b){
     var cover = b.c ? '<img loading="lazy" src="' + esc(b.c) + '" alt="">'
                     : '<div class="ph">' + esc(b.n) + '</div>';
