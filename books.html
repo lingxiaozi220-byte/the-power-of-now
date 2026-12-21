@@ -65,7 +65,9 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.0
 .shelf .sh-s{margin-left:auto;font-size:11.5px;color:var(--dim)}
 .shelf .row{display:flex;flex-direction:column;gap:9px}
 .shelf .it{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
-.shelf .it .ic{flex:0 0 auto;font-size:15px}
+.shelf .it .ic{flex:0 0 auto;width:22px;height:22px;border-radius:6px;font-size:11px;
+  display:flex;align-items:center;justify-content:center;color:var(--gold);
+  border:1px solid rgba(232,201,138,.35);background:rgba(232,201,138,.08)}
 .shelf .it .tx{flex:1 1 auto;min-width:0}
 .shelf .it .nm2{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shelf .it .pb{margin-top:4px;height:4px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -155,19 +157,19 @@ function lsJ(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } c
 
 // 三本公网书同源，书库可直接读它们的本地进度 —— 跨书「我的书架」
 var TRACK = [
-  {slug: '.', name: '当下的力量', ic: '🕯', total: 10, href: 'index.html',
+  {slug: '.', name: '当下的力量', ic: '当', total: 10, href: 'index.html',
    stat: function(){
      var arr = lsJ('pon_read'); arr = Array.isArray(arr) ? arr : [];
      var last = lsJ('pon_last');
      return {done: arr.length, cur: (typeof last === 'number' ? last : 0)};
    }},
-  {slug: 'biancheng', name: '边城', ic: '⛵', total: 8, href: 'biancheng/index.html',
+  {slug: 'biancheng', name: '边城', ic: '边', total: 8, href: 'biancheng/index.html',
    stat: function(){
      var s = lsJ('bc_state') || {}, ra = s.readActs || {};
      var n = Object.keys(ra).filter(function(k){ return /^act[1-8]$/.test(k); }).length;
      return {done: n, cur: 0};
    }},
-  {slug: 'tang', name: '唐诗（三上·五上）', ic: '🏮', total: 20, href: 'tang/index.html',
+  {slug: 'tang', name: '唐诗（三上·五上）', ic: '唐', total: 20, href: 'tang/index.html',
    stat: function(){
      var s = lsJ('tang') || {}, d = s.done;
      return {done: Array.isArray(d) ? d.length : 0, cur: 0};
