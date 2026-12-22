@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《运动改造大脑》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/spark/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《运动改造大脑》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/spark/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/spark/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《运动改造大脑》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/spark/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《运动改造大脑》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/spark/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养","image":"https://the-power-of-now.pages.dev/spark/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《运动改造大脑》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>运动改造大脑</h1>
+    <p>约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养</p>
+    <span class="tag">BDNF</span><span class="tag">神经可塑性</span><span class="tag">抗抑郁</span><span class="tag">记忆力</span><span class="tag">健康科学</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📖 开场 · 本书速览</div>
+  <div class="card">
+    <p><span class="q">《运动改造大脑》</span>　·　约翰·瑞迪 · 哈佛医学院 · 运动是大脑最强的营养</p>
+    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 运动健脑（免费）</div>
+  <div class="card">
+    <h3>理解 · 运动是大脑最强的营养</h3>
+    <p><span class="q">哈佛医学院专家的突破性研究：运动不只是强身健体，更是最有效的健脑方式。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="运动改造大脑"></div>
+    <div class="mini">🏃 <b>关键：</b>跑步时大脑大量分泌 BDNF，让神经元冒新芽、加固连接、修复损伤。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「运动健脑」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · BDNF 肥料（免费）</div>
+  <div class="card">
+    <h3>理解 · 大脑的超级肥料</h3>
+    <p><span class="q">BDNF 脑源性神经营养因子，主要活跃在海马体——负责学习和记忆的核心区域。</span></p>
+    <div class="imgbox"><img src="art_bdnf.jpg" alt="BDNF"></div>
+    <div class="mini">🌱 <b>关键：</b>它催生新的神经细胞，把信息传递从乡间小路升级成高速公路。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「BDNF肥料」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 海马体（免费）</div>
+  <div class="card">
+    <h3>理解 · 记忆中心变大</h3>
+    <p><span class="q">规律有氧运动可测量地增大海马体体积。德国研究：运动后学习词汇速度提高 20%。</span></p>
+    <div class="imgbox"><img src="art_hippocampus.jpg" alt="海马体"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Fi5q65Eqa&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🧠 <b>关键：</b>学习前先运动，等于给记忆施肥。BDNF 水平与学习速度直接相关。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「海马体」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 运动抗抑郁（免费）</div>
+  <div class="card">
+    <h3>理解 · 天然的抗抑郁药</h3>
+    <p><span class="q">运动提高血清素、多巴胺和去甲肾上腺素——作用机制与抗抑郁药物重叠，却没有任何副作用。</span></p>
+    <div class="imgbox"><img src="art_depression.jpg" alt="抗抑郁"></div>
+    <div class="mini">🌤️ <b>关键：</b>对轻中度抑郁，规律运动的效果可与药物相当。迈出第一步，大脑就会奖励你。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「运动抗抑郁」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 运动抗焦虑（免费）</div>
+  <div class="card">
+    <h3>理解 · 天然的镇静剂</h3>
+    <p><span class="q">运动消耗多余的应激能量、降低肌肉紧张，让警报系统安静下来。一次有氧，胜过一次空想。</span></p>
+    <div class="imgbox"><img src="art_anxiety.jpg" alt="抗焦虑"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1ssPEzXEeA&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">😌 <b>关键：</b>焦虑发作时别躺着想，去跑一跑。身体动起来，头脑才静得下来。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「运动抗焦虑」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 神经可塑性（免费）</div>
+  <div class="card">
+    <h3>理解 · 大脑永远可以变</h3>
+    <p><span class="q">运动促进新神经元生成与突触连接。用进废退——不用的神经元会退化，练它就能变强。</span></p>
+    <div class="imgbox"><img src="art_plasticity.jpg" alt="神经可塑性"></div>
+    <div class="mini">🔗 <b>关键：</b>可塑性意味着：无论年龄，你的大脑都能被运动「重塑」。年龄不是借口。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「神经可塑性」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 抗衰老（免费）</div>
+  <div class="card">
+    <h3>理解 · 大脑可以年轻化</h3>
+    <p><span class="q">运动延缓大脑衰老，是预防阿尔茨海默等认知疾病的最有效生活方式干预之一。</span></p>
+    <div class="imgbox"><img src="art_aging.jpg" alt="抗衰老"></div>
+    <div class="mini">⏳ <b>关键：</b>老年人规律运动，一年后海马体体积可见增大。大脑的青春，由你决定。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「抗衰老」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：专注力、压力调节、运动处方 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（专注力、压力调节、运动处方）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 专注力</div>
+  <div class="card">
+    <h3>理解 · 大脑的兴奋剂</h3>
+    <p><span class="q">运动提高多巴胺与去甲肾上腺素——直接改善注意力，对 ADHD 也是有效的辅助干预。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1xgTkzwEMZ&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🎯 <b>关键：</b>坐不住、走神？先动起来。运动是天然的专注力训练。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「专注力」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 压力调节</div>
+  <div class="card">
+    <h3>理解 · 压力的调节阀</h3>
+    <p><span class="q">运动训练压力系统适应与恢复，运动后抗压能力增强——就像疫苗：小剂量应激，换来大免疫力。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Bhd7BnEt5&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🕑 <b>关键：</b>压力不是靠想解掉的，是靠身体代谢掉的。把压力跑出去。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「压力调节」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 运动处方（附行动清单）</div>
+  <div class="card">
+    <h3>理解 · 像医生一样开处方</h3>
+    <p>最佳组合：有氧运动 + 技巧性运动。每周 3-4 次，每次 20-40 分钟，让身体有挑战、大脑有新鲜感。</p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
+    <table>
+      <tr><th>步骤</th><th>行动</th></tr>
+      <tr><td>1</td><td>选择你喜欢的有氧：快走、跑步、游泳、骑行</td></tr>
+      <tr><td>2</td><td>搭配技巧运动：球类、舞蹈、瑜伽、太极</td></tr>
+      <tr><td>3</td><td>每周 3-4 次，每次 20-40 分钟，强度微微出汗</td></tr>
+      <tr><td>4</td><td>学习、开会、考试前先运动 20 分钟</td></tr>
+      <tr><td>5</td><td>心情差、焦虑、压力大时，用运动代替刷手机</td></tr>
+      <tr><td>6</td><td>记录运动与情绪/专注力的关联，看到反馈</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：健脑大师挑战</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」健康科学专题。配套阅读：《心流》《思维改变生活》《早起的奇迹》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='spark';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'🏃',t:'运动健脑',d:'大脑最强营养',qs:[{q:'运动对大脑？',opts:['最强营养','没用','有害'],a:0},{q:'跑步时大脑分泌？',opts:['BDNF','毒物','脂肪'],a:0},{q:'BDNF又叫？',opts:['超级肥料','毒素','激素'],a:0}]},
+ {ico:'🌱',t:'BDNF肥料',d:'神经生长',qs:[{q:'BDNF作用？',opts:['促进神经元生长连接修复','抑制生长','无关'],a:0},{q:'它活跃在哪？',opts:['海马体','小脑','脑干'],a:0},{q:'BDNF高？',opts:['学得快记得牢','变笨','没变化'],a:0}]},
+ {ico:'🧠',t:'海马体',d:'记忆中心',qs:[{q:'海马体负责？',opts:['学习和记忆','呼吸','心跳'],a:0},{q:'规律有氧？',opts:['增大海马体','缩小海马体','无关'],a:0},{q:'运动后学词？',opts:['快20%','慢','一样'],a:0}]},
+ {ico:'🌤️',t:'运动抗抑郁',d:'天然抗抑郁药',qs:[{q:'运动对抑郁？',opts:['天然抗抑郁','无效','加重'],a:0},{q:'机制？',opts:['提高血清素多巴胺','降低激素','只靠意志'],a:0},{q:'运动？',opts:['和药物同样有效','比药差','没证据'],a:0}]},
+ {ico:'😌',t:'运动抗焦虑',d:'天然镇静剂',qs:[{q:'运动对焦虑？',opts:['天然镇静','没用','加重'],a:0},{q:'焦虑发作时？',opts:['去跑步','硬扛','躺着想'],a:0},{q:'有氧运动？',opts:['消耗多余能量','积压','无关'],a:0}]},
+ {ico:'🔗',t:'神经可塑性',d:'神经元建桥',qs:[{q:'运动促进？',opts:['新神经元生成','神经元死亡','不变'],a:0},{q:'神经元？',opts:['不用会退化','永远存活','自愈'],a:0},{q:'连接？',opts:['乡间小路升级高速','固定','变少'],a:0}]},
+ {ico:'⏳',t:'抗衰老',d:'大脑年轻化',qs:[{q:'运动延缓？',opts:['大脑衰老','衰老','变慢'],a:0},{q:'预防？',opts:['阿尔茨海默','感冒','骨折'],a:0},{q:'老年人运动？',opts:['大脑依旧可塑','没救了','白费'],a:0}]},
+ {ico:'🎯',t:'专注力',d:'多巴胺与去甲肾上腺素',qs:[{q:'运动提高？',opts:['多巴胺去甲肾上腺素','血糖','体温'],a:0},{q:'多巴胺？',opts:['改善注意力','催眠','增肥'],a:0},{q:'ADHD？',opts:['运动有效辅助','无解','只能吃药'],a:0}]},
+ {ico:'🕑',t:'压力调节',d:'皮质醇',qs:[{q:'运动调节？',opts:['压力系统','消化','睡眠'],a:0},{q:'压力激素？',opts:['皮质醇','胰岛素','胃酸'],a:0},{q:'运动后？',opts:['抗压能力增强','更脆弱','不变'],a:0}]},
+ {ico:'🏋️',t:'运动处方',d:'怎么动',qs:[{q:'每周几次？',opts:['3-4次','1次','10次'],a:0},{q:'每次？',opts:['20-40分钟','2小时','10分钟'],a:0},{q:'最佳组合？',opts:['有氧+技巧运动','只举铁','只走路'],a:0}]},
+ {ico:'🧭',t:'决策演练',d:'生活应用',qs:[{q:'学习前？',opts:['先运动','直接学','喝咖啡'],a:0},{q:'心情差？',opts:['去跑一跑','躺着','刷手机'],a:0},{q:'压力大？',opts:['运动释放','硬扛','逃避'],a:0}]},
+ {ico:'💎',t:'术语配对',d:'核心概念',qs:[{q:'BDNF=？',opts:['大脑超级肥料','维生素','激素'],a:0},{q:'海马体=？',opts:['学习记忆中心','平衡中枢','视觉区'],a:0},{q:'可塑性=？',opts:['大脑可变可重塑','大脑固定','大脑退化'],a:0}]},
+ {ico:'🛡️',t:'生存法则',d:'健脑守则',qs:[{q:'久坐？',opts:['定时起身动','一直坐','没关系'],a:0},{q:'高强度工作？',opts:['运动充电','硬撑','熬夜'],a:0},{q:'运动前？',opts:['做好热身','直接冲刺','不喝水'],a:0}]},
+ {ico:'🔍',t:'自省练习',d:'检查自己',qs:[{q:'我每周运动？',opts:['3次以上','从不','1次'],a:0},{q:'我学习前？',opts:['会先激活身体','直接开始','总是困'],a:0},{q:'我情绪差？',opts:['会用运动调节','刷手机','硬扛'],a:0}]},
+ {ico:'🎓',t:'智慧检验',d:'约翰·瑞迪金句',qs:[{q:'运动是？',opts:['最强健脑药','浪费时间','老人事'],a:0},{q:'BDNF？',opts:['让大脑长得壮跑得欢','无足轻重','越少越好'],a:0},{q:'不动？',opts:['大脑会退化','没事','更安全'],a:0}]},
+ {ico:'👑',t:'健脑大师挑战',d:'10题综合测验',qs:[{q:'运动对大脑？',opts:['最强营养','没用','有害'],a:0},{q:'BDNF？',opts:['超级肥料','毒素','激素'],a:0},{q:'活跃在？',opts:['海马体','小脑','脑干'],a:0},{q:'抗抑郁？',opts:['天然有效','无效','加重'],a:0},{q:'抗焦虑？',opts:['天然镇静','没用','加重'],a:0},{q:'神经？',opts:['可重塑','固定','退化'],a:0},{q:'老年？',opts:['大脑仍可塑','没救','白费'],a:0},{q:'每周？',opts:['3-4次','1次','10次'],a:0},{q:'最佳？',opts:['有氧+技巧','只举铁','只坐'],a:0},{q:'压力？',opts:['运动调节','硬扛','逃避'],a:0}]}
+];
+const badges=['🏃','🌱','🧠','🌤️','😌','🔗','⏳','🎯','🕑','🏋️','🧭','👑'];
+const badgeNames=['健脑跑者','BDNF园丁','记忆大师','抗抑郁者','镇静大师','可塑性玩家','青春大脑','专注力冠军','压力调节师','运动处方师','决策者','健脑大师'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>

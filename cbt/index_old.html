@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《思维改变生活》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/cbt/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《思维改变生活》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/cbt/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/cbt/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《思维改变生活》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/cbt/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《思维改变生活》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/cbt/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南","image":"https://the-power-of-now.pages.dev/cbt/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《思维改变生活》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>思维改变生活</h1>
+    <p>萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南</p>
+    <span class="tag">认知行为</span><span class="tag">ABC模型</span><span class="tag">情绪管理</span><span class="tag">焦虑</span><span class="tag">正念</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📖 开场 · 本书速览</div>
+  <div class="card">
+    <p><span class="q">《思维改变生活》</span>　·　萨拉·埃德尔曼 · 认知行为疗法入门 · 胡思乱想消除指南</p>
+    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · CBT 核心（免费）</div>
+  <div class="card">
+    <h3>理解 · 思维决定感受</h3>
+    <p><span class="q">不是事情让你难受，是你对事情的想法让你难受。我们如何思考，决定了我们如何感受。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="思维改变生活"></div>
+    <div class="mini">🧠 <b>关键：</b>同一个事件，不同想法，完全不同情绪。改变想法，就能改变感受。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「CBT核心」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · ABC 模型（免费）</div>
+  <div class="card">
+    <h3>理解 · 真正的开关是 B</h3>
+    <p><span class="q">A 触发事件 → B 信念想法 → C 情绪后果。你以为 A 导致 C，其实 B 才是罪魁祸首。</span></p>
+    <div class="imgbox"><img src="art_abc.jpg" alt="ABC模型"></div>
+    <div class="mini">🔤 <b>关键：</b>朋友没回消息：想「她讨厌我」→焦虑；想「她在忙」→没事。B 不同，C 完全不同。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「ABC模型」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 识别错误思维（免费）</div>
+  <div class="card">
+    <h3>理解 · 思维的扭曲</h3>
+    <p><span class="q">灾难化、非黑即白、过度概括、情绪推理——这些扭曲想法是情绪困扰的根源。</span></p>
+    <div class="imgbox"><img src="art_distort.jpg" alt="错误思维"></div>
+    <div class="mini">🔍 <b>关键：</b>先识别，再反驳。给每种扭曲命名，你就不再被它控制。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「识别错误思维」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 驳斥负面认知（免费）</div>
+  <div class="card">
+    <h3>理解 · 用证据说话</h3>
+    <p><span class="q">逻辑驳斥：问证据在哪里？行为驳斥：用行动检验想法。反驳之后，情绪自然缓解。</span></p>
+    <div class="imgbox"><img src="art_dispute.jpg" alt="驳斥"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1SHp4zaE9G&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">⚔️ <b>关键：</b>把想法当假设，去检验，而不是当事实去相信。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「驳斥负面认知」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 正念觉察（免费）</div>
+  <div class="card">
+    <h3>理解 · 不评判地觉察当下</h3>
+    <p><span class="q">念头来了，看见它，让它过去。正念让你与想法拉开距离，不被它带走。</span></p>
+    <div class="imgbox"><img src="art_mindful.jpg" alt="正念"></div>
+    <div class="mini">🧘 <b>关键：</b>你不是你的念头。观察念头的那个人，才是你。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「正念觉察」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 情绪调节（免费）</div>
+  <div class="card">
+    <h3>理解 · 给情绪降温</h3>
+    <p><span class="q">情绪是信号，不是事实。愤怒时先降温再处理，焦虑时检查想法而不是跟着怕。</span></p>
+    <div class="imgbox"><img src="art_emotion.jpg" alt="情绪调节"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Ae6zYsENA&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🌡️ <b>关键：</b>给情绪命名、打分、降温，再决定怎么行动。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「情绪调节」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 行为改变（免费）</div>
+  <div class="card">
+    <h3>理解 · 行动疗愈</h3>
+    <p><span class="q">回避喂养焦虑，行动消除焦虑。小行动积累新经验，新经验改变旧想法。</span></p>
+    <div class="imgbox"><img src="art_action.jpg" alt="行为改变"></div>
+    <div class="mini">🏃 <b>关键：</b>不想做，先做一点。行动会反过来改变想法。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「行为改变」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：战胜自卑与焦虑、管理愤怒、建立思维新习惯 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（战胜自卑与焦虑、管理愤怒、建立思维新习惯）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 战胜自卑与焦虑</div>
+  <div class="card">
+    <h3>理解 · 打破低自尊循环</h3>
+    <p><span class="q">自卑来自苛刻的自我批评。用证据检视批评，用行动积累「我能行」的经验。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1xgTkzwEMZ&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">💪 <b>关键：</b>担忧是想法不是预言。列证据、做计划、去行动。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「战胜自卑」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 管理愤怒</div>
+  <div class="card">
+    <h3>理解 · 愤怒背后的信念</h3>
+    <p><span class="q">愤怒常因某种信念被挑战：他不该这样对我。检查假设，表达需求而不是攻击。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Bhd7BnEt5&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">😠 <b>关键：</b>说「我需要」，不说「你该死」。愤怒是信号，不是武器。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「管理愤怒」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 建立思维新习惯（附行动清单）</div>
+  <div class="card">
+    <h3>理解 · 日日练习</h3>
+    <p>识别 B → 命名扭曲 → 问证据 → 逻辑驳斥 → 行为检验 → 用新想法替代。日日练习，思维就会改变。</p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
+    <table>
+      <tr><th>步骤</th><th>行动</th></tr>
+      <tr><td>1</td><td>情绪波动时，写下 ABC：事件、想法、感受</td></tr>
+      <tr><td>2</td><td>给想法命名：这是灾难化还是过度概括？</td></tr>
+      <tr><td>3</td><td>问证据：支持这个想法的证据是什么？</td></tr>
+      <tr><td>4</td><td>逻辑驳斥：最坏真的会发生吗？</td></tr>
+      <tr><td>5</td><td>行为检验：做一件小行动验证想法</td></tr>
+      <tr><td>6</td><td>每天正念 10 分钟，觉察不评判</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：CBT大师挑战</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」心灵成长专题。配套阅读：《心流》《了不起的我》《遇见未知的自己》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='cbt';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'🧠',t:'CBT核心',d:'思维决定感受',qs:[{q:'谁决定你的感受？',opts:['你的想法','事情本身','别人'],a:0},{q:'CBT核心原则？',opts:['怎么想决定怎么感受','事情决定情绪','运气决定'],a:0},{q:'情绪困扰根源？',opts:['非理性信念','事件本身','他人'],a:0}]},
+ {ico:'🔤',t:'ABC模型',d:'触发-信念-后果',qs:[{q:'A代表？',opts:['触发事件','信念','后果'],a:0},{q:'B代表？',opts:['信念想法','行为','原因'],a:0},{q:'C代表？',opts:['情绪行为后果','事件','错误'],a:0},{q:'真正的开关是？',opts:['B','A','C'],a:0}]},
+ {ico:'🔍',t:'识别错误思维',d:'扭曲想法',qs:[{q:'灾难化？',opts:['把小事想成灾难','实事求是','乐观'],a:0},{q:'非黑即白？',opts:['要么全好要么全坏','灰度思考','全面'],a:0},{q:'过度概括？',opts:['一次失败=永远失败','就事论事','积极'],a:0},{q:'情绪推理？',opts:['我感觉坏所以事实坏','看证据','理性'],a:0}]},
+ {ico:'⚔️',t:'驳斥负面认知',d:'反驳B',qs:[{q:'逻辑驳斥？',opts:['问证据是什么','继续相信','逃避'],a:0},{q:'行为驳斥？',opts:['用行动检验想法','空想','回避'],a:0},{q:'驳斥后？',opts:['情绪自然缓解','更糟糕','没变化'],a:0}]},
+ {ico:'🧘',t:'正念觉察',d:'活在当下',qs:[{q:'正念是？',opts:['不评判地觉察当下','放空大脑','睡着'],a:0},{q:'念头来时？',opts:['看见它让它过','跟着它走','压下去'],a:0},{q:'正念帮助？',opts:['与情绪拉开距离','增强焦虑','逃避'],a:0}]},
+ {ico:'🌡️',t:'情绪调节',d:'给情绪降温',qs:[{q:'愤怒时？',opts:['先降温再处理','立刻爆发','压抑'],a:0},{q:'焦虑来？',opts:['检查想法','跟着怕','硬扛'],a:0},{q:'情绪是？',opts:['信号不是事实','事实','敌人'],a:0}]},
+ {ico:'🏃',t:'行为改变',d:'行动疗愈',qs:[{q:'行动能？',opts:['改变想法','没用','加重'],a:0},{q:'回避？',opts:['喂养焦虑','消除焦虑','勇敢'],a:0},{q:'小行动？',opts:['积累新经验','浪费时间','多余'],a:0}]},
+ {ico:'💪',t:'战胜自卑',d:'低自尊循环',qs:[{q:'自卑来自？',opts:['苛刻的自我批评','能力差','别人'],a:0},{q:'自我批评？',opts:['用证据检视','全盘接受','忽略'],a:0},{q:'自尊提升？',opts:['改变内在对话','靠表扬','靠成功'],a:0}]},
+ {ico:'😨',t:'直面焦虑',d:'担忧拆解',qs:[{q:'担忧是？',opts:['可以检查的想法','事实','预言'],a:0},{q:'最坏可能？',opts:['真的那么糟吗','一定发生','不可承受'],a:0},{q:'应对担忧？',opts:['列证据做计划','反复咀嚼','否认'],a:0}]},
+ {ico:'😠',t:'管理愤怒',d:'愤怒拆解',qs:[{q:'愤怒背后？',opts:['某种信念被挑战','天生脾气','基因'],a:0},{q:'愤怒时想？',opts:['对方的意图假设','发泄','记仇'],a:0},{q:'健康表达？',opts:['说需求不说攻击','忍','爆发'],a:0}]},
+ {ico:'🧭',t:'决策演练',d:'应用场景',qs:[{q:'朋友没回微信？',opts:['她可能在忙','她讨厌我','完蛋了'],a:0},{q:'被拒绝？',opts:['查证再归因','我毫无价值','一定完了'],a:0},{q:'犯错？',opts:['这是一次学习','我完了','我没用'],a:0}]},
+ {ico:'💎',t:'术语配对',d:'核心概念',qs:[{q:'A=？',opts:['触发事件','信念','后果'],a:0},{q:'B=？',opts:['信念','行为','事件'],a:0},{q:'D=？',opts:['驳斥','决定','行动'],a:0}]},
+ {ico:'🛡️',t:'生存法则',d:'思维守则',qs:[{q:'想法是？',opts:['假设不是事实','事实','命令'],a:0},{q:'证据优先？',opts:['问有什么证据','感觉优先','别人说'],a:0},{q:'反驳要？',opts:['具体可操作','笼统','忽略'],a:0}]},
+ {ico:'🔍',t:'自省练习',d:'检查自己',qs:[{q:'我常灾难化？',opts:['觉察到了吗','没想过','不存在'],a:0},{q:'我非黑即白？',opts:['看见了吗','完美','没有'],a:0},{q:'我情绪推理？',opts:['有吗','从不','不知道'],a:0}]},
+ {ico:'🎓',t:'智慧检验',d:'核心金句',qs:[{q:'不是事情而是？',opts:['想法让你难受','别人','环境'],a:0},{q:'B才是？',opts:['情绪开关','背景','原因'],a:0},{q:'改变思维？',opts:['改变感受','无济于事','靠运气'],a:0}]},
+ {ico:'👑',t:'CBT大师挑战',d:'10题综合测验',qs:[{q:'谁决定感受？',opts:['你的想法','事情','别人'],a:0},{q:'A代表？',opts:['触发事件','信念','后果'],a:0},{q:'B代表？',opts:['信念想法','行为','事件'],a:0},{q:'C代表？',opts:['情绪后果','事件','错误'],a:0},{q:'灾难化？',opts:['把小事想成灾难','乐观','实事求是'],a:0},{q:'驳斥方法？',opts:['逻辑与行为','继续想','回避'],a:0},{q:'正念是？',opts:['不评判觉察','放空','睡着'],a:0},{q:'回避？',opts:['喂养焦虑','消除','勇敢'],a:0},{q:'想法是？',opts:['假设不是事实','事实','命令'],a:0},{q:'改变思维？',opts:['改变感受','没用','靠运气'],a:0}]}
+];
+const badges=['🧠','🔤','🔍','⚔️','🧘','🌡️','🏃','💪','😨','😠','🧭','👑'];
+const badgeNames=['思维觉察者','ABC拆解师','错误思维猎人','驳斥大师','正念者','情绪调节师','行动疗愈者','自尊建设者','焦虑拆弹手','愤怒管理师','决策者','CBT大师'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>

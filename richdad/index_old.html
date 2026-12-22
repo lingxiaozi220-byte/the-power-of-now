@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《富爸爸穷爸爸》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="罗伯特·清崎 · 全球销量 4000 万册的理财启蒙第一书">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/richdad/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《富爸爸穷爸爸》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="罗伯特·清崎 · 全球销量 4000 万册的理财启蒙第一书">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/richdad/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/richdad/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《富爸爸穷爸爸》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="罗伯特·清崎 · 全球销量 4000 万册的理财启蒙第一书">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/richdad/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《富爸爸穷爸爸》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/richdad/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"罗伯特·清崎 · 全球销量 4000 万册的理财启蒙第一书","image":"https://the-power-of-now.pages.dev/richdad/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《富爸爸穷爸爸》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>富爸爸穷爸爸</h1>
+    <p>罗伯特·清崎 · 全球销量 4000 万册的理财启蒙第一书</p>
+    <span class="tag">财商</span><span class="tag">资产与负债</span><span class="tag">现金流</span><span class="tag">老鼠赛跑</span><span class="tag">财务自由</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎬 开场视频 · 改变一生的财商课</div>
+  <div class="card">
+    <p>你辛辛苦苦挣的钱，为什么总是不够花？<span class="q">也许你缺的不是努力，而是正确的财商。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 穷爸爸 vs 富爸爸（免费）</div>
+  <div class="card">
+    <h3>理解 · 两种金钱观</h3>
+    <p>穷爸爸说：<span class="q">努力学习，找份好工作。</span>富爸爸说：<span class="q">学会让钱为你工作。</span>差距不在学历，在思维。</p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="两个爸爸"></div>
+    <div class="mini">🧠 <b>关键：</b>穷爸爸教你怎么为钱工作，富爸爸教你怎么让钱为你工作。先改变观念，才能改变口袋。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「两种金钱观」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 资产与负债（免费）</div>
+  <div class="card">
+    <h3>理解 · 全书最核心的定义</h3>
+    <p><span class="q">资产是把钱放进你口袋的东西；负债是把钱从你口袋拿走的东西。</span>富人买资产，穷人只有支出。</p>
+    <div class="imgbox"><img src="art_asset.jpg" alt="资产与负债"></div>
+    <div class="mini">💰 <b>关键：</b>自住房、私家车、信用卡欠款——都是负债！因为它们在持续掏你的钱。除非产生净租金收入，否则房子不是资产。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「资产 vs 负债」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 老鼠赛跑（免费）</div>
+  <div class="card">
+    <h3>理解 · 为什么越忙越穷</h3>
+    <p><span class="q">工作赚钱 → 买负债（车房消费）→ 负债产生支出 → 更拼命工作。这就是老鼠赛跑。</span></p>
+    <div class="imgbox"><img src="art_rat.jpg" alt="老鼠赛跑"></div>
+    <div class="mini">🐭 <b>关键：</b>收入越高，消费越高，永远在跑轮上奔跑。跳出跑轮的唯一方法：把收入拿去积累资产。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「跳出老鼠赛跑」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 现金流象限（免费）</div>
+  <div class="card">
+    <h3>理解 · E S B I 四象限</h3>
+    <p><span class="q">E 雇员（为别人工作）、S 自由职业（为自己工作）、B 企业家（系统为你工作）、I 投资者（钱为你工作）。</span></p>
+    <div class="imgbox"><img src="art_quad.jpg" alt="现金流象限"></div>
+    <div class="mini">🧭 <b>关键：</b>左象限 E/S 用时间换钱，右象限 B/I 用系统和资本赚钱。财务自由在右边。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「现金流象限」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 财务知识（免费）</div>
+  <div class="card">
+    <h3>理解 · 财商四要素</h3>
+    <p><span class="q">会计（看懂数字）、投资（让钱生钱）、市场（供需法则）、法律（税收与保护）。</span></p>
+    <div class="imgbox"><img src="art_know.jpg" alt="财务知识"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV18nbCzfENa&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">📚 <b>关键：</b>学校不教财商，但这恰恰是人生最该学的知识。看懂财务报表，才能掌控财富。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「财务知识」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 关注自己的事业（免费）</div>
+  <div class="card">
+    <h3>理解 · 职业 ≠ 事业</h3>
+    <p><span class="q">职业是你为别人干活，事业是你自己的资产组合。下班后，把精力投入积累资产。</span></p>
+    <div class="imgbox"><img src="art_work.jpg" alt="让钱工作"></div>
+    <div class="mini">🏢 <b>关键：</b>问自己：我的钱在为我工作吗？先积累能产生现金流的资产，再考虑消费升级。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「关注事业」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 克服恐惧与懒惰（免费）</div>
+  <div class="card">
+    <h3>理解 · 财商的最大敌人是情绪</h3>
+    <p><span class="q">害怕亏钱让人不敢行动；懒惰让人用忙碌掩盖思考。富爸爸说：先支付自己，再支付账单。</span></p>
+    <div class="imgbox"><img src="art_free.jpg" alt="财务自由"></div>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV18BxYzdEKk&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🦅 <b>关键：</b>恐惧和贪婪让穷人永远为钱打工。富人用恐惧驱动学习，用欲望驱动行动。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「克服恐惧」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：税收与公司、富人的投资、开始行动 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（税收与公司、富人的投资、开始行动）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 税收与公司</div>
+  <div class="card">
+    <h3>理解 · 富人为何越富</h3>
+    <p><span class="q">富人用公司节税：公司先赚钱，扣除支出再缴税；雇员先缴税，剩下的才是自己的。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1wu4xztE3x&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🏛️ <b>关键：</b>财商四要素中的法律知识：懂税的人合法省税，不懂税的人多交税。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「税收与公司」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 富人的投资</div>
+  <div class="card">
+    <h3>理解 · 财商让你看到机会</h3>
+    <p><span class="q">同样的市场，普通人看到风险，投资者看到机会。财商越高，能把握的机会越多。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1BdTizKEGd&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🎯 <b>关键：</b>投资三要素：增加资产、减少负债、管理现金流。训练自己的财商眼睛，处处是机会。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「富人的投资」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 开始行动（附行动清单）</div>
+  <div class="card">
+    <h3>理解 · 富爸爸的 10 步行动法</h3>
+    <p>找到理由 → 每天选择 → 慎选朋友 → 掌握模式 → 先付自己 → 给经纪人优厚报酬 → 做印第安人（先取后予）→ 用资产买奢侈品 → 先见后信 → 把专家当老师。</p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
+    <table>
+      <tr><th>行动</th><th>怎么落地</th></tr>
+      <tr><td>先支付自己</td><td>拿到收入先存 10%-20% 买资产</td></tr>
+      <tr><td>资产优先</td><td>每次加薪，先加资产再提消费</td></tr>
+      <tr><td>学习财商</td><td>每周读一本财商书/看一堂课</td></tr>
+      <tr><td>建现金流</td><td>找一份能产生被动收入的副业</td></tr>
+      <tr><td>慎选圈子</td><td>与懂钱的人做朋友</td></tr>
+      <tr><td>先见后信</td><td>先行动，后相信结果</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：财商大师挑战</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」财商启蒙专题。配套阅读：《小狗钱钱》《财务自由之路》《巴比伦最富有的人》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='richdad';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'🧠',t:'两种金钱观',d:'穷富思维差',qs:[{q:'穷爸爸说？',opts:['找好工作','买资产','创业'],a:0},{q:'富爸爸说？',opts:['让钱工作','拼命工作','省吃俭用'],a:0},{q:'差距在？',opts:['思维','学历','运气'],a:0}]},
+ {ico:'💰',t:'资产 vs 负债',d:'核心定义',qs:[{q:'资产=？',opts:['放钱进口袋','掏钱出口袋','存银行'],a:0},{q:'负债=？',opts:['掏钱出口袋','放钱进口袋','钱生钱'],a:0},{q:'自住房是？',opts:['负债','资产','都算'],a:0}]},
+ {ico:'🐭',t:'跳出老鼠赛跑',d:'越忙越穷',qs:[{q:'老鼠赛跑=？',opts:['赚-花-借-赚','存-投-富','学习-成长'],a:0},{q:'跳出的方法？',opts:['积累资产','升职加薪','省吃俭用'],a:0},{q:'收入高消费高？',opts:['还在跑轮','自由了','无所谓'],a:0}]},
+ {ico:'🧭',t:'现金流象限',d:'ESBI',qs:[{q:'E=？',opts:['雇员','老板','投资者'],a:0},{q:'I=？',opts:['投资者','员工','自由职业'],a:0},{q:'财务自由在？',opts:['右象限','左象限','中间'],a:0}]},
+ {ico:'📚',t:'财务知识',d:'财商四要素',qs:[{q:'四要素？',opts:['会计投资市场法律','数学语文英语','吃饭睡觉上班'],a:0},{q:'学校教？',opts:['不教财商','教财商','教投资'],a:0},{q:'看懂报表？',opts:['掌控财富','没用的','浪费'],a:0}]},
+ {ico:'🏢',t:'关注事业',d:'职业≠事业',qs:[{q:'事业=？',opts:['资产组合','工作职位','公司名'],a:0},{q:'下班后？',opts:['积累资产','刷手机','躺平'],a:0},{q:'我的钱？',opts:['为我工作','为别人工作','休息'],a:0}]},
+ {ico:'🦅',t:'克服恐惧',d:'财商敌人',qs:[{q:'怕亏钱？',opts:['不敢行动','照常学习','放弃'],a:0},{q:'懒惰？',opts:['用忙掩盖思考','面对','享受'],a:0},{q:'先支付？',opts:['自己','账单','房东'],a:0}]},
+ {ico:'🏛️',t:'税收与公司',d:'合法节税',qs:[{q:'富人用？',opts:['公司节税','逃税','避税'],a:0},{q:'公司先？',opts:['赚再扣再缴','缴再扣','先缴'],a:0},{q:'懂税的人？',opts:['合法省税','多缴税','偷税'],a:0}]},
+ {ico:'🎯',t:'富人的投资',d:'机会视野',qs:[{q:'普通人看到？',opts:['风险','机会','财富'],a:0},{q:'投资者看到？',opts:['机会','风险','问题'],a:0},{q:'财商高？',opts:['机会多','机会少','没差别'],a:0}]},
+ {ico:'💡',t:'认知升级',d:'富人思维',qs:[{q:'挣多少？',opts:['不重要留多少重要','最重要','无所谓'],a:0},{q:'为钱工作？',opts:['穷人的循环','富人的选择','都一样'],a:0},{q:'现金流？',opts:['财富关键','净资产关键','工资关键'],a:0}]},
+ {ico:'🧭',t:'决策演练',d:'买车还是买资产',qs:[{q:'第一辆车？',opts:['二手代步车','豪车','跑车'],a:0},{q:'加薪后？',opts:['先加资产','换大房','买好车'],a:0},{q:'房租？',opts:['覆盖支出才算资产','都是负债','都算'],a:0}]},
+ {ico:'💎',t:'术语配对',d:'核心概念',qs:[{q:'现金流=？',opts:['钱的进出','工资','存款'],a:0},{q:'被动收入=？',opts:['资产产生的','上班赚的','加班费'],a:0},{q:'财务自由=？',opts:['资产覆盖支出','存款百万','年薪百万'],a:0}]},
+ {ico:'🛡️',t:'生存法则',d:'先保本金',qs:[{q:'第一？',opts:['先付自己','先还债','先消费'],a:0},{q:'负债？',opts:['少买','多买','无所谓'],a:0},{q:'资产？',opts:['多积累','多卖','多借'],a:0}]},
+ {ico:'🔍',t:'自省练习',d:'检查财务',qs:[{q:'我的房是？',opts:['负债还是资产','肯定资产','不知道'],a:0},{q:'我加薪后？',opts:['买资产还是消费','换车','旅游'],a:0},{q:'我的现金流？',opts:['正向还是负向','无所谓','不看'],a:0}]},
+ {ico:'🎓',t:'智慧检验',d:'富爸爸金句',qs:[{q:'富人买？',opts:['资产','负债','奢侈品'],a:0},{q:'中产买？',opts:['以为是资产的负债','资产','现金'],a:0},{q:'让钱？',opts:['为你工作','控制你','休息'],a:0}]},
+ {ico:'👑',t:'财商大师挑战',d:'10题综合测验',qs:[{q:'资产=？',opts:['放钱进口袋','掏钱出口袋','存银行'],a:0},{q:'负债=？',opts:['掏钱出口袋','放钱进口袋','钱生钱'],a:0},{q:'老鼠赛跑=？',opts:['赚-花-借-赚','存-投-富','学习成长'],a:0},{q:'I象限=？',opts:['投资者','雇员','自由职业'],a:0},{q:'四要素？',opts:['会计投资市场法律','语数英','吃喝玩乐'],a:0},{q:'先支付？',opts:['自己','账单','房东'],a:0},{q:'富人用？',opts:['公司节税','逃税','偷税'],a:0},{q:'挣多少？',opts:['留多少重要','最重要','无所谓'],a:0},{q:'自住房是？',opts:['负债','资产','都算'],a:0},{q:'财务自由=？',opts:['资产覆盖支出','存款百万','年薪百万'],a:0}]}
+];
+const badges=['📕','🧠','💰','🐭','🧭','📚','🏢','🦅','🏛️','🎯','💡','👑'];
+const badgeNames=['翻开序章','思维觉醒者','资产猎手','跑轮逃脱者','象限洞察者','财商学者','事业主人','勇气战士','税务智士','机会发现者','认知升级者','财商大师'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>

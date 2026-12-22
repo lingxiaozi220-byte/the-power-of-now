@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《聪明的投资者》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0d0f12;--card:#171b21;--gold:#c9a227;--gold2:#f0d98c;--text:#e8edf4;--muted:#7f8ea3;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,.05) 0%,rgba(13,15,18,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(201,162,39,.15);color:var(--gold);border:1px solid rgba(201,162,39,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(201,162,39,.06);border:1px solid rgba(201,162,39,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(13,15,18,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(201,162,39,.08);border:1px dashed rgba(201,162,39,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(201,162,39,.1);color:var(--gold)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="本杰明·格雷厄姆 · 价值投资之父，巴菲特的精神导师">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/intelligent/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《聪明的投资者》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="本杰明·格雷厄姆 · 价值投资之父，巴菲特的精神导师">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/intelligent/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/intelligent/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《聪明的投资者》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="本杰明·格雷厄姆 · 价值投资之父，巴菲特的精神导师">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/intelligent/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《聪明的投资者》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/intelligent/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"本杰明·格雷厄姆 · 价值投资之父，巴菲特的精神导师","image":"https://the-power-of-now.pages.dev/intelligent/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《聪明的投资者》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>聪明的投资者</h1>
+    <p>本杰明·格雷厄姆 · 价值投资之父，巴菲特的精神导师</p>
+    <span class="tag">安全边际</span><span class="tag">市场先生</span><span class="tag">价值投资</span><span class="tag">防御型</span><span class="tag">长期主义</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎬 开场视频 · 为什么大多数人亏损</div>
+  <div class="card">
+    <p>格雷厄姆：<span class="q">投资操作是以深入分析为基础，确保本金安全，并获得满意回报。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Hwecz6EK4&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 投资与投机（免费）</div>
+  <div class="card">
+    <h3>理解 · 你在投资还是在赌博</h3>
+    <p><span class="q">投资需要深入分析、本金安全、满意回报；投机是猜涨跌，赌博是押注。</span></p>
+    <div class="imgbox"><img src="art_invest.jpg" alt="投资与投机"></div>
+    <div class="mini">⚖️ <b>关键：</b>先分清自己是投资者还是投机者。多数人自认投资者，行为却在投机。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「投资 or 投机」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 市场先生（免费）</div>
+  <div class="card">
+    <h3>理解 · 情绪化的报价人</h3>
+    <p><span class="q">市场先生每天报价，时而狂热高价、时而恐慌低价。你只在他便宜时买，昂贵时卖。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1XF2xB3Eer&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="imgbox"><img src="art_market.jpg" alt="市场先生"></div>
+    <div class="mini">🎭 <b>关键：</b>把市场先生当仆人，不当向导。利用情绪，不被情绪控制。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「市场先生应对」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 安全边际（免费）</div>
+  <div class="card">
+    <h3>理解 · 用 5 毛钱买 1 块钱</h3>
+    <p><span class="q">安全边际 = 价格远低于内在价值。即使分析出错，仍有缓冲保护。</span></p>
+    <div class="imgbox"><img src="art_margin.jpg" alt="安全边际"></div>
+    <div class="mini">🛡️ <b>关键：</b>安全边际是投资的核心。没有安全边际的买入，本质是投机。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「安全边际计算」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 内在价值（免费）</div>
+  <div class="card">
+    <h3>理解 · 用天平称公司</h3>
+    <p><span class="q">内在价值 = 公司未来盈利能力的折现。价格围绕价值波动，最终回归价值。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Po4FzbEWM&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="imgbox"><img src="art_intrinsic.jpg" alt="内在价值"></div>
+    <div class="mini">🧮 <b>关键：</b>评估未来盈利能力，不盯当前股价。价值是秤，价格是波动。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「价值评估」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 防御型投资者（免费）</div>
+  <div class="card">
+    <h3>理解 · 少犯错就是赢</h3>
+    <p><span class="q">防御型：不想费太多时间、没有专业背景、不愿承担大风险。追求平均收益+最低风险。</span></p>
+    <div class="imgbox"><img src="art_defensive.jpg" alt="防御型投资者"></div>
+    <div class="mini">🛋️ <b>关键：</b>防御型用简单纪律：股债配比、指数化、定投、分散。别追求跑赢，先保证不亏。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「防御型配置」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 积极型投资者（免费）</div>
+  <div class="card">
+    <h3>理解 · 愿意付出才配超额</h3>
+    <p><span class="q">积极型：愿意投入时间研究，寻找被忽视、被低估的机会。但要警惕：多数人自认积极，行为却懒惰。</span></p>
+    <div class="imgbox"><img src="art_enterprising.jpg" alt="积极型投资者"></div>
+    <div class="mini">💪 <b>关键：</b>积极≠频繁交易。积极是深研究，不是高换手。找不到低估就不买。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「积极型研究」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 分散与定投（免费）</div>
+  <div class="card">
+    <h3>理解 · 不把鸡蛋放一个篮子</h3>
+    <p><span class="q">分散投资 + 定期定额 = 普通人的免费午餐。不择时、不选股，也能获得市场平均回报。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1mXDrBRE7x&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="imgbox"><img src="art_diversify.jpg" alt="分散与定投"></div>
+    <div class="mini">🥚 <b>关键：</b>股债配比 + 指数基金 + 长期定投，是防御型投资者的核心纪律。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「分散配置」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：格雷厄姆十二原则、心理陷阱与情绪管理、实战清单 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（十二原则、心理陷阱、实战清单）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 格雷厄姆的十二原则</div>
+  <div class="card">
+    <h3>理解 · 十二条投资纪律</h3>
+    <p><span class="q">市场先生是你的仆人、永远有安全边际、投机是必然亏损的游戏、别让情绪支配决策……</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1EeKS6RE4q&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">📜 <b>关键：</b>十二原则是行动纲领：分析、安全、分散、长期、独立判断、不预测。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「十二原则」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 心理陷阱与情绪管理</div>
+  <div class="card">
+    <h3>理解 · 最大的敌人是你自己</h3>
+    <p><span class="q">从众、贪婪、恐惧、过度自信、损失厌恶——七亏二平一赚的根源在心理。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Ft5Y6PEbx&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🧠 <b>关键：</b>写投资日记，记录每次买卖的理由。情绪无法消灭，纪律可以驯服它。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「心理陷阱识别」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 聪明的投资者实战清单</div>
+  <div class="card">
+    <h3>理解 · 从认知到行动</h3>
+    <p>一套可执行的清单：<span class="q">认清类型 → 看市场先生脸色 → 算内在价值 → 等安全边际 → 分散配置 → 长期持有 → 定期复盘。</span></p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="实战清单"></div>
+    <table>
+      <tr><th>步骤</th><th>行动</th></tr>
+      <tr><td>1 认清自我</td><td>防御型还是积极型？诚实回答</td></tr>
+      <tr><td>2 配资产</td><td>股债比例，按年龄与风险承受力定</td></tr>
+      <tr><td>3 算价值</td><td>估内在价值，算市盈率与盈利趋势</td></tr>
+      <tr><td>4 等边际</td><td>价格低于价值 30% 以上再买</td></tr>
+      <tr><td>5 分散</td><td>至少 10-30 只，或指数基金</td></tr>
+      <tr><td>6 定投</td><td>定期定额，不择时</td></tr>
+      <tr><td>7 复盘</td><td>每月记录，只与价值比较，不与市场比</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：聪明投资者大师挑战</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」投资理财专题。配套阅读：《证券分析》《巴菲特之道》《穷查理宝典》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='intelligent';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'⚖️',t:'投资 or 投机',d:'分清身份',qs:[{q:'投资核心？',opts:['深入分析+安全','猜涨跌','跟风'],a:0},{q:'投机？',opts:['看趋势猜价','看财报','等价值'],a:0},{q:'多数人？',opts:['自称投资实为投机','都是投资','没有投机'],a:0}]},
+ {ico:'🎭',t:'市场先生应对',d:'情绪报价人',qs:[{q:'市场先生狂热报价？',opts:['可卖给他','赶紧买','恐慌'],a:0},{q:'市场先生恐慌低价？',opts:['可以买入','赶紧跑','绝望'],a:0},{q:'市场先生是？',opts:['仆人','向导','主人'],a:0}]},
+ {ico:'🛡️',t:'安全边际计算',d:'5毛买1块',qs:[{q:'安全边际是？',opts:['价格低于价值','价格越高越好','跟价值无关'],a:0},{q:'作用？',opts:['保护分析出错','保证不跌','预测涨'],a:0},{q:'无边际买入？',opts:['本质投机','价值投资','稳健'],a:0}]},
+ {ico:'🧮',t:'价值评估',d:'内在价值',qs:[{q:'内在价值由？',opts:['未来盈利能力','当前股价','消息面'],a:0},{q:'价格vs价值？',opts:['价格波动价值稳定','都波动','无关'],a:0},{q:'低估时？',opts:['买入','卖出','观望'],a:0}]},
+ {ico:'🛋️',t:'防御型配置',d:'少犯错',qs:[{q:'防御型追求？',opts:['平均收益+低风险','超额收益','暴富'],a:0},{q:'核心工具？',opts:['指数+分散+定投','短线交易','杠杆'],a:0},{q:'防御型目标是？',opts:['不犯大错','跑赢所有人','每天涨停'],a:0}]},
+ {ico:'💪',t:'积极型研究',d:'愿付出才超额',qs:[{q:'积极型？',opts:['深研究找低估','频繁交易','听消息'],a:0},{q:'找不到低估？',opts:['不买','硬买','梭哈'],a:0},{q:'多数自认积极者？',opts:['行为懒惰','研究很深','都很专业'],a:0}]},
+ {ico:'🥚',t:'分散配置',d:'别押一个篮子',qs:[{q:'分散作用？',opts:['降低非系统风险','提高收益','保证赚'],a:0},{q:'定投？',opts:['定期定额不择时','等最低点','追涨'],a:0},{q:'普通人？',opts:['指数基金够用','必须炒股','必须杠杆'],a:0}]},
+ {ico:'📜',t:'十二原则',d:'纪律纲领',qs:[{q:'市场先生？',opts:['仆人','向导','敌人'],a:0},{q:'安全边际？',opts:['永远要有','偶尔要','不需要'],a:0},{q:'投机？',opts:['必然亏损游戏','能赚钱','无所谓'],a:0}]},
+ {ico:'🧠',t:'心理陷阱识别',d:'七亏根源',qs:[{q:'从众？',opts:['危险','聪明','专业'],a:0},{q:'损失厌恶？',opts:['导致拿不住','无所谓','帮助'],a:0},{q:'应对？',opts:['写投资日记','靠意志','跟风'],a:0}]},
+ {ico:'💡',t:'认知升级',d:'价值投资观',qs:[{q:'巴菲特受谁影响？',opts:['格雷厄姆','林奇','索罗斯'],a:0},{q:'核心？',opts:['安全边际','预测','内幕'],a:0},{q:'市场？',opts:['利用它','跟随它','害怕它'],a:0}]},
+ {ico:'🧭',t:'决策演练',d:'买入流程',qs:[{q:'第一步？',opts:['算内在价值','直接买','问专家'],a:0},{q:'第二步？',opts:['等安全边际','追热点','梭哈'],a:0},{q:'第三步？',opts:['分散持有','全仓','杠杆'],a:0}]},
+ {ico:'💎',t:'术语配对',d:'核心概念',qs:[{q:'市场先生？',opts:['情绪化报价人','基金经理','分析师'],a:0},{q:'安全边际？',opts:['价格低于价值','止损线','仓位'],a:0},{q:'防御型？',opts:['求稳少错','激进','投机'],a:0}]},
+ {ico:'🛡️',t:'生存法则',d:'先防亏',qs:[{q:'第一原则？',opts:['不要亏钱','赚快钱','加杠杆'],a:0},{q:'不懂的？',opts:['不碰','照买','梭哈'],a:0},{q:'暴跌时？',opts:['冷静看价值','恐慌抛售','抄底梭哈'],a:0}]},
+ {ico:'🔍',t:'自省练习',d:'检查自己',qs:[{q:'我是哪类？',opts:['诚实判断','想当然积极','不知道'],a:0},{q:'有安全边际？',opts:['买入时有','从不算','不知道'],a:0},{q:'有纪律？',opts:['有投资日记','凭感觉','跟风'],a:0}]},
+ {ico:'🎓',t:'智慧检验',d:'格雷厄姆金句',qs:[{q:'投资？',opts:['分析+安全+回报','猜测+冒险','听消息'],a:0},{q:'市场先生？',opts:['可利用的仆人','可信的向导','同伙'],a:0},{q:'短期看？',opts:['市场是投票机','市场是称重机','市场是赌场'],a:0}]},
+ {ico:'👑',t:'聪明投资者大师挑战',d:'10题综合测验',qs:[{q:'投资与投机？',opts:['分析vs猜测','无区别','投机更好'],a:0},{q:'市场先生？',opts:['仆人','向导','敌人'],a:0},{q:'安全边际？',opts:['核心','次要','不需要'],a:0},{q:'内在价值？',opts:['盈利折现','股价','消息'],a:0},{q:'防御型？',opts:['少错求稳','追涨','赌博'],a:0},{q:'积极型？',opts:['深研究','高换手','跟风'],a:0},{q:'分散？',opts:['降低风险','增加风险','无意义'],a:0},{q:'定投？',opts:['不择时','等低点','追涨'],a:0},{q:'心理陷阱？',opts:['七亏根源','无关','有帮助'],a:0},{q:'短期市场？',opts:['投票机','称重机','赌场'],a:0}]}
+];
+const badges=['📕','⚖️','🎭','🛡️','🧮','🛋️','💪','🥚','📜','🧠','💡','👑'];
+const badgeNames=['翻开序章','身份判定师','市场先生驯服者','安全边际守护者','价值评估师','稳健防御者','深度研究者','分散配置家','原则执行者','心理觉察者','认知升级者','聪明投资者大师'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>

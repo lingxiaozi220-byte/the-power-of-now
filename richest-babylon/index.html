@@ -1,321 +1,1052 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="ink">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《巴比伦最富有的人》多媒体精读 | 熙祺智书</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>熙祺智书 · 精读</title>
 <style>
-:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
-.hero img{width:100%;display:block}
-.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
-.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
-.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
-.hero p{font-size:13.5px;color:#c9d1d9}
-.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
-.sec{margin:24px 0}
-.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
-.card h3:first-child{margin-top:0}
-.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
-.q{color:var(--gold);font-weight:700;font-style:italic}
-.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
-.mini b{color:var(--gold2)}
-.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
-.imgbox img{width:100%;display:block}
-.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%}
-.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
-.game:hover{border-color:var(--gold)}
-.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
-.game p{font-size:13px;color:var(--muted)}
-.game .ico{font-size:26px;margin-bottom:6px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
-.mbox h3{color:var(--gold2);margin-bottom:12px}
-.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
-.mbox .opt:hover{border-color:var(--gold)}
-.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
-.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
-.badge.got{opacity:1;border-color:var(--gold)}
-.badge .bico{font-size:30px}
-.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
-.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
-.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
-.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
-.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
-input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
-input:focus{border-color:var(--gold)}
-.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
-.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
-.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-th{background:rgba(212,160,23,.1);color:var(--gold)}
-.muted{color:var(--muted)}
-@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+:root{
+  --bg:#0e1014; --panel:#161a21; --panel2:#1e232c; --ink:#eae7df; --dim:#9aa2b1;
+  --gold:#d9b26a; --gold2:#f2d79c; --line:rgba(255,255,255,.09); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --ok:#4ec36f; --no:#e46a6a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:18px; --rate:1;
+}
+html[data-theme="paper"]{
+  --bg:#f4efe4; --panel:#fffdf7; --panel2:#f7f1e3; --ink:#2a2420; --dim:#7c7264;
+  --gold:#9c6c2c; --gold2:#7a4f19; --line:rgba(40,30,20,.12); --shadow:0 18px 46px rgba(90,70,40,.16);
+  --ok:#2f8f52; --no:#b8443f;
+}
+html[data-theme="green"]{
+  --bg:#0f211c; --panel:#152c26; --panel2:#1b3630; --ink:#dfeae4; --dim:#8fa79f;
+  --gold:#8fc9a8; --gold2:#d6efdf; --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+img{display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hide{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.bar.solid{border-bottom-color:var(--line)}
+.bar .ic{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border-radius:11px;color:var(--ink);opacity:.85}
+.bar .ic:active{background:var(--panel2);opacity:1}
+.bar .bt{flex:1;text-align:center;font-size:13px;letter-spacing:.06em;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.progline{position:fixed;top:0;left:0;right:0;height:2px;z-index:61;background:transparent}
+.progline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+
+/* ---------- 封面 ---------- */
+#cover{min-height:100vh;display:flex;flex-direction:column;padding-bottom:16px}
+.cvTop{position:relative;height:38vh;min-height:230px;max-height:340px;overflow:hidden;flex:none}
+.cvTop img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);
+  animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.09)}to{transform:scale(1.02)}}
+.cvTop .scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,12,.25) 0%,rgba(8,9,12,.55) 55%,var(--bg) 100%)}
+html[data-theme="paper"] .cvTop .scrim{background:linear-gradient(180deg,rgba(244,239,228,.05) 0%,rgba(244,239,228,.55) 60%,var(--bg) 100%)}
+.cvPanel{position:relative;margin-top:-46px;padding:0 24px;flex:1;z-index:2}
+.kicker{font-size:11.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:14px}
+.cvPanel h1{font-family:var(--serif);font-size:38px;line-height:1.22;letter-spacing:.02em;
+  font-weight:700;margin-bottom:12px;text-shadow:0 4px 24px rgba(0,0,0,.25);
+  text-wrap:balance}
+.cvAuthor{font-size:13.5px;color:var(--dim);line-height:1.9;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chip{font-size:11.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  background:color-mix(in srgb,var(--gold) 8%,transparent);padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:11px 0;margin-bottom:14px}
+.stats div{flex:1;text-align:center;position:relative}
+.stats div+div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold2);letter-spacing:.02em}
+.stats span{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.intro{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink);opacity:.82;margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cta{display:flex;gap:10px}
+.primary{flex:1;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;
+  font-size:15.5px;font-weight:700;letter-spacing:.14em;padding:15px;border-radius:14px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--gold) 28%,transparent);transition:.2s}
+.primary:active{transform:scale(.985)}
+.ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;
+  padding:15px 20px;border-radius:14px;letter-spacing:.08em}
+.resume{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.05em}
+.resume b{color:var(--gold)}
+
+/* ---------- 阅读 ---------- */
+#reader{display:none;padding:66px 0 96px}
+.chapter{max-width:720px;margin:0 auto;padding:0 22px;animation:chIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes chIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chHead{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.chHead .num{font-family:var(--serif);font-size:34px;color:var(--gold);opacity:.5;line-height:1}
+.chHead .lbl{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.chTitle{font-family:var(--serif);font-size:29px;line-height:1.36;margin:2px 0 8px;letter-spacing:.01em}
+.chSub{font-family:var(--serif);font-size:14.5px;color:var(--gold);opacity:.85;margin-bottom:4px;
+  font-style:italic;letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.figure{margin:22px -22px;position:relative;overflow:hidden}
+.figure img{width:100%;max-height:60vh;object-fit:cover}
+.figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -40px 60px -30px var(--bg)}
+.body p{font-family:var(--serif);font-size:var(--fs);line-height:2.1;margin:0 0 20px;
+  text-align:justify;text-justify:inter-ideograph;letter-spacing:.01em}
+.body p:first-child{color:var(--ink)}
+.body p:first-child .sn:first-child{color:var(--gold2);font-weight:600}
+.qseg{color:var(--gold2);font-weight:600}
+.sn{border-radius:4px;transition:background .18s;padding:1px 0}
+.sn.active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+p.marked .sn{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--gold) 65%,transparent)}
+.keyline{margin:24px 0 6px;padding:16px 18px;border-radius:14px;
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  display:flex;gap:12px;align-items:flex-start}
+.keyline .ki{font-size:19px;line-height:1.4}
+.keyline .kt{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink)}
+.keyline .kt b{color:var(--gold2)}
+
+/* 互动 */
+.quizZone{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.zoneHead{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--dim);margin-bottom:16px}
+.zoneHead::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 16px 12px;margin-bottom:12px}
+.q h4{font-size:14.5px;font-weight:600;line-height:1.7;margin-bottom:12px}
+.q h4 em{font-style:normal;color:var(--gold);font-family:var(--serif);margin-right:8px}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13.5px;
+  margin-bottom:8px;transition:.18s;line-height:1.5}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+.q .fb{font-size:12.5px;color:var(--dim);min-height:18px;padding-top:2px}
+
+/* 章节导航 */
+.chNav{display:flex;gap:10px;margin-top:26px}
+.navbtn{flex:1;text-align:center;padding:14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel);font-size:14px;letter-spacing:.06em;color:var(--ink);opacity:.9}
+.navbtn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700;border:none;opacity:1}
+
+/* 底部工具条 */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;z-index:55;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:opacity .3s,transform .3s}
+.dock.away{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.dock button{width:44px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:16px;color:var(--ink);opacity:.8}
+.dock button:active{background:var(--panel2);opacity:1}
+.dock button.on{color:var(--gold);opacity:1}
+.dock .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+
+/* ---------- 抽屉 / 设置 ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;
+  background:var(--panel);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  animation:up .3s cubic-bezier(.2,.8,.3,1);border-top:1px solid var(--line)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel .ph h3{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+.tocItem{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.tocItem .n{font-family:var(--serif);font-size:15px;color:var(--dim);width:24px;flex:none}
+.tocItem .tt{flex:1;font-size:14px;line-height:1.5}
+.tocItem .tt small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.tocItem.done .n{color:var(--gold)}
+.done-tag{font-size:10px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:4px;padding:1px 5px;flex:none;letter-spacing:.05em}
+.tocItem .cur{font-size:11px;color:var(--gold)}
+.setRow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);gap:14px}
+.setRow .lb{font-size:13.5px;color:var(--ink)}
+.setRow .lb small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg b{padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--dim);background:var(--panel2)}
+.seg b.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:16px}
+.stepper span{font-size:13px;min-width:34px;text-align:center;color:var(--gold)}
+
+/* ---------- 完成页 ---------- */
+#finish{display:none;padding:76px 22px 40px;max-width:680px;margin:0 auto}
+.finHead{text-align:center;margin-bottom:26px}
+.finHead .em{font-size:40px;line-height:1;margin-bottom:12px}
+.finHead h2{font-family:var(--serif);font-size:26px;letter-spacing:.04em;margin-bottom:8px}
+.finHead p{font-size:12.5px;color:var(--dim);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.cell b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1.2}
+.cell span{font-size:11px;color:var(--dim);letter-spacing:.08em}
+.badgeWall{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 24px}
+.bd{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 4px;text-align:center;opacity:.28;transition:.3s}
+.bd.got{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.bd .e{font-size:23px;line-height:1.3}
+.bd .nm{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.bd.got .nm{color:var(--gold2)}
+.bigBtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cta2{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:15px;
+  font-size:14px;letter-spacing:.1em}
+.hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.9}
+.hint a{color:var(--gold);text-decoration:none}
+
+/* ---------- 金句卡片 ---------- */
+#cardSheet .panel{text-align:center}
+#cardCv{width:100%;max-width:330px;border-radius:14px;box-shadow:var(--shadow);margin:6px auto 16px}
+.cardActs{display:flex;gap:10px}
+.cardActs .ghost{flex:1;padding:13px}
+.cardActs .primary{flex:1.4;padding:13px;font-size:14px}
+
+/* ---------- 60 秒回顾 ---------- */
+#recap{position:fixed;inset:0;z-index:90;background:#05060a;display:none;overflow:hidden}
+#recap.open{display:block}
+.rcSegs{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.rcSegs i{flex:1;height:2.5px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.rcSegs i::after{content:"";display:block;height:100%;width:0;background:#f2d79c;transition:width .2s linear}
+.rcSegs i.f::after{width:100%}
+.rc{position:absolute;inset:0;display:none}
+.rc.on{display:block;animation:rcIn .6s}
+@keyframes rcIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.rc img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.rc .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.42),rgba(0,0,0,.88) 72%)}
+.rc .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:0 30px;gap:14px}
+.rc .no{font-size:11px;letter-spacing:.3em;color:#f2d79c}
+.rc .t{font-family:var(--serif);font-size:26px;line-height:1.5;color:#fff;letter-spacing:.03em;text-wrap:balance}
+.rc .q{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.72);max-width:520px}
+.rcClose{position:absolute;right:14px;top:34px;z-index:4;width:36px;height:36px;border-radius:9px;
+  color:#fff;opacity:.6;font-size:18px}
+.rcFoot{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:3;font-size:11px;color:rgba(255,255,255,.42);letter-spacing:.2em}
+
+/* ---------- 阅读宇宙：积分 / 签到 / 成就 ---------- */
+.meBar{margin-top:16px;padding:11px 14px;border-radius:13px;display:flex;align-items:center;gap:8px;
+  background:rgba(232,195,126,.07);border:1px solid rgba(232,195,126,.24);font-size:12px;color:#c4b58b;cursor:pointer}
+.meBar b{color:var(--gold);font-family:var(--serif);font-size:14px}
+.meBar .sp{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.meBar .dot{width:7px;height:7px;border-radius:50%;background:#e0654f;box-shadow:0 0 0 3px rgba(224,101,79,.16);flex:none}
+.ptsBig{font-family:var(--serif);font-size:36px;color:var(--gold);line-height:1;letter-spacing:.02em}
+.meRow{display:flex;gap:9px;margin:15px 0 12px}
+.meRow .cellM{flex:1;text-align:center;padding:12px 5px;border-radius:11px;background:#161a21;border:1px solid rgba(255,255,255,.07)}
+.meRow .cellM b{display:block;font-family:var(--serif);font-size:19px;color:#f0e9db;margin-bottom:3px}
+.meRow .cellM span{font-size:10px;color:var(--dim);letter-spacing:.05em}
+.achWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.ach{padding:12px 7px;border-radius:11px;text-align:center;background:#14181f;border:1px solid rgba(255,255,255,.06);opacity:.4}
+.ach.got{opacity:1;border-color:rgba(232,195,126,.45);background:rgba(232,195,126,.08)}
+.ach .e{font-size:19px;line-height:1}
+.ach .n{font-size:10.5px;color:#c5ccd6;margin-top:5px}
+.ach .t{font-size:9px;color:var(--dim);margin-top:2px}
+.checkBtn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(100deg,#e8c37e,#f2d79c);
+  color:#1a1508;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.checkBtn.dis{background:rgba(255,255,255,.08);color:#8a93a1;font-weight:500}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);z-index:120;padding:11px 18px;
+  border-radius:999px;background:rgba(20,23,29,.94);border:1px solid rgba(232,195,126,.5);color:#f2d79c;
+  font-size:12.5px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.28s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<meta name="description" content="乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书">
-<link rel="canonical" href="https://the-power-of-now.pages.dev/richest-babylon/">
-<meta property="og:type" content="book">
-<meta property="og:site_name" content="熙祺智书">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="《巴比伦最富有的人》多媒体精读 | 熙祺智书">
-<meta property="og:description" content="乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书">
-<meta property="og:url" content="https://the-power-of-now.pages.dev/richest-babylon/">
-<meta property="og:image" content="https://the-power-of-now.pages.dev/richest-babylon/art_cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="《巴比伦最富有的人》多媒体精读 | 熙祺智书">
-<meta name="twitter:description" content="乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书">
-<meta name="twitter:image" content="https://the-power-of-now.pages.dev/richest-babylon/art_cover.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《巴比伦最富有的人》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/richest-babylon/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书","image":"https://the-power-of-now.pages.dev/richest-babylon/art_cover.jpg"}</script>
 </head>
 <body>
-<div class="progress">
-  <div class="row"><span>📚 《巴比伦最富有的人》</span><span id="pgTxt">0%</span></div>
-  <div class="bar"><div class="fill" id="pgFill"></div></div>
+
+<div class="progline"><i id="progFill"></i></div>
+<header class="bar" id="bar">
+  <button class="ic" id="btnBack">←</button>
+  <div class="bt" id="barTitle">封面</div>
+  <button class="ic" id="btnToc">☰</button>
+</header>
+
+<section id="cover">
+  <div class="cvTop"><img id="cvImg" alt=""><div class="scrim"></div></div>
+  <div class="cvPanel">
+    <div class="kicker">熙祺智书 · 多媒体精读</div>
+    <h1 id="cvTitle"></h1>
+    <p class="cvAuthor" id="cvAuthor"></p>
+    <div class="chips" id="cvTags"></div>
+    <div class="stats" id="cvStats"></div>
+    <p class="intro" id="cvIntro"></p>
+    <div class="cta">
+      <button class="primary" id="btnStart">开始阅读</button>
+      <button class="ghost" id="btnListen">听书</button>
+    </div>
+    <div class="resume" id="cvResume"></div>
+    <div class="meBar" id="meBar"></div>
+  </div>
+</section>
+
+<section id="reader"><div id="stage"></div></section>
+
+<section id="finish">
+  <div class="finHead">
+    <div class="em" id="finEm">🏅</div>
+    <h2 id="finTitle">读完了</h2>
+    <p id="finSub"></p>
+  </div>
+  <div class="grid" id="finGrid"></div>
+  <div class="zoneHead">成就徽章</div>
+  <div class="badgeWall" id="badgeWall"></div>
+  <div class="bigBtns">
+    <button class="primary" id="btnCard">生成我的金句卡片</button>
+    <button class="cta2" id="btnRecap">60 秒回顾 · 重温全书</button>
+    <button class="cta2" id="btnAgain">从第一章重读</button>
+  </div>
+  <p class="hint">本书来自「熙祺智书」多媒体书库<br><a href="../books.html" target="_blank" rel="noopener">← 回书库，挑下一本</a><br><a id="platLink" href="#" target="_blank" rel="noopener">更多精读 · 音频 · 互动测验 →</a></p>
+</section>
+
+<div class="dock" id="dock">
+  <button id="dkPrev" title="上一章">‹</button>
+  <div class="sep"></div>
+  <button id="dkTts" title="朗读本章">🔊</button>
+  <button id="dkMark" title="划线">✎</button>
+  <button id="dkCard2" title="金句卡片">❖</button>
+  <button id="dkSet" title="设置">Aa</button>
+  <div class="sep"></div>
+  <button id="dkNext" title="下一章">›</button>
 </div>
-<div class="wrap">
 
-<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
-
-<div class="hero">
-  <img src="art_cover.jpg" alt="封面">
-  <div class="mask"></div>
-  <div class="txt">
-    <h1>巴比伦最富有的人</h1>
-    <p>乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书</p>
-    <span class="tag">存下十分之一</span><span class="tag">控制欲望</span><span class="tag">黄金增值</span><span class="tag">保护本金</span><span class="tag">提升能力</span>
+<div class="sheet" id="tocSheet">
+  <div class="mask" data-close="tocSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>目录</h3><button class="ic" data-close="tocSheet">✕</button></div>
+    <div id="tocList"></div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">📖 开场 · 本书速览</div>
-  <div class="card">
-    <p><span class="q">《巴比伦最富有的人》</span>　·　乔治·克拉森 · 财富寓言经典 · 全球销量超百万册的理财启蒙书</p>
-    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
-    <div class="audio-row">
-      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
-      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+<div class="sheet" id="setSheet">
+  <div class="mask" data-close="setSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>阅读设置</h3><button class="ic" data-close="setSheet">✕</button></div>
+    <div class="setRow">
+      <div class="lb">字号<small>正文缩放</small></div>
+      <div class="stepper"><button id="fsMinus">A−</button><span id="fsVal">18</span><button id="fsPlus">A+</button></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">主题<small>夜读 / 纸感 / 护眼</small></div>
+      <div class="seg" id="themeSeg">
+        <b data-th="ink">墨黑</b><b data-th="paper">纸感</b><b data-th="green">护眼</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">朗读语速<small>跟读 / 听书</small></div>
+      <div class="seg" id="rateSeg">
+        <b data-rt="0.85">慢</b><b data-rt="1">常速</b><b data-rt="1.2">快</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">连续听书<small>一章读完自动接下一章</small></div>
+      <div class="seg" id="autoSeg"><b data-auto="0">关</b><b data-auto="1">开</b></div>
+    </div>
+    <div class="setRow" id="bgmRow">
+      <div class="lb">背景音乐<small>低音量环境音，随书播放</small></div>
+      <div class="seg" id="bgmSeg"><b data-bgm="0">关</b><b data-bgm="1">开</b></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">本章标注<small>点句子即可划线收藏</small></div>
+      <div class="stepper"><span id="markCount">0 条</span></div>
     </div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">第 1 课 · 巴比伦的财富秘密（免费）</div>
-  <div class="card">
-    <h3>理解 · 四千年前的理财课</h3>
-    <p><span class="q">巴比伦是古代最富有的城市，不是因为金矿多，而是因为人人懂得理财。克拉森用寓言讲透七条财富法则：存下十分之一、控制欲望、让黄金增值、保护本金、安居置业、提升能力、勤劳致富——今天的理财书讲的还是这些。</span></p>
-    <div class="imgbox"><img src="art_cover.jpg" alt="巴比伦城"></div>
-    <div class="mini">🏛️ <b>关键：</b>财富法则千年不变：储蓄+增值+保本。</div>
-    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「财富七律」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 2 课 · 存下十分之一（免费）</div>
-  <div class="card">
-    <h3>理解 · 第一桶金的起点</h3>
-    <p><span class="q">"把收入的十分之一留给自己。"发薪日的第一件事，不是还债、不是消费，而是先付给自己。十分之一不多，却能启动你的财富机器——本金是所有财富的种子。</span></p>
-    <div class="imgbox"><img src="art_tenth.jpg" alt="存下十分之一"></div>
-    <div class="mini">💰 <b>关键：</b>先存后花，十分之一启动财富机器。</div>
-    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「存下十分之一」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 3 课 · 控制欲望（免费）</div>
-  <div class="card">
-    <h3>理解 · 让支出小于收入</h3>
-    <p><span class="q">欲望无限，收入有限。给每笔支出分类：必要的（衣食住行）和想要的（消费升级）。先满足必要的，再考虑想要的，永远让支出小于收入——省钱不是抠门，是给未来攒子弹。</span></p>
-    <div class="imgbox"><img src="art_desire.jpg" alt="控制欲望"></div>
-    <div class="mini">🧺 <b>关键：</b>支出<收入，欲望才有边界。</div>
-    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「控制欲望」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 4 课 · 让黄金增值（免费）</div>
-  <div class="card">
-    <h3>理解 · 让每一块钱都工作</h3>
-    <p><span class="q">"黄金要为它的主人辛勤工作。"存下的钱不能躺着——学会投资：让钱生钱。本金是鹅，收益是蛋。借给可靠的人、投进可靠的项目，复利和时间会把雪球越滚越大。</span></p>
-    <div class="imgbox"><img src="art_grow.jpg" alt="黄金增值"></div>
-    <div class="mini">🌱 <b>关键：</b>钱不工作，你就得一直工作。</div>
-    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「黄金增值」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 5 课 · 保护本金（免费）</div>
-  <div class="card">
-    <h3>理解 · 不亏钱是第一法则</h3>
-    <p><span class="q">"宁可慢，不可亏。"投资前先问：我了解它吗？借给谁？靠什么还？高收益永远伴随高风险，看不懂的钱不赚。先保本、再求利，这是巴比伦最古老的忠告。</span></p>
-    <div class="imgbox"><img src="art_guard.jpg" alt="保护本金"></div>
-    <div class="mini">🛡️ <b>关键：</b>第一法则：不亏钱。</div>
-    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「保护本金」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 6 课 · 安居置业（免费）</div>
-  <div class="card">
-    <h3>理解 · 有房才有根</h3>
-    <p><span class="q">拥有一座自己的房子，胜过黄金百两：它给你安全感，省下房租，还是一项不断增值的资产。先存首付、再供房、尽早还清——安居才能乐业，才能安心致富。</span></p>
-    <div class="imgbox"><img src="art_home.jpg" alt="安居置业"></div>
-    <div class="mini">🏠 <b>关键：</b>自住房=安心+积累，是财富的根。</div>
-    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「安居置业」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 7 课 · 提升赚钱能力（免费）</div>
-  <div class="card">
-    <h3>理解 · 最好的投资是自己</h3>
-    <p><span class="q">巴比伦工匠手艺越好，收入越高。你也一样：持续学习、精进技能，让雇主和客户愿意为你付更高的价钱。能力是唯一别人抢不走的资产——收入翻倍，储蓄自然翻倍。</span></p>
-    <div class="imgbox"><img src="art_skill.jpg" alt="提升能力"></div>
-    <div class="mini">📚 <b>关键：</b>投资自己，回报率最高。</div>
-    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「提升能力」</button>
-  </div>
-</div>
-
-<div class="sec" id="locked">
-  <div class="sec-t">第 8-10 课 · 付费内容</div>
-  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：勤劳致富、五条黄金法则 + 全部游戏与徽章</div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
-  <div class="card">
-    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（勤劳致富、五条黄金法则、总结复盘）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
-    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
-    <div class="audio-row">
-      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
-      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+<div class="sheet" id="meSheet">
+  <div class="mask" data-close="meSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>我的阅读宇宙</h3><button class="ic" data-close="meSheet">✕</button></div>
+    <div style="text-align:center;margin:8px 0 0">
+      <div class="ptsBig" id="mePts">0</div>
+      <div style="font-size:10.5px;color:var(--dim);letter-spacing:.2em;margin-top:7px">累计积分</div>
     </div>
-    <div id="unlockMsg"></div>
+    <div class="meRow" id="meRow"></div>
+    <button class="checkBtn" id="btnCheck">今日签到 +5</button>
+    <div class="zoneHead" style="margin-top:20px">成就墙 · <span id="achCnt" style="color:var(--gold)">0</span></div>
+    <div class="achWrap" id="achWrap"></div>
+    <p class="hint" style="margin-top:16px;text-align:left">积分规则：读一章 +10 · 速测全对 +15 · 划线 +2 · 读完一本 +50 · 每日签到 +5（连读 7 天 +20）</p>
   </div>
 </div>
 
-<div class="sec" id="secExtra" style="display:none">
-  <div class="sec-t">第 8 课 · 勤劳致富</div>
-  <div class="card">
-    <h3>理解 · 财富偏爱行动者</h3>
-    <p><span class="q">巴比伦人说：财富会逃离懒惰之手，拥抱勤劳之人。把想法变成行动，把行动变成习惯——存钱的习惯、学习的习惯、工作的习惯。日积月累，小钱变大钱。</span></p>
-    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
-    <div class="mini">🧑‍🌾 <b>关键：</b>行动+习惯=财富。</div>
-    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「勤劳致富」</button>
-  </div>
-
-  <div class="sec-t">第 9 课 · 五条黄金法则</div>
-  <div class="card">
-    <h3>理解 · 黄金的脾气</h3>
-    <p>①黄金乐意流向善于储蓄的人；②黄金会为懂得增值的人加倍工作；③黄金会跟随谨慎的人、避开莽撞的人；④黄金逃离不懂行的人；⑤黄金像野马，驾驭它需要智慧和经验。</p>
-    <div class="imgbox"><img src="art_cover.jpg" alt="黄金法则"></div>
-    <div class="mini">🧭 <b>关键：</b>储蓄、增值、谨慎、懂行、经验。</div>
-    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「概念速记」</button>
-  </div>
-
-  <div class="sec-t">第 10 课 · 总结复盘（附行动清单）</div>
-  <div class="card">
-    <h3>理解 · 巴比伦行动清单</h3>
-    <p>发薪先存10%（存下十分之一）→ 列预算控欲望 → 闲置资金让黄金增值 → 投资先保本 → 攒首付拥有家宅 → 精进技能提升收入 → 每天行动积累习惯——七步成为你人生最富有的人。</p>
-    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
-    <table>
-      <tr><th>步骤</th><th>行动</th></tr>
-      <tr><td>1</td><td>发薪日先存收入的10%，存进"鹅"账户</td></tr>
-      <tr><td>2</td><td>列月度预算：必要支出与想要支出分开</td></tr>
-      <tr><td>3</td><td>闲置资金配置：定投指数基金等可靠渠道</td></tr>
-      <tr><td>4</td><td>投资前问三问：懂不懂、借给谁、靠什么还</td></tr>
-      <tr><td>5</td><td>制定购房计划：首付目标+月供测算</td></tr>
-      <tr><td>6</td><td>每月学一门技能，提升主业收入</td></tr>
-    </table>
-    <button class="btn" onclick="openGame(15)">🎮 终局测验：巴比伦富豪挑战</button>
+<div class="sheet" id="cardSheet">
+  <div class="mask" data-close="cardSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>金句卡片</h3><button class="ic" data-close="cardSheet">✕</button></div>
+    <canvas id="cardCv" width="1080" height="1440"></canvas>
+    <div class="cardActs">
+      <button class="ghost" id="btnSwapQuote">换一句</button>
+      <button class="primary" id="btnDownload">保存图片</button>
+    </div>
   </div>
 </div>
 
+<div id="recap">
+  <div class="rcSegs" id="rcSegs"></div>
+  <button class="rcClose" id="rcClose">✕</button>
+  <div class="rcFoot">熙祺智书 · 60 秒回顾</div>
 </div>
+<div id="toast"></div>
 
-<div class="sec">
-  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
-  <div class="games" id="gameHall"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🏅 成就徽章（12 枚）</div>
-  <div class="badges" id="badgeBox"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">📌 更多推荐</div>
-  <div class="card">
-    <p class="muted">本书出自「熙祺智书」投资理财专题 · 财富寓言。配套阅读：《小狗钱钱》《财务自由之路》《富爸爸穷爸爸》。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal">
-  <div class="mbox" id="mbox"></div>
-</div>
-
-<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
-<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
-
+<script id="bookData" type="application/json">{"slug": "richest-babylon", "title": "巴比伦最富有的人", "author": "乔治·克拉森 · 著", "tags": ["财商启蒙", "储蓄", "投资原则", "经典寓言"], "intro": "三千年前的巴比伦人开了一场“如何摆脱贫穷”的会。他们没有金融术语，只有几条能立刻照做的规矩——而这几条，直到今天仍然管用。", "cover": "art_cover.jpg", "chapters": [{"n": 1, "t": "两个穷人，一块泥板", "h": "辛苦不一定换来钱，但一定有原因", "ico": "🏺", "img": "art_cover.jpg", "mini": "关键：老琢磨为什么穷，不如先找出钱为什么留不住。", "paras": [[{"t": "巴比伦的泥板故事里有两个老朋友：班希尔是造城墙的工匠，柯比是吹奏乐器的乐师。两人手艺都不差，干活都卖力，可他们一样穷，一样口袋空空。", "q": false}], [{"t": "柯比说了一句很扎心的话：我们干得比谁都辛苦，赚的却比谁都不够花。天才都在干活，为什么只给天才饭吃，不给他们金子？", "q": false}], [{"t": "班希尔常常一拿到工钱就数一遍，然后想：这笔钱要能买到多少东西？于是买酒、买新衣、买一点短暂的痛快。钱花完，人又变穷，明天再开工。", "q": false}], [{"t": "他们去找城里最富的老人阿尔卡德。老人很直接：不错，钱在你们手里根本待不了一天。", "q": false}], [{"t": "穷人并非不努力，而是努力赚来的钱没有去处。", "q": true}], [{"t": "阿尔卡德给出了第一句忠告，也是全书最重要的那句：你放进钱包里的，先留下一份属于自己。不要把它花掉，也不要暂时借用。", "q": false}], [{"t": "这句听起来太平淡。可它是这本书里所有方法的起点。很多人一生都在等“赚够多少再开始存”，结果那一天永远没有到。", "q": false}]], "game": 0, "gameIndex": 0}, {"n": 2, "t": "先付给自己十分之一", "h": "不是等富了再存，是存了才会富", "ico": "💰", "img": "art_tenth.jpg", "mini": "关键：收入的十分之一，先当成别人的钱，存起来。", "paras": [[{"t": "阿尔卡德说得很具体：每次赚到十块钱，最多花九块。那一块不属于任何人，只属于你自己。", "q": false}], [{"t": "柯比当场反对：我们家就靠我这点收入，十块钱只够吃饭穿衣，怎么可能还留一块？", "q": false}], [{"t": "阿尔卡德的回答几乎是一记耳光：那就把二块塞进钱包，再拿剩下的钱过九块的日子。你现在的日子，可没见你少了哪块肉。", "q": false}], [{"t": "这不是空话。背后的道理很简单：人的开销会自动长到收入的高度。挣十块，就一定花十块；挣二百，就一定花二百。所以关键不是等收入高，而是把储蓄放在花销之前。", "q": false}], [{"t": "先存再花的顺序非常重要。剩下再存，剩下的永远是零。", "q": true}], [{"t": "一个能今天就做的版本：发工资当天，先自动转走 10%，剩下的才是当月预算。不要用意志力对抗消费欲，用顺序对抗。", "q": false}], [{"t": "书里说，这样做一两年，人会有一种新的感觉：不是“我又没了钱”，而是“我有了一点自己的东西”。这层底气会改变一个人花钱的姿态。", "q": false}]], "game": 1, "gameIndex": 1}, {"n": 3, "t": "控制支出，不是减少生活", "h": "欲望会自动膨胀，预算把它收进框里", "ico": "📜", "img": "art_desire.jpg", "mini": "关键：把必要的开销写下来，欲望就没地方插队。", "paras": [[{"t": "第二步，阿尔卡德要求他们做一张预算：把生活的必需开支列出来，然后照着这张单子花钱。", "q": false}], [{"t": "班希尔又抗议：我列了也没用，随便来一笔支出就把单子打乱了。", "q": false}], [{"t": "老人提醒：欲望从来不讲道理。它们会冒出来，等你满足，它们又被满足过的事勾出新的一批。人永远满足不全所有欲望，所以必须有选择。", "q": false}], [{"t": "预算不是为了让你过得苦，而是让你把钱花在真正重要的东西上。它把“哪件事先”这个问题，从情绪手里拿回来。", "q": false}], [{"t": "书里有个说法很实用：第一次做预算，不要做得太漂亮，只求“能执行”。做不到的计划，不如不做。", "q": false}], [{"t": "预算的用处不在于省钱，在于让你看清钱去了哪里。", "q": true}], [{"t": "今天可执行的版本：月末翻三遍账单，标出三类——必要、可优化、不该花。把第三类找出来，下个月那笔钱直接转进储蓄。", "q": false}]], "game": 2, "gameIndex": 2}, {"n": 4, "t": "让金子生金子", "h": "利息是穷人唯一能借到的雇主", "ico": "🌳", "img": "art_grow.jpg", "mini": "关键：钱闲着就是石头，流转起来才生利息。", "paras": [[{"t": "第三步，把存下来的钱放出去，让它生出更小的钱。阿尔卡德说，金子会替人干活，一天二十四小时不停地干。", "q": false}], [{"t": "巴努写道：复利最迷人的地方不在速度，而在方向。你是让钱往里长，还是让钱往外漏，两年看不出差距，十年就是两种人生。", "q": false}], [{"t": "一个粗略的估算：年化 8%，本金大约九年翻一倍，十八年变成四倍。这不是精确公式，但它说明了时间在理财里的分量。", "q": false}], [{"t": "问题是如何让它转起来。书里给的答案很朴素：先学习，再出手。不懂的东西，别放钱进去。", "q": false}], [{"t": "穷人的盲点常常相反：钱不够多，就急着找“一把翻倍”的机会；结果本金第一次就赔光，从此不再有机会。", "q": false}], [{"t": "复利需要的不是好运气，是不中断。前三年不赔光，才有后十年。", "q": true}], [{"t": "一个起步方案：把储蓄分成两份，一份放随取的安全仓位，一份慢慢投到看得懂的资产上，从很小的金额开始，重在养成“让它转”的习惯。", "q": false}]], "game": 3, "gameIndex": 3}, {"n": 5, "t": "保住本金，向行家请教", "h": "第一条投资原则：不要亏钱", "ico": "🛡", "img": "art_guard.jpg", "mini": "关键：听行家的话，别听熟人的话。", "paras": [[{"t": "白银的故事是书里最著名的段落。一位放贷人把五十两银子交给农夫，让他去种牛油果。朋友跑来告诉他，用这个季节种还能再快一些，还能换一种更好的法子。", "q": false}], [{"t": "农夫被说动了，把银子交给那个朋友，让他去批货。结果那人在市场上遇到一群骗子，买回来的所谓货源全是不值钱的破布。", "q": false}], [{"t": "钱没了。放贷人把他叫来，只说了一句：你把金子交给一个不懂这一行的人，等于让没有手艺的人替你干活。", "q": false}], [{"t": "于是他定下两条：不懂的事，不投；要投，就得先找到真正懂这一行的人，而且找的是那个“靠这一行吃过饭”的人，不是“说得好听”的人。", "q": false}], [{"t": "这条原则在生活里非常实用：别问亲戚，别问朋友圈，先问那个在这件事上真做过十年的人。", "q": false}], [{"t": "本金不是用来试错的零用钱，试错只该用你输得起的部分。", "q": true}], [{"t": "同一个道理还有延伸：书里说“不要轻视小钱”。很多人看不上每月几十块的结余，可这几十块一旦进了“会生钱的口袋”，就不再是几十块。", "q": false}]], "game": 4, "gameIndex": 4}, {"n": 6, "t": "拥有自己的房子", "h": "让人安定的东西，也是一种资产", "ico": "🏠", "img": "art_home.jpg", "mini": "关键：先解决安身之处，再谈投资。", "paras": [[{"t": "书里的第七条讲的是房子。阿尔卡德认为，一个人如果连自己住的地方都不安稳，所有节省的努力都会被租金和搬家消耗掉。", "q": false}], [{"t": "他说得很实在：拥有一处属于自己的地方，能把每个月付出去的钱，变成一次一次往自己身上投。", "q": false}], [{"t": "这不是在劝所有人买房。书的年代、土地制度和今天差别很大。它真正想说的是一件事：把生活里最大的固定支出，从“永远属于别人”变成“最终属于自己”。", "q": false}], [{"t": "同理，能减少长期消耗的支出，往往比一次性的消费更划算：买一台修得好的耐用家电，学一项能换钱的手艺，把身体养到不用长期吃药。", "q": false}], [{"t": "花钱之前问一句：这笔钱是把我推向“越来越省力”，还是推向“越来越费钱”？", "q": true}], [{"t": "书上还说，住在自己家里的人，会开始收拾庭院、种花、修屋顶——人一旦认定“这是我的地方”，就会自发地把生活过好。", "q": false}], [{"t": "安定感本身会提高一个人的判断力。焦虑的人做不了长线决定。", "q": false}]], "game": 5, "gameIndex": 5}, {"n": 7, "t": "先还债，再说体面", "h": "还债计划比意志力更靠得住", "ico": "📉", "img": "art_checklist.jpg", "mini": "关键：把收入分成三份，先还、再存、最后花。", "paras": [[{"t": "书里有一段专门讲还债。一个叫达巴尔的年轻人一身债，觉得自己没脸见人，于是打算躲在角落里慢慢还。", "q": false}], [{"t": "阿尔卡德说了一句很有分量的话：被债务困住的人，最不该做的是逃避。躲起来只会让利息长得比你快。", "q": false}], [{"t": "他给了一个十分具体的方案：把收入分成三份——七成用于生活和开支，两成按比例还给债主，一成留给自己。", "q": false}], [{"t": "最后那一成是关键。它让还债的人不至于彻底绝望，也保留了一点“我在变好”的证据。", "q": false}], [{"t": "第二步是去和债主谈。不是等债主上门，而是主动说明：我不躲，我按这个比例还到还清为止。大多数债主会接受，因为一个愿意还的人比一个消失的人值钱。", "q": false}], [{"t": "还债是一段需要体面的路，别把体面省下来。", "q": true}], [{"t": "这个比例不必照搬，但结构可以照搬：一部分活下去，一部分还给过去，一部分留给未来。三份都有，人才走得动。", "q": false}]], "game": 6, "gameIndex": 6}, {"n": 8, "t": "好运只跟行动的人走", "h": "先迈出一步，机会才会落到你身上", "ico": "⚡", "img": "art_skill.jpg", "mini": "关键：拖延会把一切好消息改写成坏消息。", "paras": [[{"t": "书里最常说的一句话是：机会在哪里？在行动的人手里。巴比伦人相信，好运只肯跟着那些肯动手的人。", "q": false}], [{"t": "他们有个故事：一个猎人在河边捡到一只受伤的鸟，鸟说“放了我，我告诉你宝藏在哪里”。猎人很高兴，但他说，等我明天带工具来。第二天鸟就飞走了。", "q": false}], [{"t": "这故事讲得很土，但意思很扎人：你拖延的每一步，都是在把“现在能做的事”变成“以后做不了的事”。", "q": false}], [{"t": "阿尔卡德还提了一件事：真正的富人不是靠一次运气，而是靠每天做一点点正确的事。存一点钱，还一点债，学一点东西，问一个懂的人。", "q": false}], [{"t": "书里把这种坚持称作“让金子继续工作”。它不需要意志力很强，它需要的是每天同一个小动作。", "q": false}], [{"t": "最好的开始时间是十年前，其次是今天。", "q": true}], [{"t": "全书的方法加起来只有五句：存下十分之一；做预算；让钱生钱；保住本金并请教行家；先把债还掉。三千年前的准则，今天的银行、基金、账单系统里仍然有效。", "q": false}], [{"t": "难的不是知道，是从今天晚上开始。", "q": false}]], "game": 7, "gameIndex": 7}], "games": [{"ico": "🏺", "t": "为何总是没钱", "d": "第 1 章 · 两个穷人，一块泥板", "qs": [{"q": "班希尔和柯比为什么穷？", "opts": ["手艺太差", "干活不卖力", "钱在手里待不住", "运气不好"], "a": 2}, {"q": "阿尔卡德给的第一句忠告是？", "opts": ["先赚大钱", "先借钱做买卖", "先留下一份属于自己的钱", "先做预算"], "a": 2}, {"q": "作者认为穷人真正的问题是什么？", "opts": ["不够努力", "努力赚来的钱没有去处", "没有技能", "没有贵人"], "a": 1}]}, {"ico": "💰", "t": "十分之一", "d": "第 2 章 · 先付给自己", "qs": [{"q": "阿尔卡德说的第一件具体做法是？", "opts": ["每次赚十块最多花九块", "把开销砍半", "少吃饭", "多做兼职"], "a": 0}, {"q": "为什么“剩下再存”行不通？", "opts": ["因为利息太低", "因为剩下的永远是零", "因为银行不收", "因为会被家人拿走"], "a": 1}, {"q": "作者强调储蓄的关键是什么？", "opts": ["意志力", "等收入变高", "顺序：先存再花", "记账"], "a": 2}]}, {"ico": "📜", "t": "预算", "d": "第 3 章 · 控制支出不是减少生活", "qs": [{"q": "作者认为欲望的特点是什么？", "opts": ["可以完全满足", "会被满足后勾出新的一批", "越压越好", "从不变化"], "a": 1}, {"q": "预算的真正用处是？", "opts": ["省钱", "让人看清钱去了哪里", "减少娱乐", "显得自律"], "a": 1}, {"q": "第一次做预算应该追求什么？", "opts": ["做得漂亮", "能执行", "覆盖面广", "极致节省"], "a": 1}]}, {"ico": "🌳", "t": "让它生钱", "d": "第 4 章 · 让金子生金子", "qs": [{"q": "阿尔卡德说金子会替人干什么？", "opts": ["干活，二十四小时不停", "休息", "涨价", "隐藏"], "a": 0}, {"q": "按年化 8% 粗算，本金大约多久翻一倍？", "opts": ["三年", "九年", "二十年", "三十年"], "a": 1}, {"q": "复利最需要什么？", "opts": ["好运", "一年翻倍的机会", "不中断", "高频交易"], "a": 2}]}, {"ico": "🛡", "t": "白银的教训", "d": "第 5 章 · 保住本金，向行家请教", "qs": [{"q": "农夫的白银为什么没了？", "opts": ["被偷了", "交给不懂这一行的人", "借给了亲戚", "买了房子"], "a": 1}, {"q": "作者建议向谁请教？", "opts": ["亲戚", "朋友圈里说得好的", "靠这一行吃过饭的行家", "运气好的人"], "a": 2}, {"q": "关于试错，作者的主张是？", "opts": ["不要试错", "只用输得起的部分去试", "用所有本金试", "让别人试"], "a": 1}]}, {"ico": "🏠", "t": "安身之处", "d": "第 6 章 · 拥有自己的房子", "qs": [{"q": "书里强调房子，真正想说的道理是？", "opts": ["必须买房", "把最大的固定支出变成最终属于自己", "房租会涨", "房子能保值"], "a": 1}, {"q": "作者认为哪类支出更划算？", "opts": ["一次性消费", "减少长期消耗的支出", "面子消费", "频繁更换"], "a": 1}, {"q": "安定感对判断力的作用是什么？", "opts": ["妨碍判断", "让焦虑的人做不了长线决定，安定能提升判断力", "毫无关系", "只影响情绪"], "a": 1}]}, {"ico": "📉", "t": "还债计划", "d": "第 7 章 · 先还债，再说体面", "qs": [{"q": "达巴尔的错误做法是？", "opts": ["主动谈还款", "躲起来慢慢还", "做预算", "多打一份工"], "a": 1}, {"q": "作者给的三份收入分配是？", "opts": ["全还债", "七成生活、两成还债、一成留自己", "五成生活、五成还债", "全存起来"], "a": 1}, {"q": "为什么要留那一成给自己？", "opts": ["为了享乐", "保留“我在变好”的证据，避免绝望", "为了利息", "为了面子"], "a": 1}]}, {"ico": "⚡", "t": "行动与好运", "d": "第 8 章 · 好运只跟行动的人走", "qs": [{"q": "猎人放走鸟的寓意是？", "opts": ["机会会一直等", "拖延会把可做的事变成做不了的事", "鸟不可信", "工具很重要"], "a": 1}, {"q": "作者认为富人靠什么？", "opts": ["一次大运气", "每天做一点点正确的事", "家世", "天赋"], "a": 1}, {"q": "全书方法的核心可以概括为？", "opts": ["多赚钱", "存十分之一、做预算、让钱生钱、保本、还债", "极简生活", "投机"], "a": 1}]}], "badges": ["🏺", "💰", "📜", "🌳", "🛡", "🏠", "📉", "⚡"], "badgeNames": ["泥板之问", "十分之一", "预算之框", "复利之树", "白银之训", "安身之居", "还债之路", "行动之运"], "platform": "https://4kyy5784jsu53.doubao.link/app/app_17dxnfyt8s2", "bgm": "bgm.wav", "chars": 2763, "quizCount": 24, "badgeCount": 8, "_src": "json"}</script>
 <script>
-const SLUG='richest-babylon';
-const FREE=7;
-let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
-const games=[
- {ico:'🏛️',t:'财富七律',d:'认识法则',qs:[{q:'第一条？',opts:['存下十分之一','先花完','无感'],a:0},{q:'几条？',opts:['七条','三条','无感'],a:0},{q:'源自？',opts:['巴比伦','华尔街','无感'],a:0}]},
- {ico:'💰',t:'存下十分之一',d:'第一桶金',qs:[{q:'存多少？',opts:['十分之一','全部','无感'],a:0},{q:'先做？',opts:['先付给自己','先还债','无感'],a:0},{q:'目的？',opts:['积累本金','消费','无感'],a:0}]},
- {ico:'🧺',t:'控制欲望',d:'量入为出',qs:[{q:'欲望？',opts:['分清需要和想要','全满足','无感'],a:0},{q:'预算？',opts:['必要支出','随心花','无感'],a:0},{q:'钱袋？',opts:['让支出小于收入','月光','无感'],a:0}]},
- {ico:'🌱',t:'黄金增值',d:'钱生钱',qs:[{q:'闲置黄金？',opts:['让它工作','藏着','无感'],a:0},{q:'增值靠？',opts:['复利+时间','一夜暴富','无感'],a:0},{q:'投给谁？',opts:['可靠的人','陌生人','无感'],a:0}]},
- {ico:'🛡️',t:'保护本金',d:'安全第一',qs:[{q:'投资前？',opts:['了解风险','只看收益','无感'],a:0},{q:'借给谁？',opts:['可信赖','来者不拒','无感'],a:0},{q:'秘诀？',opts:['不亏钱','赚快钱','无感'],a:0}]},
- {ico:'🏠',t:'安居置业',d:'拥有家宅',qs:[{q:'住房？',opts:['拥有自己的家','一直租房','无感'],a:0},{q:'意义？',opts:['安心+积累','负担','无感'],a:0},{q:'还清？',opts:['尽早','拖延','无感'],a:0}]},
- {ico:'📚',t:'提升能力',d:'增加收入',qs:[{q:'收入靠？',opts:['技能提升','运气','无感'],a:0},{q:'学习？',opts:['持续投资自己','停止','无感'],a:0},{q:'工匠？',opts:['练到最好','凑合','无感'],a:0}]},
- {ico:'🧑‍🌾',t:'勤劳致富',d:'行动原则',qs:[{q:'财富给谁？',opts:['勤劳者','懒汉','无感'],a:0},{q:'行动？',opts:['现在就做','拖延','无感'],a:0},{q:'坚持？',opts:['日积月累','三天打鱼','无感'],a:0}]},
- {ico:'💡',t:'概念速记',d:'核心关键词',qs:[{q:'第一律？',opts:['存下十分之一','消费','无感'],a:0},{q:'第三律？',opts:['让黄金增值','藏起来','无感'],a:0},{q:'第五律？',opts:['拥有家宅','租房','无感'],a:0}]},
- {ico:'🔎',t:'自省练习',d:'检查理解',qs:[{q:'我的十分之一？',opts:['在存','没有','无'],a:0},{q:'我的欲望？',opts:['在控制','失控','无'],a:0},{q:'我的黄金？',opts:['在工作','闲置','无'],a:0}]},
- {ico:'🧭',t:'财富启示',d:'学到什么',qs:[{q:'最重要？',opts:['自律储蓄','运气','无感'],a:0},{q:'第二？',opts:['让钱工作','藏钱','无感'],a:0},{q:'保障？',opts:['保护本金','追求高收益','无感'],a:0}]},
- {ico:'📖',t:'金句补全',d:'经典语句',qs:[{q:'"财富属于"？',opts:['善于储蓄的人','挥霍的人','无感'],a:0},{q:'"黄金喜欢"？',opts:['勤劳的人','懒惰的人','无感'],a:0},{q:'"聪明投资"？',opts:['先保本','先冒险','无感'],a:0}]},
- {ico:'🧩',t:'情境判断',d:'对号入座',qs:[{q:'发薪日？',opts:['先存10%','先消费','无感'],a:0},{q:'想买东西？',opts:['问必要吗','直接买','无感'],a:0},{q:'有人借钱？',opts:['看信用','就借','无感'],a:0}]},
- {ico:'🔄',t:'财富闭环',d:'四步闭环',qs:[{q:'理解？',opts:['七律','运气','无感'],a:0},{q:'记忆？',opts:['十分之一','挥霍','无感'],a:0},{q:'练习？',opts:['预算+储蓄','月光','无感'],a:0}]},
- {ico:'🚀',t:'应用演练',d:'落地理解',qs:[{q:'我懂储蓄？',opts:['懂','不','无'],a:0},{q:'我懂增值？',opts:['懂','不','无'],a:0},{q:'我懂保本？',opts:['懂','不','无'],a:0}]},
- {ico:'👑',t:'巴比伦富豪挑战',d:'10题综合测验',qs:[{q:'第一条？',opts:['存下十分之一','先花完','无感'],a:0},{q:'存多少？',opts:['十分之一','全部','无感'],a:0},{q:'欲望？',opts:['分清需要想要','全满足','无感'],a:0},{q:'闲置黄金？',opts:['让它工作','藏着','无感'],a:0},{q:'投资前？',opts:['了解风险','只看收益','无感'],a:0},{q:'住房？',opts:['拥有自己的家','一直租房','无感'],a:0},{q:'收入靠？',opts:['技能提升','运气','无感'],a:0},{q:'财富给谁？',opts:['勤劳者','懒汉','无感'],a:0},{q:'最重要？',opts:['自律储蓄','运气','无感'],a:0},{q:'聪明投资？',opts:['先保本','先冒险','无感'],a:0}]}
-];
-const badges=['🏛️','💰','🧺','🌱','🛡️','🏠','📚','🧑‍🌾','💡','🔎','🧭','👑'];
-const badgeNames=['财富法则家','十分之一践行者','欲望管理者','黄金增值师','本金守护者','安居置业家','能力提升者','勤劳致富人','概念掌握者','自省者','财富洞察者','巴比伦富豪'];
-let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
-function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
-function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
-function track(ev){try{const k='xz_events_'+SLUG;const q=JSON.parse(localStorage.getItem(k)||'[]');q.push({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest',ts:Date.now()});localStorage.setItem(k,JSON.stringify(q.slice(-100)));}catch(e){}}
-function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
-function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
-function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
-function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
-function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
-function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
-function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
-function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
-function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
-setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
-function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
-document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
-if(unlocked){showAll();}
-initGames();renderBadges();updateProgress();track('view');
+const BOOK = JSON.parse(document.getElementById('bookData').textContent);
+const games = [{"ico": "🏺", "t": "为何总是没钱", "d": "第 1 章 · 两个穷人，一块泥板", "qs": [{"q": "班希尔和柯比为什么穷？", "opts": ["手艺太差", "干活不卖力", "钱在手里待不住", "运气不好"], "a": 2}, {"q": "阿尔卡德给的第一句忠告是？", "opts": ["先赚大钱", "先借钱做买卖", "先留下一份属于自己的钱", "先做预算"], "a": 2}, {"q": "作者认为穷人真正的问题是什么？", "opts": ["不够努力", "努力赚来的钱没有去处", "没有技能", "没有贵人"], "a": 1}]}, {"ico": "💰", "t": "十分之一", "d": "第 2 章 · 先付给自己", "qs": [{"q": "阿尔卡德说的第一件具体做法是？", "opts": ["每次赚十块最多花九块", "把开销砍半", "少吃饭", "多做兼职"], "a": 0}, {"q": "为什么“剩下再存”行不通？", "opts": ["因为利息太低", "因为剩下的永远是零", "因为银行不收", "因为会被家人拿走"], "a": 1}, {"q": "作者强调储蓄的关键是什么？", "opts": ["意志力", "等收入变高", "顺序：先存再花", "记账"], "a": 2}]}, {"ico": "📜", "t": "预算", "d": "第 3 章 · 控制支出不是减少生活", "qs": [{"q": "作者认为欲望的特点是什么？", "opts": ["可以完全满足", "会被满足后勾出新的一批", "越压越好", "从不变化"], "a": 1}, {"q": "预算的真正用处是？", "opts": ["省钱", "让人看清钱去了哪里", "减少娱乐", "显得自律"], "a": 1}, {"q": "第一次做预算应该追求什么？", "opts": ["做得漂亮", "能执行", "覆盖面广", "极致节省"], "a": 1}]}, {"ico": "🌳", "t": "让它生钱", "d": "第 4 章 · 让金子生金子", "qs": [{"q": "阿尔卡德说金子会替人干什么？", "opts": ["干活，二十四小时不停", "休息", "涨价", "隐藏"], "a": 0}, {"q": "按年化 8% 粗算，本金大约多久翻一倍？", "opts": ["三年", "九年", "二十年", "三十年"], "a": 1}, {"q": "复利最需要什么？", "opts": ["好运", "一年翻倍的机会", "不中断", "高频交易"], "a": 2}]}, {"ico": "🛡", "t": "白银的教训", "d": "第 5 章 · 保住本金，向行家请教", "qs": [{"q": "农夫的白银为什么没了？", "opts": ["被偷了", "交给不懂这一行的人", "借给了亲戚", "买了房子"], "a": 1}, {"q": "作者建议向谁请教？", "opts": ["亲戚", "朋友圈里说得好的", "靠这一行吃过饭的行家", "运气好的人"], "a": 2}, {"q": "关于试错，作者的主张是？", "opts": ["不要试错", "只用输得起的部分去试", "用所有本金试", "让别人试"], "a": 1}]}, {"ico": "🏠", "t": "安身之处", "d": "第 6 章 · 拥有自己的房子", "qs": [{"q": "书里强调房子，真正想说的道理是？", "opts": ["必须买房", "把最大的固定支出变成最终属于自己", "房租会涨", "房子能保值"], "a": 1}, {"q": "作者认为哪类支出更划算？", "opts": ["一次性消费", "减少长期消耗的支出", "面子消费", "频繁更换"], "a": 1}, {"q": "安定感对判断力的作用是什么？", "opts": ["妨碍判断", "让焦虑的人做不了长线决定，安定能提升判断力", "毫无关系", "只影响情绪"], "a": 1}]}, {"ico": "📉", "t": "还债计划", "d": "第 7 章 · 先还债，再说体面", "qs": [{"q": "达巴尔的错误做法是？", "opts": ["主动谈还款", "躲起来慢慢还", "做预算", "多打一份工"], "a": 1}, {"q": "作者给的三份收入分配是？", "opts": ["全还债", "七成生活、两成还债、一成留自己", "五成生活、五成还债", "全存起来"], "a": 1}, {"q": "为什么要留那一成给自己？", "opts": ["为了享乐", "保留“我在变好”的证据，避免绝望", "为了利息", "为了面子"], "a": 1}]}, {"ico": "⚡", "t": "行动与好运", "d": "第 8 章 · 好运只跟行动的人走", "qs": [{"q": "猎人放走鸟的寓意是？", "opts": ["机会会一直等", "拖延会把可做的事变成做不了的事", "鸟不可信", "工具很重要"], "a": 1}, {"q": "作者认为富人靠什么？", "opts": ["一次大运气", "每天做一点点正确的事", "家世", "天赋"], "a": 1}, {"q": "全书方法的核心可以概括为？", "opts": ["多赚钱", "存十分之一、做预算、让钱生钱、保本、还债", "极简生活", "投机"], "a": 1}]}];
+const badges = ["🏺", "💰", "📜", "🌳", "🛡", "🏠", "📉", "⚡"];
+const badgeNames = ["泥板之问", "十分之一", "预算之框", "复利之树", "白银之训", "安身之居", "还债之路", "行动之运"];
 </script>
-<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+<script>
+(function(){
+'use strict';
+const SKEY = 'xz2_' + BOOK.slug;
+const DEF = {ch:0, done:[], marks:[], badges:[], sec:0, days:[], lastDay:'', awarded:[], bgm:false, fin:false};
+let S = (function(){
+  try{ const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(SKEY)||'{}')); return s; }catch(e){ return Object.assign({},DEF); }
+})();
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function touchStreak(){
+  const t = today();
+  if(S.lastDay !== t){
+    if(S.lastDay){
+      const p = new Date(S.lastDay), n = new Date(t);
+      const diff = Math.round((n-p)/86400000);
+      if(diff === 1) S.days.push(t); else if(diff > 1) S.days = [t];
+    } else S.days = [t];
+    S.lastDay = t; save();
+  }
+}
+touchStreak();
+
+/* ---------- 阅读宇宙：跨书积分 / 签到 / 成就 ---------- */
+const MKEY = 'xz_me';
+const ACH = [
+  {id:'c1',  e:'📖', n:'翻开第一页', t:'读完第 1 章',      ok:s=>s.chapters>=1},
+  {id:'c10', e:'📚', n:'十章精读',   t:'累计读满 10 章',   ok:s=>s.chapters>=10},
+  {id:'c30', e:'🏛', n:'三十章通读', t:'累计读满 30 章',   ok:s=>s.chapters>=30},
+  {id:'s3',  e:'🔥', n:'连读三日',   t:'连续签到 3 天',    ok:s=>s.streak>=3},
+  {id:'s7',  e:'⚡', n:'七日不断',   t:'连续签到 7 天',    ok:s=>s.streak>=7},
+  {id:'b1',  e:'🏅', n:'第一枚徽章', t:'章末速测全对',     ok:s=>s.badges>=1},
+  {id:'k20', e:'✎', n:'二十条划线', t:'划满 20 条',       ok:s=>s.marks>=20},
+  {id:'f1',  e:'🎓', n:'读完一本',   t:'读完任意一本',     ok:s=>s.books>=1},
+  {id:'f3',  e:'👑', n:'读完三本',   t:'累计读完 3 本',    ok:s=>s.books>=3},
+];
+let ME = (function(){
+  const d = {pts:0, days:[], last:'', chapters:0, badges:0, marks:0, books:0, achv:[]};
+  try{ return Object.assign(d, JSON.parse(localStorage.getItem(MKEY)||'{}')); }catch(e){ return d; }
+})();
+function meSave(){ try{ localStorage.setItem(MKEY, JSON.stringify(ME)); }catch(e){} }
+function meStreak(){
+  if(!ME.days.length) return 0;
+  const t = today(), y = (()=>{ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); })();
+  const last = ME.days[ME.days.length-1];
+  if(last !== t && last !== y) return 0;
+  let n = 1;
+  for(let i=ME.days.length-1; i>0; i--){
+    const a = new Date(ME.days[i]), b = new Date(ME.days[i-1]);
+    if(Math.round((a-b)/86400000) === 1) n++; else break;
+  }
+  return n;
+}
+function meStats(){
+  return {pts:ME.pts, chapters:ME.chapters, badges:ME.badges, marks:ME.marks, books:ME.books, streak:meStreak()};
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+function grant(n){
+  ME.pts = Math.max(0, ME.pts + n); meSave(); refreshMe();
+}
+function refreshMe(){
+  const s = meStats();
+  ACH.forEach(a=>{ if(!ME.achv.includes(a.id) && a.ok(s)){ ME.achv.push(a.id); meSave(); toast('🏅 解锁成就 · ' + a.n); } });
+  const bar = $('#meBar');
+  if(bar){
+    const checked = ME.last === today();
+    bar.innerHTML = '<span>🏅</span><span>阅读宇宙 · <b>'+ME.pts+'</b> 积分</span>'+
+      '<span style="color:var(--dim)">连读 '+s.streak+' 天 · 成就 '+ME.achv.length+'/'+ACH.length+'</span>'+
+      '<span class="sp">'+(checked?'今日已签到':'签到 +5')+'</span>'+(checked?'':'<i class="dot"></i>');
+  }
+  const pts = $('#mePts'); if(pts) pts.textContent = ME.pts;
+  const row = $('#meRow');
+  if(row) row.innerHTML = [
+    ['<b>'+ME.chapters+'</b>','累计精读章'],
+    ['<b>'+ME.badges+'</b>','枚徽章'],
+    ['<b>'+ME.marks+'</b>','条划线'],
+    ['<b>'+s.streak+'</b>','天连读']
+  ].map(x=>'<div class="cellM">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const wrap = $('#achWrap');
+  if(wrap) wrap.innerHTML = ACH.map(a=>{
+    const got = ME.achv.includes(a.id);
+    return '<div class="ach'+(got?' got':'')+'"><div class="e">'+(got?a.e:'🔒')+'</div>'+
+      '<div class="n">'+a.n+'</div><div class="t">'+a.t+'</div></div>';
+  }).join('');
+  const cnt = $('#achCnt'); if(cnt) cnt.textContent = ME.achv.length;
+  const btn = $('#btnCheck');
+  if(btn){
+    const checked = ME.last === today();
+    btn.classList.toggle('dis', checked);
+    btn.textContent = checked ? '今天已签到 · 明天再来' : '今日签到 +5';
+  }
+}
+
+/* ---------- 背景音乐 ---------- */
+let bgmEl = null, bgmTimer = null;
+function fadeBgm(target){
+  if(!bgmEl) return;
+  clearInterval(bgmTimer);
+  const step = bgmEl.volume < target ? 0.025 : -0.025;
+  bgmTimer = setInterval(()=>{
+    const v = bgmEl.volume + step;
+    if((step > 0 && v >= target) || (step < 0 && v <= target)){
+      bgmEl.volume = Math.max(0, Math.min(1, target)); clearInterval(bgmTimer);
+      if(target === 0) bgmEl.pause();
+    } else bgmEl.volume = Math.max(0, Math.min(1, v));
+  }, 70);
+}
+function initBgm(){
+  if(!BOOK.bgm){ const r = $('#bgmRow'); if(r) r.style.display = 'none'; return; }
+  bgmEl = new Audio(encodeURI(BOOK.bgm));
+  bgmEl.loop = true; bgmEl.volume = 0;
+  applyBgm();
+}
+function applyBgm(){
+  document.querySelectorAll('#bgmSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.bgm) === String(S.bgm?1:0)));
+  if(!bgmEl) return;
+  if(S.bgm){ bgmEl.play().then(()=>fadeBgm(0.16)).catch(()=>{ S.bgm=false; save(); applyBgm(); }); }
+  else fadeBgm(0);
+}
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const d=document.createElement(tag); if(cls)d.className=cls; if(html!=null)d.innerHTML=html; return d; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHAPTERS = BOOK.chapters || [];
+const TOTAL = CHAPTERS.length;
+const MARKERS = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+
+/* ---------- 状态与进度 ---------- */
+function overallPct(){
+  if(!TOTAL) return 0;
+  const n = Math.max(S.ch, 0) / TOTAL * 100;
+  return Math.min(100, Math.round(n));
+}
+function setProgress(){
+  const p = overallPct();
+  $('#progFill').style.width = p + '%';
+}
+
+/* ---------- 封面 ---------- */
+function renderCover(){
+  document.title = '《' + BOOK.title + '》精读 · 熙祺智书';
+  const cover = BOOK.cover;
+  if(cover){ $('#cvImg').src = cover; } else { $('.cvTop').style.display='none'; }
+  $('#cvTitle').textContent = BOOK.title;
+  $('#cvAuthor').textContent = BOOK.author || '';
+  $('#cvTags').innerHTML = (BOOK.tags||[]).slice(0,5).map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+  const minutes = Math.max(3, Math.round((BOOK.chars||0)/400));
+  $('#cvStats').innerHTML = [
+    ['<b>'+TOTAL+'</b>','章精读'],
+    ['<b>'+minutes+'</b>','分钟读完'],
+    ['<b>'+((BOOK.quizCount||0))+'</b>','道互动题'],
+    ['<b>'+((BOOK.badgeCount||0))+'</b>','枚徽章']
+  ].map(x=>'<div>'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const intro = (BOOK.intro||'').replace(/\s+/g,' ').slice(0,150);
+  $('#cvIntro').textContent = intro;
+  const resume = $('#cvResume');
+  if(S.ch > 0 && S.ch < TOTAL){
+    resume.innerHTML = '上次读到 <b>第 '+(S.ch+1)+' 章</b> · 已读 '+S.done.length+'/'+TOTAL+' 章';
+  } else if(S.done.length >= TOTAL && TOTAL){
+    resume.innerHTML = '全书已读完 · 可以重温或生成金句卡片';
+  } else {
+    resume.innerHTML = '建议边读边听：每章约 2 分钟';
+  }
+  setProgress();
+  if(typeof refreshMe === 'function') refreshMe();
+}
+
+/* ---------- 进入阅读 ---------- */
+function enterReader(chIdx){
+  $('#cover').style.display = 'none';
+  $('#finish').style.display = 'none';
+  $('#reader').style.display = 'block';
+  $('#dock').style.display = 'flex';
+  openChapter(chIdx == null ? (S.ch || 0) : chIdx);
+}
+function backToCover(){
+  stopTTS();
+  $('#reader').style.display='none';
+  $('#finish').style.display='none';
+  $('#cover').style.display='flex';
+  $('#dock').style.display='none';
+  $('#barTitle').textContent='封面';
+  renderCover();
+  window.scrollTo(0,0);
+}
+
+let cur = -1;
+function openChapter(i){
+  if(i < 0 || i >= TOTAL) return;
+  stopTTS();
+  cur = i; S.ch = i;
+  if(!S.done.includes(i)) S.done.push(i);
+  save();
+  // 首次读本章：记积分 + 记录"最近在读"给书库首页
+  if(!S.awarded.includes(i)){ S.awarded.push(i); save(); ME.chapters++; grant(10); }
+  try{ localStorage.setItem('xz_last', JSON.stringify({slug:BOOK.slug, title:BOOK.title, ch:i, ts:Date.now()})); }catch(e){}
+  $('#barTitle').textContent = '第 ' + (i+1) + ' 章 · ' + CHAPTERS[i].t;
+  $('#progFill').style.width = Math.round((i+1)/TOTAL*100) + '%';
+
+  const ch = CHAPTERS[i];
+  const stage = $('#stage');
+  stage.innerHTML = '';
+  const art = el('article','chapter');
+  art.innerHTML =
+    '<div class="chHead"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span class="lbl">第 '+(i+1)+' 章 · 共 '+TOTAL+' 章 · 约 '+
+        Math.max(1, Math.round((ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0)/380))+' 分钟</span></div>'+
+    '<h2 class="chTitle">'+esc(ch.t)+'</h2>'+
+    (ch.h ? '<p class="chSub">'+esc(ch.h)+'</p>' : '')+
+    (ch.img ? '<figure class="figure"><img src="'+esc(ch.img)+'" alt=""></figure>' : '<div class="rule"></div>')+
+    '<div class="body" id="chBody"></div>'+
+    (ch.mini ? '<div class="keyline"><span class="ki">'+esc((ch.ico||'💡'))+'</span><span class="kt">'+esc(ch.mini)+'</span></div>' : '')+
+    '<div class="quizZone" id="quizZone"></div>'+
+    '<div class="chNav">'+
+      (i>0 ? '<button class="navbtn" id="np">‹ 上一章</button>' : '<button class="navbtn" id="nc">回封面</button>')+
+      (i<TOTAL-1 ? '<button class="navbtn main" id="nn">下一章 ›</button>'
+                 : '<button class="navbtn main" id="nf">读完本书 ✓</button>')+
+    '</div>';
+  stage.appendChild(art);
+
+  // 正文：保留金句强调，切句为可高亮单元
+  const body = art.querySelector('#chBody');
+  let si = 0;
+  (ch.paras||[]).forEach((para, pi)=>{
+    const p = el('p');
+    if(S.marks.includes(pi)) p.classList.add('marked');
+    p.dataset.pi = pi;
+    para.forEach(seg=>{
+      const parts = seg.t.match(/[^。！？!?；;…]+[。！？!?；;…]*/g) || [seg.t];
+      parts.forEach(tx=>{
+        const sp = el('span', 'sn' + (seg.q ? ' qseg' : ''), esc(tx));
+        sp.dataset.si = si++;
+        p.appendChild(sp);
+      });
+    });
+    body.appendChild(p);
+  });
+  // 点击句子划线
+  body.addEventListener('click', e=>{
+    const sp = e.target.closest('.sn'); if(!sp) return;
+    const p = sp.closest('p'); const pi = +p.dataset.pi;
+    const k = pi;
+    if(S.marks.includes(k)){ S.marks = S.marks.filter(x=>x!==k); p.classList.remove('marked'); }
+    else { S.marks.push(k); p.classList.add('marked'); ME.marks++; grant(2); }
+    save(); $('#markCount').textContent = S.marks.length + ' 条';
+  });
+
+  renderQuiz(i);
+  bind('#np', backToCoverOnFirst(i) ? backToCover : ()=>openChapter(i-1));
+  bind('#nn', ()=>openChapter(i+1));
+  bind('#nc', backToCover);
+  bind('#nf', goFinish);
+  bind('#nf2', goFinish);
+
+  stopTTS();
+  window.scrollTo({top:0, behavior:'instant'});
+  $('#markCount').textContent = S.marks.length + ' 条';
+  track(i);
+}
+function backToCoverOnFirst(i){ return i === 0; }
+function bind(sel, fn){ const n = document.querySelector(sel); if(n) n.onclick = fn; }
+
+function track(i){
+  try{
+    const q = JSON.parse(localStorage.getItem('xz2_events')||'[]');
+    q.push({bookKey:BOOK.slug, eventType:'chapter_read', chapterIndex:i, ts:Date.now()});
+    localStorage.setItem('xz2_events', JSON.stringify(q.slice(-200)));
+  }catch(e){}
+}
+
+/* ---------- 互动测验 ---------- */
+function renderQuiz(i){
+  const zone = $('#quizZone'); if(!zone) return;
+  const gi = (CHAPTERS[i].gameIndex != null) ? CHAPTERS[i].gameIndex : i;
+  const g = games[gi] || null;
+  if(!g || !g.qs || !g.qs.length){ zone.innerHTML = ''; return; }
+  const got = S.badges.includes(gi);
+  zone.innerHTML = '<div class="zoneHead">本章速测 · '+g.qs.length+' 题</div><div id="qBox"></div>';
+  const box = zone.querySelector('#qBox');
+  g.qs.forEach((qq, qi)=>{
+    const card = el('div','q');
+    card.innerHTML = '<h4><em>'+MARKERS[qi % 10]+'</em>'+esc(qq.q)+'</h4>';
+    // 选项乱序，避免"永远选第一个"
+    const opts = qq.opts.map((t,idx)=>({t, ok: idx===qq.a}));
+    for(let k=opts.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [opts[k],opts[r]]=[opts[r],opts[k]]; }
+    opts.forEach(o=>{
+      const b = el('button','opt',esc(o.t)); b.dataset.ok = o.ok ? '1' : '';
+      b.onclick = ()=>{
+        if(card.dataset.answered) return;
+        card.dataset.answered = '1';
+        card.querySelectorAll('.opt').forEach(x=>{
+          if(x.dataset.ok === '1') x.classList.add('correct');
+        });
+        if(o.ok){ b.classList.add('correct'); card.querySelector('.fb').textContent='✅ 答对了'; }
+        else { b.classList.add('wrong'); card.querySelector('.fb').textContent='❌ 正确选项已标绿'; }
+        card.dataset.right = o.ok ? '1' : '';
+        checkChapterQuiz(gi, g);
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(el('div','fb',''));
+    box.appendChild(card);
+  });
+  if(got){
+    const done = el('div','keyline','<span class="ki">🏅</span><span class="kt">本章徽章：<b>'+esc(badgeNames[gi]||'')+'</b> 已收入徽章墙</span>');
+    zone.appendChild(done);
+  }
+}
+function checkChapterQuiz(gi, g){
+  const cards = Array.from(document.querySelectorAll('#qBox .q'));
+  if(!cards.every(c=>c.dataset.answered)) return;
+  const allRight = cards.every(c=>c.dataset.right === '1');
+  if(allRight && !S.badges.includes(gi)){
+    S.badges.push(gi); save(); renderBadges();
+    ME.badges++; grant(15);
+    toast('🏅 全对 · 徽章入墙 · +15 积分');
+    const tip = el('div','keyline','<span class="ki">🎉</span><span class="kt">全对！解锁徽章 <b>'+esc(badgeNames[gi]||('第 '+(gi+1)+' 章'))+'</b>  ·  积分 +15</span>');
+    document.querySelector('#quizZone').appendChild(tip);
+  }
+}
+
+/* ---------- 语音跟读 ---------- */
+let ttsQueue = [], ttsOn = false, zhVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  zhVoice = vs.find(v=>/zh[-_]CN|Chinese|中文|Xiaoxiao|Huihui|Yunxi/i.test(v.lang+' '+v.name)) || null;
+}
+if(window.speechSynthesis){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function stopTTS(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  ttsQueue = []; ttsOn = false;
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  const b = $('#dkTts'); if(b){ b.classList.remove('on'); b.textContent='🔊'; }
+}
+function speakChapter(){
+  if(!window.speechSynthesis){ alert('当前浏览器不支持朗读，请用 Edge / Chrome 打开。'); return; }
+  if(ttsOn){ stopTTS(); return; }
+  const spans = Array.from(document.querySelectorAll('#chBody .sn'));
+  if(!spans.length) return;
+  ttsOn = true;
+  const b = $('#dkTts'); b.classList.add('on'); b.textContent = '⏸';
+  ttsQueue = spans;
+  speakNext(0);
+}
+function speakNext(k){
+  if(!ttsOn) return;
+  if(k >= ttsQueue.length){
+    if(S.auto && cur < TOTAL-1){
+      const nx = cur + 1;
+      stopTTS(); openChapter(nx);
+      setTimeout(()=>{ if($('#reader').style.display!=='none') speakChapter(); }, 650);
+      return;
+    }
+    stopTTS(); return;
+  }
+  const sp = ttsQueue[k];
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  sp.classList.add('active');
+  try{ sp.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  const u = new SpeechSynthesisUtterance(sp.textContent);
+  u.lang = 'zh-CN'; u.rate = S.rate || 1; u.pitch = 1;
+  if(zhVoice) u.voice = zhVoice;
+  u.onend = ()=>speakNext(k+1);
+  u.onerror = ()=>speakNext(k+1);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 徽章 / 完成页 ---------- */
+function renderBadges(){
+  const wall = $('#badgeWall'); if(!wall) return;
+  wall.innerHTML = '';
+  badges.forEach((e,i)=>{
+    const got = S.badges.includes(i);
+    const d = el('div','bd'+(got?' got':''),
+      '<div class="e">'+e+'</div><div class="nm">'+esc(badgeNames[i]||('第 '+(i+1)+' 章'))+'</div>');
+    wall.appendChild(d);
+  });
+}
+function goFinish(){
+  stopTTS();
+  if(S.done.length >= TOTAL && !S.fin){ S.fin = true; save(); ME.books++; grant(50); toast('🎓 全书读完 · +50 积分'); }
+  $('#reader').style.display='none'; $('#cover').style.display='none';
+  $('#finish').style.display='block'; $('#dock').style.display='none';
+  $('#barTitle').textContent='完成';
+  const mins = Math.max(1, Math.round((S.done.length/TOTAL) * Math.max(3,(BOOK.chars||0)/400)));
+  $('#finSub').textContent = '《' + BOOK.title + '》 · ' + TOTAL + ' 章精读';
+  $('#finEm').textContent = S.badges.length >= Math.min(3,badges.length) ? '🏆' : '🏅';
+  $('#finTitle').textContent = S.badges.length >= Math.min(3,badges.length) ? '读完全书，徽章到手' : '又读完一章';
+  $('#finGrid').innerHTML = [
+    ['<b>'+S.done.length+'</b>','已读章节 / '+TOTAL],
+    ['<b>'+mins+'</b>','分钟沉浸'],
+    ['<b>'+S.marks.length+'</b>','条划线'],
+    ['<b>'+S.badges.length+'</b>','枚徽章'],
+    ['<b>'+(S.days.length||1)+'</b>','天连续'],
+    ['<b>'+Math.max(1,Math.round(S.done.length/TOTAL*100))+'</b>','% 完成度'],
+    ['<b>'+ME.pts+'</b>','累计积分']
+  ].map(x=>'<div class="cell">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  renderBadges();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 金句卡片 ---------- */
+let quotePool = [], quoteIdx = 0;
+function collectQuotes(){
+  const pool = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    (ch.paras||[]).forEach(para=>{
+      para.forEach(seg=>{
+        if(seg.q && seg.t.trim().length > 8) pool.push({text: seg.t.trim(), ci});
+      });
+    });
+  });
+  if(!pool.length){
+    (BOOK.chapters||[]).forEach((ch,ci)=>{ if(ch.mini) pool.push({text: ch.mini.replace(/^[^\u4e00-\u9fa5]+/,'').trim(), ci}); });
+  }
+  quotePool = pool;
+}
+function openCard(){
+  collectQuotes();
+  if(!quotePool.length){ alert('本书暂无可提取的金句'); return; }
+  if(!quoteIdx || quoteIdx >= quotePool.length) quoteIdx = 0;
+  drawCard();
+  openSheet('#cardSheet');
+}
+function drawCard(){
+  const cv = $('#cardCv'); const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#12151c'); g.addColorStop(.55,'#191f2a'); g.addColorStop(1,'#0d1016');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // 金色细边框
+  ctx.strokeStyle = 'rgba(217,178,106,.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(46,46,W-92,H-92);
+  // 顶部标识
+  ctx.fillStyle = 'rgba(242,215,156,.85)';
+  ctx.font = '500 30px "Songti SC","SimSun",serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('熙 祺 智 书', W/2, 150);
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillRect(W/2-46, 176, 92, 2);
+
+  const q = quotePool[quoteIdx];
+  let fs = 80;
+  const maxW = W - 210;
+  // 中文换行：标点不出现在行首（悬挂标点），末行不留孤字
+  const NO_HEAD = '，。、；：？！）》”’…—·';
+  const wrap = (text)=>{
+    const lines = []; let line = '';
+    for(const ch of text){
+      if(NO_HEAD.indexOf(ch) >= 0 && line){
+        line += ch; continue;
+      }
+      const t = line + ch;
+      if(ctx.measureText(t).width > maxW){ lines.push(line); line = ch; }
+      else line = t;
+    }
+    if(line) lines.push(line);
+    if(lines.length > 1 && lines[lines.length-1].length <= 2){
+      lines[lines.length-2] += lines[lines.length-1];
+      lines.pop();
+    }
+    return lines;
+  };
+  let lines;
+  do{ ctx.font = '600 ' + fs + 'px "Songti SC","SimSun",serif'; lines = wrap(q.text); fs -= 3; }
+  while(lines.length > 6 && fs > 42);
+  fs += 3;
+  const lh = fs * 1.66;
+  const startY = H/2 - (lines.length-1)*lh/2 + 20;
+  ctx.fillStyle = '#f3efe6'; ctx.textAlign = 'center';
+  lines.forEach((ln,i)=>ctx.fillText(ln, W/2, startY + i*lh));
+  // 下部署名
+  ctx.fillStyle = 'rgba(242,215,156,.9)';
+  ctx.font = '400 34px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('《' + BOOK.title + '》 · 第 ' + (q.ci+1) + ' 章', W/2, H-190);
+  ctx.fillStyle = 'rgba(255,255,255,.34)';
+  ctx.font = '400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('— 每天一章，把好书读完 —', W/2, H-130);
+}
+function downloadCard(){
+  const cv = $('#cardCv');
+  const a = document.createElement('a');
+  a.download = '金句_' + BOOK.slug + '_' + (quoteIdx+1) + '.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
+
+/* ---------- 60 秒回顾 ---------- */
+let rcTimer = null, rcIdx = 0;
+function openRecap(){
+  const box = $('#recap');
+  const segs = $('#rcSegs');
+  box.querySelectorAll('.rc').forEach(n=>n.remove());
+  segs.innerHTML = '';
+  const slides = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    const quote = (ch.paras||[]).flatMap(p=>p.filter(s=>s.q).map(s=>s.t)).find(t=>t.length>6) || ch.mini || '';
+    slides.push({img: ch.img, no: '第 ' + (ci+1) + ' 章', t: ch.t, q: quote.replace(/^[^\u4e00-\u9fa5]+/,'').slice(0,70)});
+  });
+  slides.forEach(s=>{
+    const d = el('div','rc');
+    d.innerHTML = (s.img ? '<img src="'+esc(s.img)+'" alt="">' : '<img alt="" style="background:#111">') +
+      '<div class="g"></div><div class="txt"><div class="no">'+esc(s.no)+'</div>' +
+      '<div class="t">'+esc(s.t)+'</div>' + (s.q ? '<div class="q">'+esc(s.q)+'</div>' : '') + '</div>';
+    box.appendChild(d);
+    const i = el('i'); segs.appendChild(i);
+  });
+  box.classList.add('open');
+  rcIdx = 0; showSlide(0);
+  clearInterval(rcTimer);
+  rcTimer = setInterval(()=>{ if(rcIdx < slides.length-1) showSlide(rcIdx+1); else closeRecap(); }, 4300);
+}
+function showSlide(i){
+  rcIdx = i;
+  const slides = document.querySelectorAll('#recap .rc');
+  const segs = document.querySelectorAll('#rcSegs i');
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  segs.forEach((s,k)=>s.classList.toggle('f', k <= i));
+}
+function closeRecap(){
+  clearInterval(rcTimer);
+  $('#recap').classList.remove('open');
+}
+
+/* ---------- 面板 ---------- */
+function openSheet(sel){ $(sel).classList.add('open'); }
+function closeSheet(sel){ $(sel).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick = ()=> closeSheet('#' + b.dataset.close);
+});
+function renderToc(){
+  const list = $('#tocList');
+  list.innerHTML = '';
+  let totalChars = 0;
+  CHAPTERS.forEach(ch=>{ totalChars += (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0); });
+  const head = document.querySelector('#tocSheet .ph h3');
+  if(head) head.innerHTML = '目录<i style="font-style:normal;font-size:11.5px;color:var(--dim);margin-left:8px;letter-spacing:.02em">共 '+CHAPTERS.length+' 章 · '+totalChars+' 字 · 约 '+Math.max(1, Math.round(totalChars/380))+' 分钟</i>';
+  CHAPTERS.forEach((ch,i)=>{
+    const d = el('div','tocItem' + (S.done.includes(i)?' done':''));
+    const cnt = (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0);
+    const mins = Math.max(1, Math.round(cnt/380));
+    const hasTest = (typeof games !== 'undefined') && games && (games[ch.game!==undefined?ch.game:i] || games[i]);
+    const meta = [ch.h||'', cnt+' 字', '约 '+mins+' 分钟', hasTest?'有测验':''].filter(Boolean).join(' · ');
+    d.innerHTML = '<div class="n">'+String(i+1).padStart(2,'0')+'</div>'+
+      '<div class="tt">'+esc(ch.t)+'<small>'+esc(meta)+'</small></div>'+
+      (i===cur ? '<div class="cur">在读</div>' : (S.done.includes(i) ? '<div class="done-tag">已读</div>' : ''));
+    d.onclick = ()=>{ closeSheet('#tocSheet'); if($('#reader').style.display==='none') enterReader(i); else openChapter(i); };
+    list.appendChild(d);
+  });
+}
+
+/* ---------- 设置 ---------- */
+function applyFs(){
+  document.documentElement.style.setProperty('--fs', (S.fs||18) + 'px');
+  $('#fsVal').textContent = S.fs || 18;
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.theme || 'ink');
+  document.querySelectorAll('#themeSeg b').forEach(b=>b.classList.toggle('on', b.dataset.th === (S.theme||'ink')));
+}
+function applyRate(){
+  document.querySelectorAll('#rateSeg b').forEach(b=>b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rt) - (S.rate||1)) < 0.01));
+}
+function applyAuto(){
+  document.querySelectorAll('#autoSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.auto) === String(S.auto ? 1 : 0)));
+}
+
+/* ---------- 事件 ---------- */
+$('#btnStart').onclick = ()=>enterReader();
+$('#btnListen').onclick = ()=>{ enterReader(); setTimeout(speakChapter, 260); };
+$('#btnBack').onclick = ()=>{ if($('#reader').style.display!=='none'){ backToCover(); } else { backToCover(); } };
+$('#btnToc').onclick = ()=>{ renderToc(); openSheet('#tocSheet'); };
+$('#dkPrev').onclick = ()=>{ if(cur>0) openChapter(cur-1); };
+$('#dkNext').onclick = ()=>{ if(cur<TOTAL-1) openChapter(cur+1); else goFinish(); };
+$('#dkTts').onclick = speakChapter;
+$('#dkMark').onclick = ()=>{ openSheet('#setSheet'); $('#markCount').textContent = S.marks.length + ' 条'; };
+$('#dkCard2').onclick = openCard;
+$('#dkSet').onclick = ()=>{ openSheet('#setSheet'); };
+$('#meBar').onclick = ()=>{ refreshMe(); openSheet('#meSheet'); };
+$('#btnCheck').onclick = ()=>{
+  const t = today();
+  if(ME.last === t){ toast('今天已经签过了，明天再来'); return; }
+  ME.last = t; ME.days.push(t); ME.pts += 5; meSave();
+  const st = meStreak();
+  if(st > 0 && st % 7 === 0){ ME.pts += 20; meSave(); toast('🔥 连读 ' + st + ' 天 · 额外 +20 积分'); }
+  else toast('签到成功 · +5 积分');
+  refreshMe();
+};
+document.querySelectorAll('#bgmSeg b').forEach(b=>b.onclick = ()=>{ S.bgm = b.dataset.bgm === '1'; save(); applyBgm(); });
+$('#btnCard').onclick = openCard;
+$('#btnRecap').onclick = openRecap;
+$('#btnAgain').onclick = ()=>{ S.ch=0; save(); enterReader(0); };
+$('#btnSwapQuote').onclick = ()=>{ quoteIdx = (quoteIdx+1) % quotePool.length; drawCard(); };
+$('#btnDownload').onclick = downloadCard;
+$('#rcClose').onclick = closeRecap;
+$('#fsMinus').onclick = ()=>{ S.fs = Math.max(15,(S.fs||18)-1); save(); applyFs(); };
+$('#fsPlus').onclick = ()=>{ S.fs = Math.min(24,(S.fs||18)+1); save(); applyFs(); };
+document.querySelectorAll('#themeSeg b').forEach(b=>b.onclick = ()=>{ S.theme=b.dataset.th; save(); applyTheme(); });
+document.querySelectorAll('#rateSeg b').forEach(b=>b.onclick = ()=>{ S.rate=parseFloat(b.dataset.rt); save(); applyRate(); });
+document.querySelectorAll('#autoSeg b').forEach(b=>b.onclick = ()=>{ S.auto = b.dataset.auto === '1'; save(); applyAuto(); });
+
+// 键盘
+document.addEventListener('keydown', e=>{
+  if($('#reader').style.display==='none') return;
+  if(e.key==='ArrowRight'){ if(cur<TOTAL-1) openChapter(cur+1); }
+  if(e.key==='ArrowLeft'){ if(cur>0) openChapter(cur-1); }
+  if(e.key===' '){ e.preventDefault(); speakChapter(); }
+});
+// 顶栏阴影 + 工具栏随滚动隐现
+let lastY = 0, dockTimer = null;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  $('#bar').classList.toggle('solid', y > 12);
+  const dock = $('#dock');
+  if($('#reader').style.display !== 'none'){
+    if(y > lastY + 12 && y > 120){ dock.classList.add('away'); }
+    else if(y < lastY - 12){ dock.classList.remove('away'); }
+    clearTimeout(dockTimer);
+    dockTimer = setTimeout(()=>dock.classList.remove('away'), 900);
+  }
+  lastY = y;
+}, {passive:true});
+// 回顾页点击推进
+$('#recap').addEventListener('click', e=>{
+  if(e.target.closest('#rcClose')) return;
+  const n = document.querySelectorAll('#recap .rc').length;
+  if(rcIdx < n-1) showSlide(rcIdx+1); else closeRecap();
+});
+
+/* ---------- 初始化 ---------- */
+if(BOOK.platform){ $('#platLink').href = BOOK.platform; }
+applyFs(); applyTheme(); applyRate(); applyAuto();
+initBgm(); refreshMe();
+renderCover(); renderBadges(); setProgress();
+$('#dock').style.display = 'none';
+document.title = '《' + BOOK.title +'》精读 · 熙祺智书';
+
+// 深链接：可直接分享到某一章
+(function(){
+  const h = location.hash;
+  const m = /#ch=(\d+)/.exec(h);
+  if(m){ enterReader(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+  else if(h === '#finish'){ goFinish(); }
+  else if(h === '#card'){ openCard(); }
+  else if(h === '#set'){ enterReader(0); openSheet('#setSheet'); }
+  else if(h === '#toc'){ enterReader(0); renderToc(); openSheet('#tocSheet'); }
+  else if(h === '#me'){ refreshMe(); openSheet('#meSheet'); }
+})();
+window.addEventListener('hashchange', ()=>{
+  const m = /#ch=(\d+)/.exec(location.hash);
+  if(m && $('#reader').style.display !== 'none'){ openChapter(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+});
+})();
+</script>
 </body>
 </html>

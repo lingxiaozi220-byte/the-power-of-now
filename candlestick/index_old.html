@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《日本蜡烛图技术》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/candlestick/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《日本蜡烛图技术》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/candlestick/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/candlestick/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《日本蜡烛图技术》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/candlestick/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《日本蜡烛图技术》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/candlestick/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师","image":"https://the-power-of-now.pages.dev/candlestick/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《日本蜡烛图技术》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>日本蜡烛图技术</h1>
+    <p>史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师</p>
+    <span class="tag">锤子线</span><span class="tag">吞没形态</span><span class="tag">启明星</span><span class="tag">十字星</span><span class="tag">趋势确认</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📖 开场 · 本书速览</div>
+  <div class="card">
+    <p><span class="q">《日本蜡烛图技术》</span>　·　史蒂夫·尼森 · K线技术分析圣经 · 蜡烛图大师</p>
+    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 日本蜡烛图技术（免费）</div>
+  <div class="card">
+    <h3>理解 · 价格走势是市场的语言</h3>
+    <p><span class="q">几百年前日本米商本间宗久发明蜡烛图，把每天的开盘、收盘、最高、最低画成一根蜡烛，用来观察米价的涨跌力量。今天蜡烛图（K线）是全球最流行的技术分析工具。它的价值在于：把市场里多空双方的情绪和力量，变成一眼能看懂的图形。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="日本蜡烛图技术"></div>
+    <div class="mini">🕯️ <b>关键：</b>K线是市场情绪的画像。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「蜡烛图」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 米市起源（免费）</div>
+  <div class="card">
+    <h3>理解 · 从米市到全球股市</h3>
+    <p><span class="q">18世纪日本大阪米市，本间宗久靠观察米价波动成为传奇。他把米价的四要素画成蜡烛：开盘价、收盘价、最高价、最低价。此后这套方法传遍世界。蜡烛图的智慧来自实战：几百年前的米商已经懂得，价格背后是人心。</span></p>
+    <div class="imgbox"><img src="art_rice.jpg" alt="米市起源"></div>
+    <div class="mini">🍚 <b>关键：</b>蜡烛图来自真实交易，不是书斋理论。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「米市起源」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · K线解剖（免费）</div>
+  <div class="card">
+    <h3>理解 · 一根蜡烛四个价</h3>
+    <p><span class="q">每根K线包含：开盘价、收盘价、最高价、最低价。实体是开盘到收盘的部分，影线是超出实体的部分。阳线（收盘高于开盘）代表买方占优，阴线代表卖方占优。实体长短表示力量强弱，影线显示价格试探过的痕迹——读懂单根K线，就读懂了一天里多空双方的博弈。</span></p>
+    <div class="imgbox"><img src="art_anatomy.jpg" alt="K线解剖"></div>
+    <div class="mini">📐 <b>关键：</b>实体看力量，影线看试探。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「K线解剖」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 锤子线与上吊线（免费）</div>
+  <div class="card">
+    <h3>理解 · 同一形态，不同位置不同含义</h3>
+    <p><span class="q">锤子线和上吊线长得一样：长下影线+小实体。但位置决定含义：出现在下跌末端叫锤子线，代表卖压衰竭、买方开始反击，是看涨信号；出现在上涨末端叫上吊线，代表高位滞涨、卖方随时反扑，是危险信号。同样的形态，位置不同，结论相反。</span></p>
+    <div class="imgbox"><img src="art_hammer.jpg" alt="锤子线与上吊线"></div>
+    <div class="mini">🔨 <b>关键：</b>形态+位置才构成完整信号。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「锤子线与上吊线」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 吞没形态（免费）</div>
+  <div class="card">
+    <h3>理解 · 两根K线的反转宣言</h3>
+    <p><span class="q">吞没形态由两根K线组成：看涨吞没出现在下跌末端，阳线实体完全吞没前一根阴线实体，表示买方全面接管；看跌吞没出现在上涨末端，阴线吞没前一根阳线，表示卖方反攻。实体吞没得越彻底，反转信号越强。</span></p>
+    <div class="imgbox"><img src="art_engulf.jpg" alt="吞没形态"></div>
+    <div class="mini">🫂 <b>关键：</b>吞没=力量完全反转，实体越大越强。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「吞没形态」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 启明星与十字星（免费）</div>
+  <div class="card">
+    <h3>理解 · 多空转折的信号灯</h3>
+    <p><span class="q">启明星是三根K线的组合：跌势中出现大阴线→小实体（犹豫）→大阳线，像黎明前的三星，表示趋势可能反转向上。十字星开盘收盘几乎相同，代表多空势均力敌，出现在高位或低位都是趋势可能转变的预警。星星出现时，往往意味着变盘。</span></p>
+    <div class="imgbox"><img src="art_star.jpg" alt="启明星与十字星"></div>
+    <div class="mini">⭐ <b>关键：</b>星线=犹豫=趋势可能变向。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「启明星与十字星」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 云图与均线（免费）</div>
+  <div class="card">
+    <h3>理解 · 形态需要趋势确认</h3>
+    <p><span class="q">单看形态容易误判，要结合趋势方向、均线、成交量和云图确认。均线向上表示趋势向上，K线在均线上方运行，看涨信号更可靠；云图提供支撑压力一目了然。正确用法：形态给信号，趋势给方向，量能给验证——三重确认再动手。</span></p>
+    <div class="imgbox"><img src="art_cloud.jpg" alt="云图与均线"></div>
+    <div class="mini">☁️ <b>关键：</b>形态+趋势+量能三重确认。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「云图与均线」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：交易纪律、蜡烛图实战法、总结复盘 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（交易纪律、蜡烛图实战法、总结复盘）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 交易纪律</div>
+  <div class="card">
+    <h3>理解 · 形态之外更重要的事</h3>
+    <p><span class="q">蜡烛图给信号，纪律定生死。三条铁律：第一，形态必须结合趋势位置，底部形态在下跌末端才有意义；第二，每次交易先设止损，形态失败就离场，保住本金；第三，信号确认后再行动，宁可错过不可做错。蜡烛图是概率游戏，靠纪律把概率变成盈利。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">🧭 <b>关键：</b>先止损，再谈盈利。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「交易纪律」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 蜡烛图实战法</div>
+  <div class="card">
+    <h3>理解 · 一套完整看图流程</h3>
+    <p>第一步看趋势：用均线和云图判断大方向。第二步找形态：在关键位置（支撑压力、高低点附近）寻找反转或持续形态。第三步看量能：成交量配合形态才有说服力。第四步定位置：判断形态处于趋势的哪个阶段。第五步设止损：进场前先想好错了在哪离场。第六步执行：信号确认果断行动，错了按纪律止损。</p>
+    <div class="imgbox"><img src="art_cloud.jpg" alt="蜡烛图实战法"></div>
+    <div class="mini">🧭 <b>关键：</b>趋势-形态-量能-位置-止损-执行。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「概念速记」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 总结复盘（附行动清单）</div>
+  <div class="card">
+    <h3>理解 · 从看图到看市场</h3>
+    <p>认识K线四要素 → 掌握单根形态 → 学会多根组合 → 结合趋势确认 → 用纪律执行——五步建立自己的蜡烛图交易系统。记住：形态是概率，纪律是保障。</p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
+    <table>
+      <tr><th>步骤</th><th>行动</th></tr>
+      <tr><td>1</td><td>每天画/认10根K线，练习读实体与影线</td></tr>
+      <tr><td>2</td><td>记住锤子线、吞没、启明星三种核心形态</td></tr>
+      <tr><td>3</td><td>用均线判断当前趋势方向</td></tr>
+      <tr><td>4</td><td>只在高位/低位关键位置找反转信号</td></tr>
+      <tr><td>5</td><td>每次交易前写下止损价</td></tr>
+      <tr><td>6</td><td>每周复盘形态判断对错，改进概率</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：蜡烛图挑战</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」投资理财专题 · 技术分析。配套阅读：《股市趋势技术分析》《笑傲股市》《海龟交易法则》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='candlestick';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'🕯️',t:'蜡烛图',d:'书名之义',qs:[{q:'核心？',opts:['K线形态揭示多空力量','只看成交价','无感'],a:0},{q:'起源？',opts:['日本米商记录米价','西方发明','无感'],a:0},{q:'本书？',opts:['读懂价格背后的情绪','预测点位','无感'],a:0}]},
+ {ico:'🍚',t:'米市起源',d:'蜡烛图从哪来',qs:[{q:'发明者？',opts:['日本米商本间宗久','华尔街分析师','无感'],a:0},{q:'用途？',opts:['记录米价多空变化','装饰报表','无感'],a:0},{q:'价值？',opts:['把市场情绪画成图形','数字更可靠','无感'],a:0}]},
+ {ico:'📐',t:'K线解剖',d:'一根蜡烛的信息',qs:[{q:'构成？',opts:['开盘收盘最高最低','只有收盘价','无感'],a:0},{q:'实体？',opts:['多空力量强弱对比','没有意义','无感'],a:0},{q:'影线？',opts:['显示价格试探的痕迹','装饰','无感'],a:0}]},
+ {ico:'🔨',t:'锤子线与上吊线',d:'单根反转信号',qs:[{q:'锤子线？',opts:['长下影线+小实体','长上影线','无感'],a:0},{q:'位置？',opts:['下跌末端出现看涨','上涨末端看涨','无感'],a:0},{q:'上吊线？',opts:['高位锤子线是警示','底部锤子线是警示','无感'],a:0}]},
+ {ico:'🫂',t:'吞没形态',d:'两根K线反转',qs:[{q:'看涨吞没？',opts:['阳线吞掉前阴线','阴线吞掉前阳线','无感'],a:0},{q:'位置？',opts:['下跌末端出现','上涨末端出现','无感'],a:0},{q:'强度？',opts:['实体越大越强','影线越长越强','无感'],a:0}]},
+ {ico:'⭐',t:'启明星与十字星',d:'三根K线转折',qs:[{q:'启明星？',opts:['跌势中的三星转折','涨势中的三星','无感'],a:0},{q:'十字星？',opts:['多空势均力敌','多方完胜','无感'],a:0},{q:'意义？',opts:['趋势可能转变','趋势不变','无感'],a:0}]},
+ {ico:'☁️',t:'云图与均线',d:'确认与过滤',qs:[{q:'均线？',opts:['趋势方向确认工具','反向指标','无感'],a:0},{q:'云图？',opts:['支撑压力一目了然','无意义图形','无感'],a:0},{q:'配合？',opts:['形态+趋势+量能三重确认','一个形态就下单','无感'],a:0}]},
+ {ico:'🧭',t:'交易纪律',d:'形态之外',qs:[{q:'第一？',opts:['形态要结合趋势位置','孤立看形态','无感'],a:0},{q:'风险？',opts:['每次先设好止损','永不止损','无感'],a:0},{q:'心态？',opts:['信号确认再行动','见形态就冲','无感'],a:0}]},
+ {ico:'💡',t:'概念速记',d:'核心关键词',qs:[{q:'本质？',opts:['蜡烛-形态-趋势-确认','只看K线','无感'],a:0},{q:'关键？',opts:['形态位置决定意义','形态万能','无感'],a:0},{q:'方法？',opts:['多空力量可视化','复杂数学','无感'],a:0}]},
+ {ico:'🔎',t:'自省练习',d:'检查理解',qs:[{q:'我读图？',opts:['能认出常见形态','认不出','无'],a:0},{q:'我结合？',opts:['形态+趋势+量能','只看一根线','无'],a:0},{q:'我风控？',opts:['先设止损','裸奔','无'],a:0}]},
+ {ico:'🧭',t:'智慧启示',d:'学到什么',qs:[{q:'第一？',opts:['价格走势反映群体情绪','纯随机','无感'],a:0},{q:'核心？',opts:['形态是概率不是保证','形态必涨','无感'],a:0},{q:'终点？',opts:['用纪律和概率取胜','靠预测','无感'],a:0}]},
+ {ico:'📖',t:'金句补全',d:'经典语句',qs:[{q:'"K线"？',opts:['是市场情绪的画像','是算命工具','无感'],a:0},{q:'"形态"？',opts:['是概率信号','是保证','无感'],a:0},{q:'"交易"？',opts:['是纪律与概率的游戏','是赌博','无感'],a:0}]},
+ {ico:'🧩',t:'情境判断',d:'对号入座',qs:[{q:'底部出现锤子线？',opts:['结合量能看反弹机会','立刻满仓','无感'],a:0},{q:'高位出现上吊线？',opts:['警惕回落','继续加仓','无感'],a:0},{q:'趋势向下出现看涨吞没？',opts:['等待确认再行动','直接抄底','无感'],a:0}]},
+ {ico:'🔄',t:'思维闭环',d:'四步闭环',qs:[{q:'理解？',opts:['蜡烛-形态-趋势-确认','K线无用','无感'],a:0},{q:'记忆？',opts:['锤子吞没启明星','孤立概念','无感'],a:0},{q:'练习？',opts:['用真实K线复盘形态','凭感觉','无感'],a:0}]},
+ {ico:'🚀',t:'应用演练',d:'落地理解',qs:[{q:'我读盘？',opts:['形态+趋势+量能三重确认','看单个形态','无'],a:0},{q:'我纪律？',opts:['每次交易先设止损','不设','无'],a:0},{q:'我复盘？',opts:['记录每笔形态判断','从不复盘','无'],a:0}]},
+ {ico:'👑',t:'蜡烛图挑战',d:'10题综合测验',qs:[{q:'核心？',opts:['K线形态揭示多空力量','只看成交价','无感'],a:0},{q:'起源？',opts:['日本米商记录米价','西方发明','无感'],a:0},{q:'构成？',opts:['开盘收盘最高最低','只有收盘价','无感'],a:0},{q:'锤子线？',opts:['长下影线+小实体','长上影线','无感'],a:0},{q:'看涨吞没？',opts:['阳线吞掉前阴线','阴线吞掉前阳线','无感'],a:0},{q:'启明星？',opts:['跌势中的三星转折','涨势中的三星','无感'],a:0},{q:'十字星？',opts:['多空势均力敌','多方完胜','无感'],a:0},{q:'均线？',opts:['趋势方向确认工具','反向指标','无感'],a:0},{q:'第一？',opts:['形态要结合趋势位置','孤立看形态','无感'],a:0},{q:'终点？',opts:['用纪律和概率取胜','靠预测','无感'],a:0}]}
+];
+const badges=['🕯️','🍚','📐','🔨','🫂','⭐','☁️','🧭','💡','🔎','🧭','👑'];
+const badgeNames=['蜡烛图读者','米市传人','K线解剖家','锤子线猎人','吞没识别者','启明星守望者','云图领航员','纪律交易员','概念掌握者','自省者','智慧导航员','蜡烛图大师'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{const k='xz_events_'+SLUG;const q=JSON.parse(localStorage.getItem(k)||'[]');q.push({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest',ts:Date.now()});localStorage.setItem(k,JSON.stringify(q.slice(-100)));}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>

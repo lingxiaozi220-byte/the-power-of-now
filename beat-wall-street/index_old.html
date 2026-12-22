@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《战胜华尔街》多媒体精读 | 熙祺智书</title>
+<style>
+:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.hero img{width:100%;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
+.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#c9d1d9}
+.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
+.sec{margin:24px 0}
+.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
+.card h3:first-child{margin-top:0}
+.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
+.q{color:var(--gold);font-weight:700;font-style:italic}
+.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
+.mini b{color:var(--gold2)}
+.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.imgbox img{width:100%;display:block}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%}
+.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.game:hover{border-color:var(--gold)}
+.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
+.game p{font-size:13px;color:var(--muted)}
+.game .ico{font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.mbox h3{color:var(--gold2);margin-bottom:12px}
+.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
+.mbox .opt:hover{border-color:var(--gold)}
+.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
+.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge .bico{font-size:30px}
+.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
+.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
+.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
+input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
+input:focus{border-color:var(--gold)}
+.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
+.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
+.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:rgba(212,160,23,.1);color:var(--gold)}
+.muted{color:var(--muted)}
+@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+</style>
+<meta name="description" content="彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%">
+<link rel="canonical" href="https://the-power-of-now.pages.dev/beat-wall-street/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="熙祺智书">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="《战胜华尔街》多媒体精读 | 熙祺智书">
+<meta property="og:description" content="彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%">
+<meta property="og:url" content="https://the-power-of-now.pages.dev/beat-wall-street/">
+<meta property="og:image" content="https://the-power-of-now.pages.dev/beat-wall-street/art_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《战胜华尔街》多媒体精读 | 熙祺智书">
+<meta name="twitter:description" content="彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%">
+<meta name="twitter:image" content="https://the-power-of-now.pages.dev/beat-wall-street/art_cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《战胜华尔街》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/beat-wall-street/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%","image":"https://the-power-of-now.pages.dev/beat-wall-street/art_cover.jpg"}</script>
+</head>
+<body>
+<div class="progress">
+  <div class="row"><span>📚 《战胜华尔街》</span><span id="pgTxt">0%</span></div>
+  <div class="bar"><div class="fill" id="pgFill"></div></div>
+</div>
+<div class="wrap">
+
+<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
+
+<div class="hero">
+  <img src="art_cover.jpg" alt="封面">
+  <div class="mask"></div>
+  <div class="txt">
+    <h1>战胜华尔街</h1>
+    <p>彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%</p>
+    <span class="tag">逛街选股</span><span class="tag">六类股票</span><span class="tag">十支小分队</span><span class="tag">长期持有</span><span class="tag">调研公司</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📖 开场 · 本书速览</div>
+  <div class="card">
+    <p><span class="q">《战胜华尔街》</span>　·　彼得·林奇 · 麦哲伦基金传奇经理 · 13年年均29%</p>
+    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
+    <div class="audio-row">
+      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
+      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 1 课 · 战胜华尔街（免费）</div>
+  <div class="card">
+    <h3>理解 · 普通人也能战胜华尔街</h3>
+    <p><span class="q">林奇的核心信念：业余投资者拥有的信息优势，比机构还多。你天天逛的商场、用的产品、去的餐厅，都是调研现场。他用13年29%年回报率证明：认真研究自己懂的公司，普通人完全可以跑赢专业机构。</span></p>
+    <div class="imgbox"><img src="art_cover.jpg" alt="战胜华尔街"></div>
+    <div class="mini">🏆 <b>关键：</b>你懂的东西里藏着牛股。</div>
+    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「战胜华尔街」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 2 课 · 逛街选股（免费）</div>
+  <div class="card">
+    <h3>理解 · 生活是最好的调研现场</h3>
+    <p><span class="q">林奇去逛商场，发现某家连锁店人满为患、产品热销，回来研究公司，果然业绩大涨。逛街选股三步：先发现产品受追捧，再验证公司财务状况，最后才考虑买入。产品热销是信号，但一定要回到财报确认，避免把"好产品"和"好股票"划等号。</span></p>
+    <div class="imgbox"><img src="art_shop.jpg" alt="逛街选股"></div>
+    <div class="mini">👟 <b>关键：</b>好产品只是线索，财报验证才是关键。</div>
+    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「逛街选股」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 3 课 · 十支小分队（免费）</div>
+  <div class="card">
+    <h3>理解 · 组合制胜，不押单点</h3>
+    <p><span class="q">林奇建议普通投资者认真研究十支股票，就像带十个人组成的小分队。谁涨谁跌不重要，重要的是小分队整体赚钱。集中研究、分散持有：与其追十支热门，不如深耕十支自己看得懂的公司。</span></p>
+    <div class="imgbox"><img src="art_ten.jpg" alt="十支小分队"></div>
+    <div class="mini">🧩 <b>关键：</b>深度研究+组合分散，整体胜出。</div>
+    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「十支小分队」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 4 课 · 六类股票（免费）</div>
+  <div class="card">
+    <h3>理解 · 先分类，再决定怎么管</h3>
+    <p><span class="q">林奇把股票分六类：缓慢增长股（稳定分红）、稳健增长股（大蓝筹）、快速增长股（明星成长）、周期股（随经济波动）、困境反转股（扭亏为盈）、隐蔽资产股（账面没体现的价值）。每类股票要有不同的持有和卖出策略——先判断是哪类，再决定怎么买怎么卖。</span></p>
+    <div class="imgbox"><img src="art_six.jpg" alt="六类股票"></div>
+    <div class="mini">🗂️ <b>关键：</b>分类决定策略：你是哪类就用哪套打法。</div>
+    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「六类股票」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 5 课 · 调研公司（免费）</div>
+  <div class="card">
+    <h3>理解 · 一手信息打败分析师</h3>
+    <p><span class="q">林奇调研四件套：问门店销售情况、问经销商进货意愿、问竞争对手反应、问管理层战略。这些一手信息往往比研报早几个月。他说：调研一家公司，胜过读十份报告。方法不复杂——像做记者一样去问、去看、去验证。</span></p>
+    <div class="imgbox"><img src="art_research.jpg" alt="调研公司"></div>
+    <div class="mini">🔍 <b>关键：</b>实地调研能让你比研报早几个月。</div>
+    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「调研公司」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 6 课 · 长期持有（免费）</div>
+  <div class="card">
+    <h3>理解 · 时间站在好公司这边</h3>
+    <p><span class="q">林奇反对频繁交易：手续费、税费和情绪化买卖，是散户最大的敌人。好公司股票拿得越久，复利威力越大。但长期持有有前提——公司基本面必须没变坏。基本面变坏就要果断卖出，不是无条件死扛。</span></p>
+    <div class="imgbox"><img src="art_hold.jpg" alt="长期持有"></div>
+    <div class="mini">⏳ <b>关键：</b>拿住好公司，但基本面变坏立刻走。</div>
+    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「长期持有」</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">第 7 课 · 麦哲伦奇迹（免费）</div>
+  <div class="card">
+    <h3>理解 · 13年年均29%是怎么做到的</h3>
+    <p><span class="q">1977到1990年，林奇管理麦哲伦基金：年均回报29%，基金规模从2000万美元涨到140亿美元。他同时持有一千多支股票，每天调研、每周见公司管理层。秘诀不是神机妙算，而是勤奋研究+组合管理+长期持有。</span></p>
+    <div class="imgbox"><img src="art_magellan.jpg" alt="麦哲伦基金"></div>
+    <div class="mini">🚀 <b>关键：</b>传奇业绩来自勤奋研究，不是天赋。</div>
+    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「麦哲伦奇迹」</button>
+  </div>
+</div>
+
+<div class="sec" id="locked">
+  <div class="sec-t">第 8-10 课 · 付费内容</div>
+  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：买入纪律、林奇实战法、总结复盘 + 全部游戏与徽章</div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
+  <div class="card">
+    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（买入纪律、林奇实战法、总结复盘）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
+    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
+    <div class="audio-row">
+      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
+      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+    </div>
+    <div id="unlockMsg"></div>
+  </div>
+</div>
+
+<div class="sec" id="secExtra" style="display:none">
+  <div class="sec-t">第 8 课 · 买入纪律</div>
+  <div class="card">
+    <h3>理解 · 何时下手、买多少</h3>
+    <p><span class="q">林奇买入三原则：第一，先看公司基本面再决定，绝不明知不懂还买；第二，好公司也要好价格，涨幅过高的热门股不追；第三，单支股票最多占组合10%，留足容错。卖出的时机：基本面变坏、估值过高、找到更好的替代——三者居一就走。</span></p>
+    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
+    <div class="mini">📋 <b>关键：</b>懂才买、好价才买、不超10%。</div>
+    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「买入纪律」</button>
+  </div>
+
+  <div class="sec-t">第 9 课 · 林奇实战法</div>
+  <div class="card">
+    <h3>理解 · 一套完整选股流程</h3>
+    <p>第一步生活发现：从身边产品、门店、行业找线索。第二步财报验证：检查盈利、负债、现金流。第三步分类定性：判断属于六类中哪一类。第四步实地调研：门店、经销商、管理层问一圈。第五步评估价格：好公司是否处于合理价位。第六步组合管理：分散持有、定期复盘。</p>
+    <div class="imgbox"><img src="art_research.jpg" alt="林奇实战法"></div>
+    <div class="mini">🧭 <b>关键：</b>发现-验证-分类-调研-估价-组合。</div>
+    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「概念速记」</button>
+  </div>
+
+  <div class="sec-t">第 10 课 · 总结复盘（附行动清单）</div>
+  <div class="card">
+    <h3>理解 · 从被动听消息到主动找牛股</h3>
+    <p>接受"我懂的东西里藏着机会" → 学会从生活发现线索 → 掌握六类股票分类 → 用调研验证判断 → 组合制胜、长期持有——五步建立自己的选股系统。</p>
+    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
+    <table>
+      <tr><th>步骤</th><th>行动</th></tr>
+      <tr><td>1</td><td>列出你用得最多、最喜欢的10个品牌</td></tr>
+      <tr><td>2</td><td>研究其中2家公司的财报</td></tr>
+      <tr><td>3</td><td>给持有的每支股票分类定性</td></tr>
+      <tr><td>4</td><td>去门店/经销商做一次实地调研</td></tr>
+      <tr><td>5</td><td>单支股票仓位控制在10%以内</td></tr>
+      <tr><td>6</td><td>每季度复盘一次，基本面变坏就换</td></tr>
+    </table>
+    <button class="btn" onclick="openGame(15)">🎮 终局测验：林奇挑战</button>
+  </div>
+</div>
+
+</div>
+
+<div class="sec">
+  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
+  <div class="games" id="gameHall"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">🏅 成就徽章（12 枚）</div>
+  <div class="badges" id="badgeBox"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-t">📌 更多推荐</div>
+  <div class="card">
+    <p class="muted">本书出自「熙祺智书」投资理财专题 · 成长股投资。配套阅读：《彼得·林奇的成功投资》《巴菲特之道》《怎样选择成长股》。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
+<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
+
+<script>
+const SLUG='beat-wall-street';
+const FREE=7;
+let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
+const games=[
+ {ico:'🏆',t:'战胜华尔街',d:'书名之义',qs:[{q:'核心？',opts:['从生活与调研中发现牛股','内幕消息','无感'],a:0},{q:'作者？',opts:['彼得·林奇','华尔街会计','无感'],a:0},{q:'本书？',opts:['普通人也能源源不断找到牛股','只有专家能','无感'],a:0}]},
+ {ico:'👟',t:'逛街选股',d:'生活出牛股',qs:[{q:'方法？',opts:['逛商场观察产品发现好公司','看K线','无感'],a:0},{q:'原理？',opts:['产品热销=公司赚钱','广告多=好公司','无感'],a:0},{q:'注意？',opts:['先验证再买入','看见就买','无感'],a:0}]},
+ {ico:'🧩',t:'十支小分队',d:'构建股票组合',qs:[{q:'方式？',opts:['认真调研十支股票','听消息买十支','无感'],a:0},{q:'好处？',opts:['分散+深度理解','减少工作','无感'],a:0},{q:'心态？',opts:['组合整体赚钱就行','每支都必须涨','无感'],a:0}]},
+ {ico:'🗂️',t:'六类股票',d:'分类管理',qs:[{q:'分类？',opts:['快速增长股稳健股周期股等','只有两种','无感'],a:0},{q:'用途？',opts:['不同类别不同策略','统一操作','无感'],a:0},{q:'关键？',opts:['先分类再决定买卖','先买卖再分类','无感'],a:0}]},
+ {ico:'🔍',t:'调研公司',d:'一手信息',qs:[{q:'方法？',opts:['访谈门店经销商竞争对手','只看财报','无感'],a:0},{q:'优势？',opts:['比分析师更早发现变化','信息都一样','无感'],a:0},{q:'本质？',opts:['常识+实地验证','复杂模型','无感'],a:0}]},
+ {ico:'⏳',t:'长期持有',d:'耐心即回报',qs:[{q:'态度？',opts:['好公司长期持有','频繁交易','无感'],a:0},{q:'原理？',opts:['时间是复利的朋友','时间浪费机会','无感'],a:0},{q:'前提？',opts:['前提是公司基本面没变坏','无条件死拿','无感'],a:0}]},
+ {ico:'🚀',t:'麦哲伦奇迹',d:'实战标杆',qs:[{q:'战绩？',opts:['13年年均29%','偶尔翻倍','无感'],a:0},{q:'方法？',opts:['深研个股+组合管理','押注单一赛道','无感'],a:0},{q:'启示？',opts:['普通人也能学的方法','天赋学不来','无感'],a:0}]},
+ {ico:'📋',t:'买入纪律',d:'何时下手',qs:[{q:'好买点？',opts:['基本面好+价格合理','涨得高就追','无感'],a:0},{q:'研究？',opts:['先看公司再做决定','先买后研究','无感'],a:0},{q:'比例？',opts:['最多占组合10%','满仓一股','无感'],a:0}]},
+ {ico:'💡',t:'概念速记',d:'核心关键词',qs:[{q:'本质？',opts:['生活发现-分类-调研-长期','内幕消息','无感'],a:0},{q:'关键？',opts:['常识与实地调研','复杂技术指标','无感'],a:0},{q:'方法？',opts:['六类股票分而治之','一招鲜','无感'],a:0}]},
+ {ico:'🔎',t:'自省练习',d:'检查理解',qs:[{q:'我调研？',opts:['买东西前看看公司','从不关注','无'],a:0},{q:'我分类？',opts:['知道持有的是哪类股票','一概不知','无'],a:0},{q:'我耐心？',opts:['好公司拿得住','天天换股','无'],a:0}]},
+ {ico:'🧭',t:'智慧启示',d:'学到什么',qs:[{q:'第一？',opts:['用心生活的人有信息优势','内幕才有效','无感'],a:0},{q:'核心？',opts:['研究比预测重要','预测比研究重要','无感'],a:0},{q:'终点？',opts:['成为自己的选股专家','依赖股评','无感'],a:0}]},
+ {ico:'📖',t:'金句补全',d:'经典语句',qs:[{q:'"投资"？',opts:['是艺术科学和调研的结合','纯赌博','无感'],a:0},{q:'"股票"？',opts:['背后是实实在在的公司','只是数字','无感'],a:0},{q:'"研究"？',opts:['买你懂的公司','买热门','无感'],a:0}]},
+ {ico:'🧩',t:'情境判断',d:'对号入座',qs:[{q:'逛街发现爆款？',opts:['去验证公司再买','马上跟风','无感'],a:0},{q:'持有的公司变差？',opts:['重新评估该不该留','装看不见','无感'],a:0},{q:'别人推荐股票？',opts:['自己做功课再决定','直接买入','无感'],a:0}]},
+ {ico:'🔄',t:'思维闭环',d:'四步闭环',qs:[{q:'理解？',opts:['生活发现-六类-调研-长期','市场有效','无感'],a:0},{q:'记忆？',opts:['十支小分队+组合制胜','孤立概念','无感'],a:0},{q:'练习？',opts:['从身边产品开始研究','凭感觉','无感'],a:0}]},
+ {ico:'🚀',t:'应用演练',d:'落地理解',qs:[{q:'我选股？',opts:['从生活圈开始','追热门','无'],a:0},{q:'我组合？',opts:['分散+分类管理','全押一只','无'],a:0},{q:'我坚持？',opts:['基本面没坏就拿住','见跌就跑','无'],a:0}]},
+ {ico:'👑',t:'林奇挑战',d:'10题综合测验',qs:[{q:'核心？',opts:['从生活与调研中发现牛股','内幕消息','无感'],a:0},{q:'作者？',opts:['彼得·林奇','华尔街会计','无感'],a:0},{q:'方法？',opts:['逛商场观察产品发现好公司','看K线','无感'],a:0},{q:'分类？',opts:['快速增长股稳健股周期股等','只有两种','无感'],a:0},{q:'调研？',opts:['访谈门店经销商竞争对手','只看财报','无感'],a:0},{q:'持有？',opts:['好公司长期持有','频繁交易','无感'],a:0},{q:'战绩？',opts:['13年年均29%','偶尔翻倍','无感'],a:0},{q:'买点？',opts:['基本面好+价格合理','涨得高就追','无感'],a:0},{q:'本质？',opts:['生活发现-分类-调研-长期','内幕消息','无感'],a:0},{q:'终点？',opts:['成为自己的选股专家','依赖股评','无感'],a:0}]}
+];
+const badges=['🏆','👟','🧩','🗂️','🔍','⏳','🚀','📋','💡','🔎','🧭','👑'];
+const badgeNames=['战胜者','逛街选股家','组合架构师','分类大师','调研侦探','长期主义者','麦哲伦传人','纪律买手','概念掌握者','自省者','智慧导航员','林奇门徒'];
+let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
+function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
+function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
+function track(ev){try{const k='xz_events_'+SLUG;const q=JSON.parse(localStorage.getItem(k)||'[]');q.push({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest',ts:Date.now()});localStorage.setItem(k,JSON.stringify(q.slice(-100)));}catch(e){}}
+function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
+function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
+function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
+function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
+function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
+function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
+function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
+function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
+function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
+setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
+function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
+document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+if(unlocked){showAll();}
+initGames();renderBadges();updateProgress();track('view');
+</script>
+<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+</body>
+</html>
