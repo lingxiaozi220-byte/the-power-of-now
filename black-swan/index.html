@@ -1,321 +1,1052 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="ink">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《黑天鹅》多媒体精读 | 熙祺智书</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>熙祺智书 · 精读</title>
 <style>
-:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
-.hero img{width:100%;display:block}
-.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
-.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
-.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
-.hero p{font-size:13.5px;color:#c9d1d9}
-.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
-.sec{margin:24px 0}
-.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
-.card h3:first-child{margin-top:0}
-.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
-.q{color:var(--gold);font-weight:700;font-style:italic}
-.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
-.mini b{color:var(--gold2)}
-.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
-.imgbox img{width:100%;display:block}
-.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%}
-.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
-.game:hover{border-color:var(--gold)}
-.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
-.game p{font-size:13px;color:var(--muted)}
-.game .ico{font-size:26px;margin-bottom:6px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
-.mbox h3{color:var(--gold2);margin-bottom:12px}
-.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
-.mbox .opt:hover{border-color:var(--gold)}
-.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
-.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
-.badge.got{opacity:1;border-color:var(--gold)}
-.badge .bico{font-size:30px}
-.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
-.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
-.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
-.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
-.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
-input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
-input:focus{border-color:var(--gold)}
-.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
-.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
-.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-th{background:rgba(212,160,23,.1);color:var(--gold)}
-.muted{color:var(--muted)}
-@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+:root{
+  --bg:#0e1014; --panel:#161a21; --panel2:#1e232c; --ink:#eae7df; --dim:#9aa2b1;
+  --gold:#d9b26a; --gold2:#f2d79c; --line:rgba(255,255,255,.09); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --ok:#4ec36f; --no:#e46a6a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:18px; --rate:1;
+}
+html[data-theme="paper"]{
+  --bg:#f4efe4; --panel:#fffdf7; --panel2:#f7f1e3; --ink:#2a2420; --dim:#7c7264;
+  --gold:#9c6c2c; --gold2:#7a4f19; --line:rgba(40,30,20,.12); --shadow:0 18px 46px rgba(90,70,40,.16);
+  --ok:#2f8f52; --no:#b8443f;
+}
+html[data-theme="green"]{
+  --bg:#0f211c; --panel:#152c26; --panel2:#1b3630; --ink:#dfeae4; --dim:#8fa79f;
+  --gold:#8fc9a8; --gold2:#d6efdf; --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+img{display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hide{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.bar.solid{border-bottom-color:var(--line)}
+.bar .ic{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border-radius:11px;color:var(--ink);opacity:.85}
+.bar .ic:active{background:var(--panel2);opacity:1}
+.bar .bt{flex:1;text-align:center;font-size:13px;letter-spacing:.06em;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.progline{position:fixed;top:0;left:0;right:0;height:2px;z-index:61;background:transparent}
+.progline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+
+/* ---------- 封面 ---------- */
+#cover{min-height:100vh;display:flex;flex-direction:column;padding-bottom:16px}
+.cvTop{position:relative;height:38vh;min-height:230px;max-height:340px;overflow:hidden;flex:none}
+.cvTop img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);
+  animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.09)}to{transform:scale(1.02)}}
+.cvTop .scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,12,.25) 0%,rgba(8,9,12,.55) 55%,var(--bg) 100%)}
+html[data-theme="paper"] .cvTop .scrim{background:linear-gradient(180deg,rgba(244,239,228,.05) 0%,rgba(244,239,228,.55) 60%,var(--bg) 100%)}
+.cvPanel{position:relative;margin-top:-46px;padding:0 24px;flex:1;z-index:2}
+.kicker{font-size:11.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:14px}
+.cvPanel h1{font-family:var(--serif);font-size:38px;line-height:1.22;letter-spacing:.02em;
+  font-weight:700;margin-bottom:12px;text-shadow:0 4px 24px rgba(0,0,0,.25);
+  text-wrap:balance}
+.cvAuthor{font-size:13.5px;color:var(--dim);line-height:1.9;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chip{font-size:11.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  background:color-mix(in srgb,var(--gold) 8%,transparent);padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:11px 0;margin-bottom:14px}
+.stats div{flex:1;text-align:center;position:relative}
+.stats div+div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold2);letter-spacing:.02em}
+.stats span{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.intro{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink);opacity:.82;margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cta{display:flex;gap:10px}
+.primary{flex:1;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;
+  font-size:15.5px;font-weight:700;letter-spacing:.14em;padding:15px;border-radius:14px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--gold) 28%,transparent);transition:.2s}
+.primary:active{transform:scale(.985)}
+.ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;
+  padding:15px 20px;border-radius:14px;letter-spacing:.08em}
+.resume{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.05em}
+.resume b{color:var(--gold)}
+
+/* ---------- 阅读 ---------- */
+#reader{display:none;padding:66px 0 96px}
+.chapter{max-width:720px;margin:0 auto;padding:0 22px;animation:chIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes chIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chHead{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.chHead .num{font-family:var(--serif);font-size:34px;color:var(--gold);opacity:.5;line-height:1}
+.chHead .lbl{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.chTitle{font-family:var(--serif);font-size:29px;line-height:1.36;margin:2px 0 8px;letter-spacing:.01em}
+.chSub{font-family:var(--serif);font-size:14.5px;color:var(--gold);opacity:.85;margin-bottom:4px;
+  font-style:italic;letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.figure{margin:22px -22px;position:relative;overflow:hidden}
+.figure img{width:100%;max-height:60vh;object-fit:cover}
+.figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -40px 60px -30px var(--bg)}
+.body p{font-family:var(--serif);font-size:var(--fs);line-height:2.1;margin:0 0 20px;
+  text-align:justify;text-justify:inter-ideograph;letter-spacing:.01em}
+.body p:first-child{color:var(--ink)}
+.body p:first-child .sn:first-child{color:var(--gold2);font-weight:600}
+.qseg{color:var(--gold2);font-weight:600}
+.sn{border-radius:4px;transition:background .18s;padding:1px 0}
+.sn.active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+p.marked .sn{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--gold) 65%,transparent)}
+.keyline{margin:24px 0 6px;padding:16px 18px;border-radius:14px;
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  display:flex;gap:12px;align-items:flex-start}
+.keyline .ki{font-size:19px;line-height:1.4}
+.keyline .kt{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink)}
+.keyline .kt b{color:var(--gold2)}
+
+/* 互动 */
+.quizZone{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.zoneHead{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--dim);margin-bottom:16px}
+.zoneHead::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 16px 12px;margin-bottom:12px}
+.q h4{font-size:14.5px;font-weight:600;line-height:1.7;margin-bottom:12px}
+.q h4 em{font-style:normal;color:var(--gold);font-family:var(--serif);margin-right:8px}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13.5px;
+  margin-bottom:8px;transition:.18s;line-height:1.5}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+.q .fb{font-size:12.5px;color:var(--dim);min-height:18px;padding-top:2px}
+
+/* 章节导航 */
+.chNav{display:flex;gap:10px;margin-top:26px}
+.navbtn{flex:1;text-align:center;padding:14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel);font-size:14px;letter-spacing:.06em;color:var(--ink);opacity:.9}
+.navbtn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700;border:none;opacity:1}
+
+/* 底部工具条 */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;z-index:55;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:opacity .3s,transform .3s}
+.dock.away{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.dock button{width:44px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:16px;color:var(--ink);opacity:.8}
+.dock button:active{background:var(--panel2);opacity:1}
+.dock button.on{color:var(--gold);opacity:1}
+.dock .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+
+/* ---------- 抽屉 / 设置 ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;
+  background:var(--panel);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  animation:up .3s cubic-bezier(.2,.8,.3,1);border-top:1px solid var(--line)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel .ph h3{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+.tocItem{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.tocItem .n{font-family:var(--serif);font-size:15px;color:var(--dim);width:24px;flex:none}
+.tocItem .tt{flex:1;font-size:14px;line-height:1.5}
+.tocItem .tt small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.tocItem.done .n{color:var(--gold)}
+.done-tag{font-size:10px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:4px;padding:1px 5px;flex:none;letter-spacing:.05em}
+.tocItem .cur{font-size:11px;color:var(--gold)}
+.setRow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);gap:14px}
+.setRow .lb{font-size:13.5px;color:var(--ink)}
+.setRow .lb small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg b{padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--dim);background:var(--panel2)}
+.seg b.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:16px}
+.stepper span{font-size:13px;min-width:34px;text-align:center;color:var(--gold)}
+
+/* ---------- 完成页 ---------- */
+#finish{display:none;padding:76px 22px 40px;max-width:680px;margin:0 auto}
+.finHead{text-align:center;margin-bottom:26px}
+.finHead .em{font-size:40px;line-height:1;margin-bottom:12px}
+.finHead h2{font-family:var(--serif);font-size:26px;letter-spacing:.04em;margin-bottom:8px}
+.finHead p{font-size:12.5px;color:var(--dim);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.cell b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1.2}
+.cell span{font-size:11px;color:var(--dim);letter-spacing:.08em}
+.badgeWall{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 24px}
+.bd{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 4px;text-align:center;opacity:.28;transition:.3s}
+.bd.got{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.bd .e{font-size:23px;line-height:1.3}
+.bd .nm{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.bd.got .nm{color:var(--gold2)}
+.bigBtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cta2{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:15px;
+  font-size:14px;letter-spacing:.1em}
+.hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.9}
+.hint a{color:var(--gold);text-decoration:none}
+
+/* ---------- 金句卡片 ---------- */
+#cardSheet .panel{text-align:center}
+#cardCv{width:100%;max-width:330px;border-radius:14px;box-shadow:var(--shadow);margin:6px auto 16px}
+.cardActs{display:flex;gap:10px}
+.cardActs .ghost{flex:1;padding:13px}
+.cardActs .primary{flex:1.4;padding:13px;font-size:14px}
+
+/* ---------- 60 秒回顾 ---------- */
+#recap{position:fixed;inset:0;z-index:90;background:#05060a;display:none;overflow:hidden}
+#recap.open{display:block}
+.rcSegs{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.rcSegs i{flex:1;height:2.5px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.rcSegs i::after{content:"";display:block;height:100%;width:0;background:#f2d79c;transition:width .2s linear}
+.rcSegs i.f::after{width:100%}
+.rc{position:absolute;inset:0;display:none}
+.rc.on{display:block;animation:rcIn .6s}
+@keyframes rcIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.rc img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.rc .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.42),rgba(0,0,0,.88) 72%)}
+.rc .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:0 30px;gap:14px}
+.rc .no{font-size:11px;letter-spacing:.3em;color:#f2d79c}
+.rc .t{font-family:var(--serif);font-size:26px;line-height:1.5;color:#fff;letter-spacing:.03em;text-wrap:balance}
+.rc .q{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.72);max-width:520px}
+.rcClose{position:absolute;right:14px;top:34px;z-index:4;width:36px;height:36px;border-radius:9px;
+  color:#fff;opacity:.6;font-size:18px}
+.rcFoot{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:3;font-size:11px;color:rgba(255,255,255,.42);letter-spacing:.2em}
+
+/* ---------- 阅读宇宙：积分 / 签到 / 成就 ---------- */
+.meBar{margin-top:16px;padding:11px 14px;border-radius:13px;display:flex;align-items:center;gap:8px;
+  background:rgba(232,195,126,.07);border:1px solid rgba(232,195,126,.24);font-size:12px;color:#c4b58b;cursor:pointer}
+.meBar b{color:var(--gold);font-family:var(--serif);font-size:14px}
+.meBar .sp{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.meBar .dot{width:7px;height:7px;border-radius:50%;background:#e0654f;box-shadow:0 0 0 3px rgba(224,101,79,.16);flex:none}
+.ptsBig{font-family:var(--serif);font-size:36px;color:var(--gold);line-height:1;letter-spacing:.02em}
+.meRow{display:flex;gap:9px;margin:15px 0 12px}
+.meRow .cellM{flex:1;text-align:center;padding:12px 5px;border-radius:11px;background:#161a21;border:1px solid rgba(255,255,255,.07)}
+.meRow .cellM b{display:block;font-family:var(--serif);font-size:19px;color:#f0e9db;margin-bottom:3px}
+.meRow .cellM span{font-size:10px;color:var(--dim);letter-spacing:.05em}
+.achWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.ach{padding:12px 7px;border-radius:11px;text-align:center;background:#14181f;border:1px solid rgba(255,255,255,.06);opacity:.4}
+.ach.got{opacity:1;border-color:rgba(232,195,126,.45);background:rgba(232,195,126,.08)}
+.ach .e{font-size:19px;line-height:1}
+.ach .n{font-size:10.5px;color:#c5ccd6;margin-top:5px}
+.ach .t{font-size:9px;color:var(--dim);margin-top:2px}
+.checkBtn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(100deg,#e8c37e,#f2d79c);
+  color:#1a1508;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.checkBtn.dis{background:rgba(255,255,255,.08);color:#8a93a1;font-weight:500}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);z-index:120;padding:11px 18px;
+  border-radius:999px;background:rgba(20,23,29,.94);border:1px solid rgba(232,195,126,.5);color:#f2d79c;
+  font-size:12.5px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.28s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<meta name="description" content="《黑天鹅》多媒体精读：纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略。10 节课，图·声·影·互动一体，每节课末有速测。">
-<link rel="canonical" href="https://the-power-of-now.pages.dev/black-swan/">
-<meta property="og:type" content="book">
-<meta property="og:site_name" content="熙祺智书">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="《黑天鹅》多媒体精读 | 熙祺智书">
-<meta property="og:description" content="《黑天鹅》多媒体精读：纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略。10 节课，图·声·影·互动一体，每节课末有速测。">
-<meta property="og:url" content="https://the-power-of-now.pages.dev/black-swan/">
-<meta property="og:image" content="https://the-power-of-now.pages.dev/black-swan/art_cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="《黑天鹅》多媒体精读 | 熙祺智书">
-<meta name="twitter:description" content="《黑天鹅》多媒体精读：纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略。10 节课，图·声·影·互动一体，每节课末有速测。">
-<meta name="twitter:image" content="https://the-power-of-now.pages.dev/black-swan/art_cover.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《黑天鹅》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/black-swan/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"《黑天鹅》多媒体精读：纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略。10 节课，图·声·影·互动一体，每节课末有速测。","image":"https://the-power-of-now.pages.dev/black-swan/art_cover.jpg"}</script>
 </head>
 <body>
-<div class="progress">
-  <div class="row"><span>📚 《黑天鹅》</span><span id="pgTxt">0%</span></div>
-  <div class="bar"><div class="fill" id="pgFill"></div></div>
+
+<div class="progline"><i id="progFill"></i></div>
+<header class="bar" id="bar">
+  <button class="ic" id="btnBack">←</button>
+  <div class="bt" id="barTitle">封面</div>
+  <button class="ic" id="btnToc">☰</button>
+</header>
+
+<section id="cover">
+  <div class="cvTop"><img id="cvImg" alt=""><div class="scrim"></div></div>
+  <div class="cvPanel">
+    <div class="kicker">熙祺智书 · 多媒体精读</div>
+    <h1 id="cvTitle"></h1>
+    <p class="cvAuthor" id="cvAuthor"></p>
+    <div class="chips" id="cvTags"></div>
+    <div class="stats" id="cvStats"></div>
+    <p class="intro" id="cvIntro"></p>
+    <div class="cta">
+      <button class="primary" id="btnStart">开始阅读</button>
+      <button class="ghost" id="btnListen">听书</button>
+    </div>
+    <div class="resume" id="cvResume"></div>
+    <div class="meBar" id="meBar"></div>
+  </div>
+</section>
+
+<section id="reader"><div id="stage"></div></section>
+
+<section id="finish">
+  <div class="finHead">
+    <div class="em" id="finEm">🏅</div>
+    <h2 id="finTitle">读完了</h2>
+    <p id="finSub"></p>
+  </div>
+  <div class="grid" id="finGrid"></div>
+  <div class="zoneHead">成就徽章</div>
+  <div class="badgeWall" id="badgeWall"></div>
+  <div class="bigBtns">
+    <button class="primary" id="btnCard">生成我的金句卡片</button>
+    <button class="cta2" id="btnRecap">60 秒回顾 · 重温全书</button>
+    <button class="cta2" id="btnAgain">从第一章重读</button>
+  </div>
+  <p class="hint">本书来自「熙祺智书」多媒体书库<br><a href="../library.html" target="_blank" rel="noopener">← 回书库，挑下一本</a><br><a id="platLink" href="#" target="_blank" rel="noopener">更多精读 · 音频 · 互动测验 →</a></p>
+</section>
+
+<div class="dock" id="dock">
+  <button id="dkPrev" title="上一章">‹</button>
+  <div class="sep"></div>
+  <button id="dkTts" title="朗读本章">🔊</button>
+  <button id="dkMark" title="划线">✎</button>
+  <button id="dkCard2" title="金句卡片">❖</button>
+  <button id="dkSet" title="设置">Aa</button>
+  <div class="sep"></div>
+  <button id="dkNext" title="下一章">›</button>
 </div>
-<div class="wrap">
 
-<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
-
-<div class="hero">
-  <img src="art_cover.jpg" alt="封面">
-  <div class="mask"></div>
-  <div class="txt">
-    <h1>黑天鹅</h1>
-    <p>纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略</p>
-    <span class="tag">不可预知</span><span class="tag">极端事件</span><span class="tag">事后解释</span><span class="tag">杠铃策略</span><span class="tag">反脆弱</span>
+<div class="sheet" id="tocSheet">
+  <div class="mask" data-close="tocSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>目录</h3><button class="ic" data-close="tocSheet">✕</button></div>
+    <div id="tocList"></div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">📖 开场 · 本书速览</div>
-  <div class="card">
-    <p><span class="q">《黑天鹅》</span>　·　纳西姆·塔勒布 · 不确定性思想家 · 杠铃策略</p>
-    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
-    <div class="audio-row">
-      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
-      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+<div class="sheet" id="setSheet">
+  <div class="mask" data-close="setSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>阅读设置</h3><button class="ic" data-close="setSheet">✕</button></div>
+    <div class="setRow">
+      <div class="lb">字号<small>正文缩放</small></div>
+      <div class="stepper"><button id="fsMinus">A−</button><span id="fsVal">18</span><button id="fsPlus">A+</button></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">主题<small>夜读 / 纸感 / 护眼</small></div>
+      <div class="seg" id="themeSeg">
+        <b data-th="ink">墨黑</b><b data-th="paper">纸感</b><b data-th="green">护眼</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">朗读语速<small>跟读 / 听书</small></div>
+      <div class="seg" id="rateSeg">
+        <b data-rt="0.85">慢</b><b data-rt="1">常速</b><b data-rt="1.2">快</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">连续听书<small>一章读完自动接下一章</small></div>
+      <div class="seg" id="autoSeg"><b data-auto="0">关</b><b data-auto="1">开</b></div>
+    </div>
+    <div class="setRow" id="bgmRow">
+      <div class="lb">背景音乐<small>低音量环境音，随书播放</small></div>
+      <div class="seg" id="bgmSeg"><b data-bgm="0">关</b><b data-bgm="1">开</b></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">本章标注<small>点句子即可划线收藏</small></div>
+      <div class="stepper"><span id="markCount">0 条</span></div>
     </div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">第 1 课 · 黑天鹅（免费）</div>
-  <div class="card">
-    <h3>理解 · 真正改变世界的事件都无法预料</h3>
-    <p><span class="q">黑天鹅有三个特征：罕见、影响巨大、事后被解释得理所当然。金融危机、疫情、技术革命，都是黑天鹅。塔勒布的核心观点：我们以为世界可预测，其实重大事件全是意外。应对之道不是预测，而是准备——承认无知，构建杠铃，让不确定性为自己服务。</span></p>
-    <div class="imgbox"><img src="art_cover.jpg" alt="黑天鹅"></div>
-    <div class="mini">🦢 <b>关键：</b>不预测，只准备。</div>
-    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「黑天鹅」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 2 课 · 不可预知（免费）</div>
-  <div class="card">
-    <h3>理解 · 未来本质上无法预测</h3>
-    <p><span class="q">专家们对明天的预测，准确率不比抛硬币高多少；对十年后的预测，几乎全是错的。为什么？因为世界由黑天鹅驱动，而黑天鹅恰恰是不可预知的。承认自己的无知，比假装全知更接近真相——塔勒布说，这是唯一理性的态度。</span></p>
-    <div class="imgbox"><img src="art_uncertain.jpg" alt="不可预知"></div>
-    <div class="mini">🎲 <b>关键：</b>承认无知，是智慧的开始。</div>
-    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「不可预知」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 3 课 · 极端事件（免费）</div>
-  <div class="card">
-    <h3>理解 · 罕见但决定一切</h3>
-    <p><span class="q">股市90%的时间都在小幅波动，但那10%的极端行情决定了你的总收益；一个人的一生，可能就被几次重大选择定义。极端事件罕见，但一旦发生，影响力远超所有日常事件之和。忽视极端事件，等于把命运交给概率的骰子。</span></p>
-    <div class="imgbox"><img src="art_extreme.jpg" alt="极端事件"></div>
-    <div class="mini">💥 <b>关键：</b>罕见事件决定长期结果。</div>
-    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「极端事件」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 4 课 · 事后解释（免费）</div>
-  <div class="card">
-    <h3>理解 · 后见之明是最深的陷阱</h3>
-    <p><span class="q">黑天鹅发生后，人人都能编出完美的解释链：早就该看出来了、信号明明很明显。这就是叙事谬误——人类大脑用故事解释世界，但故事是事后拼凑的，不是事前预见的。警惕一切马后炮：别人信誓旦旦的复盘，可能只是事后诸葛亮。</span></p>
-    <div class="imgbox"><img src="art_hindsight.jpg" alt="事后解释"></div>
-    <div class="mini">🔄 <b>关键：</b>故事不等于真相，警惕马后炮。</div>
-    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「事后解释」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 5 课 · 火鸡问题（免费）</div>
-  <div class="card">
-    <h3>理解 · 过去不能证明未来</h3>
-    <p><span class="q">火鸡被喂养了1000天，每天都更安心，直到感恩节前一天。前1000天的经验没有给它任何预警。这就是归纳法的陷阱：过去的数据不能证明未来安全。连续十年上涨的资产，恰恰积累了暴跌的隐患。投资中，越安全的感觉越危险。</span></p>
-    <div class="imgbox"><img src="art_barbell.jpg" alt="火鸡问题"></div>
-    <div class="mini">🦃 <b>关键：</b>历史规律可能在第1001天失效。</div>
-    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「火鸡问题」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 6 课 · 杠铃策略（免费）</div>
-  <div class="card">
-    <h3>理解 · 两端重，中间轻</h3>
-    <p><span class="q">杠铃策略：把资产分成极端的两端——90%放在极度安全的资产（现金、国债），10%放在极度进取的冒险（高风险高赔率）。中间的中庸配置最危险：涨不多也亏不多，还失去了两边的机会。杠铃让你保住下限、博取上限，在黑天鹅中立于不败。</span></p>
-    <div class="imgbox"><img src="art_antifragile.jpg" alt="杠铃策略"></div>
-    <div class="mini">🏋️ <b>关键：</b>90%安全+10%冒险，拒绝中庸。</div>
-    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「杠铃策略」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 7 课 · 反脆弱（免费）</div>
-  <div class="card">
-    <h3>理解 · 在波动中变强</h3>
-    <p><span class="q">脆弱的东西害怕波动，强韧的东西抵抗波动，反脆弱的东西在波动中受益——就像肌肉越练越强、公司越挫越勇。塔勒布说：不确定性不是敌人，是养分。把生活和投资设计成反脆弱结构，黑天鹅砸下来，你反而更强。</span></p>
-    <div class="imgbox"><img src="art_review.jpg" alt="反脆弱"></div>
-    <div class="mini">🌱 <b>关键：</b>让不确定性成为你的养分。</div>
-    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「反脆弱」</button>
-  </div>
-</div>
-
-<div class="sec" id="locked">
-  <div class="sec-t">第 8-10 课 · 付费内容</div>
-  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：心法纪律、黑天鹅实战法、总结复盘 + 全部游戏与徽章</div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
-  <div class="card">
-    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（心法纪律、黑天鹅实战法、总结复盘）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
-    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
-    <div class="audio-row">
-      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
-      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+<div class="sheet" id="meSheet">
+  <div class="mask" data-close="meSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>我的阅读宇宙</h3><button class="ic" data-close="meSheet">✕</button></div>
+    <div style="text-align:center;margin:8px 0 0">
+      <div class="ptsBig" id="mePts">0</div>
+      <div style="font-size:10.5px;color:var(--dim);letter-spacing:.2em;margin-top:7px">累计积分</div>
     </div>
-    <div id="unlockMsg"></div>
+    <div class="meRow" id="meRow"></div>
+    <button class="checkBtn" id="btnCheck">今日签到 +5</button>
+    <div class="zoneHead" style="margin-top:20px">成就墙 · <span id="achCnt" style="color:var(--gold)">0</span></div>
+    <div class="achWrap" id="achWrap"></div>
+    <p class="hint" style="margin-top:16px;text-align:left">积分规则：读一章 +10 · 速测全对 +15 · 划线 +2 · 读完一本 +50 · 每日签到 +5（连读 7 天 +20）</p>
   </div>
 </div>
 
-<div class="sec" id="secExtra" style="display:none">
-  <div class="sec-t">第 8 课 · 心法纪律</div>
-  <div class="card">
-    <h3>理解 · 立于不败，再求胜利</h3>
-    <p><span class="q">黑天鹅心法：第一，承认无知——别信任何人（包括自己）的预测；第二，留足安全边际——假设最坏情况可能发生；第三，杠铃配置——保住下限，博取上限；第四，让波动为刃——把不确定性当成锻炼机会。先保证任何黑天鹅下都活着，再谈赚钱。</span></p>
-    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
-    <div class="mini">🧘 <b>关键：</b>先立于不败，再求胜利。</div>
-    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「心法纪律」</button>
-  </div>
-
-  <div class="sec-t">第 9 课 · 黑天鹅实战法</div>
-  <div class="card">
-    <h3>理解 · 一套抗冲击配置流程</h3>
-    <p>第一步做压力测试：假设最坏情况（市场腰斩、失业、疾病），看自己能否存活。第二步杠铃配置：90%安全资产保下限，10%高赔率资产博上限。第三步留足现金：3-6个月开销的应急金，永不挪用。第四步分散独立：多市场多品种，不相关才叫分散。第五步设计反脆弱：把小失败当学费，不断试错积累。第六步定期重检：每季度检查配置，排除脆弱环节。</p>
-    <div class="imgbox"><img src="art_review.jpg" alt="黑天鹅实战法"></div>
-    <div class="mini">🧭 <b>关键：</b>压力测试-杠铃-现金-分散-反脆弱-重检。</div>
-    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「概念速记」</button>
-  </div>
-
-  <div class="sec-t">第 10 课 · 总结复盘（附行动清单）</div>
-  <div class="card">
-    <h3>理解 · 从预测未来到应对未来</h3>
-    <p>承认无知 → 警惕事后解释 → 记住火鸡教训 → 构建杠铃 → 追求反脆弱——五步完成思维的升级。记住：世界由黑天鹅驱动，预测注定失败；准备才能立于不败。把不确定性当养分，你将越挫越强。</p>
-    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
-    <table>
-      <tr><th>步骤</th><th>行动</th></tr>
-      <tr><td>1</td><td>写下你人生和投资中可能遇到的黑天鹅</td></tr>
-      <tr><td>2</td><td>为每种黑天鹅设计应对预案</td></tr>
-      <tr><td>3</td><td>把资产调整为杠铃配置：90%安全+10%冒险</td></tr>
-      <tr><td>4</td><td>保留3-6个月开支的应急现金</td></tr>
-      <tr><td>5</td><td>检查你的生活是否有脆弱环节需要加固</td></tr>
-      <tr><td>6</td><td>把一次小失败当作学费，设计试错机制</td></tr>
-    </table>
-    <button class="btn" onclick="openGame(15)">🎮 终局测验：黑天鹅大师挑战</button>
+<div class="sheet" id="cardSheet">
+  <div class="mask" data-close="cardSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>金句卡片</h3><button class="ic" data-close="cardSheet">✕</button></div>
+    <canvas id="cardCv" width="1080" height="1440"></canvas>
+    <div class="cardActs">
+      <button class="ghost" id="btnSwapQuote">换一句</button>
+      <button class="primary" id="btnDownload">保存图片</button>
+    </div>
   </div>
 </div>
 
+<div id="recap">
+  <div class="rcSegs" id="rcSegs"></div>
+  <button class="rcClose" id="rcClose">✕</button>
+  <div class="rcFoot">熙祺智书 · 60 秒回顾</div>
 </div>
+<div id="toast"></div>
 
-<div class="sec">
-  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
-  <div class="games" id="gameHall"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🏅 成就徽章（12 枚）</div>
-  <div class="badges" id="badgeBox"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">📌 更多推荐</div>
-  <div class="card">
-    <p class="muted">本书出自「熙祺智书」投资理财专题 · 不确定性。配套阅读：《反脆弱》《随机漫步的傻瓜》《非理性繁荣》。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal">
-  <div class="mbox" id="mbox"></div>
-</div>
-
-<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
-<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
-
+<script id="bookData" type="application/json">{"slug": "black-swan", "title": "黑天鹅", "author": "纳西姆·尼古拉斯·塔勒布（Nassim Nicholas Taleb）", "tags": ["思维", "不确定性", "风险", "决策"], "intro": "一只黑天鹅推翻了欧洲人一千年的知识。塔勒布用火鸡、赌场、LTCM 与钟形曲线告诉我们：世界由极少数事件改写，你能控制的不是预测，而是自己在那些事件里的位置。", "cover": "art_cover.jpg", "bgm": "bgm.wav", "chapters": [{"n": 1, "t": "一只没人想到的鸟", "h": "欧洲人给天鹅下了一千年的定义，被一只鸟推翻", "ico": "🦢", "img": "art_swan.jpg", "mini": "欧洲人给天鹅下了一千年的定义，被一只鸟推翻", "paras": [[{"t": "1697 年，荷兰探险家威廉·德·弗拉明赫沿着西澳大利亚的一条河向上游航行。河岸上站着一群鸟，通体漆黑，喙是红的。他把这条河命名为天鹅河（Swan River）。", "q": false}], [{"t": "在此之前，欧洲人有一个牢不可破的知识：所有天鹅都是白的。这个判断不是猜的，是从一千年的观察里长出来的——每一只被记录的天鹅都是白的，每一幅画、每一首诗、每一个寓言里的天鹅都是白的。", "q": false}], [{"t": "于是“所有天鹅都是白的”变成了不需要论证的前提。它被写进逻辑教科书，用来做三段论的例子：所有天鹅都是白的，这只鸟是天鹅，所以这只鸟是白的。", "q": false}], [{"t": "一只黑天鹅落地，整座知识大厦没有塌，但它的地基被抽掉了：那个“所有”字，从来没有任何一次观察能证明，只需要一次观察就能推翻。", "q": false}], [{"t": "塔勒布给这类事件起了名字：黑天鹅事件。它有三个特征——发生得极其稀少；一旦发生，冲击巨大；发生后，我们总能找到一个解释，让它看起来本来可以预料。", "q": false}], [{"t": "他后来又加了第四个特征，也是最要命的一个：我们对它视而不见。不是眼睛看不见，是知识结构不允许我们承认它——承认它，等于承认自己一直站在一个假的确定性上。", "q": false}], [{"t": "塔勒布 1960 年出生在黎巴嫩，一个马龙派基督教家庭。他童年的贝鲁特被叫作“中东的巴黎”，咖啡馆、法语学校、海边别墅，一切看起来都在朝更好的方向走。", "q": false}], [{"t": "1975 年，他十五岁，黎巴嫩内战爆发。昨天还在讨论去哪读大学的城市，今天开始按街区划分战线。他后来写：我不是从书里学会不确定性的，我是从自己的国家学会的。", "q": false}], [{"t": "这段经历给他的不是“世界很危险”这种感慨，而是一个更冷的问题：为什么所有人，包括最有学问的人，都没有为它做过准备？", "q": false}], [{"t": "他给出的答案是三重迷雾。第一重是理解的幻觉：我们以为自己知道世界怎么运转，其实只知道一个事后拼装出来的版本。", "q": false}], [{"t": "第二重是事后失真。事情发生之后，我们会改写记忆，把当时的犹豫、错误、侥幸全部抹掉，让结局看起来“本来就该如此”。", "q": false}], [{"t": "2001 年 9 月 11 日之后，无数专家在电视上说“我早就警告过”。可翻遍 9 月 10 日的报纸，没有一篇那样的报告。不是他们撒谎，是记忆自动替他们补上了那条线。", "q": false}], [{"t": "第三重是对事实与权威的过度信任。我们相信“有数据就有真相”，相信头衔、报告、模型，仿佛把世界切成数字之后，剩下的部分就不存在了。", "q": false}], [{"t": "黑天鹅不等于“小概率事件”，这是最容易混淆的一点。小概率是在模型之内的，你知道骰子有六面；黑天鹅是模型之外的，你连骰子有几面都不知道。", "q": false}], [{"t": "地震是自然界的黑天鹅，互联网是技术界的正面黑天鹅，2008 年金融危机和社会革命是社会界的黑天鹅。它们共同点是：发生前，主流叙述里没有它们的位置。", "q": false}], [{"t": "塔勒布还坚持区分正面黑天鹅与负面黑天鹅。写一本书、做一个作品、认识一个人，都可能把你抬到另一个量级——这是正面黑天鹅，代价有限，收益无限。", "q": false}], [{"t": "所以真正的问题不是“它会不会发生”。它一定会发生，只是不知道是哪一天、以什么形式。真正的问题是：如果它明天发生，我是活着，还是出局？", "q": false}], [{"t": "第一个可落地的动作，是给重要判断做一次“天鹅体检”。写下这个判断依赖的前提，再给每条前提补一句：如果这条不成立，会发生什么。", "q": false}], [{"t": "第二个动作，是把“我知道”改写成“我按这个假设行动，如果 A 出现，我就改”。前者是封闭的，后者是带触发器的。带触发器的判断才不会在意外面前僵死。", "q": false}], [{"t": "第三个动作，是养一份“荒谬假设清单”。每年往里加一条今年你认为绝不可能的事，年底回看。你会发现，真正改变你的，多半在清单上。", "q": false}], [{"t": "黑天鹅的关键不是它罕见，而是我们的知识把它定义成了不可能。", "q": true}], [{"t": "把这三件事放到具体场景里：职业上，你以为的稳定岗位可能依赖一个正在消失的行业；投资上，你以为的分散可能全押在同一个隐含前提上；关系上，你以为的“他永远不会”可能只是没遇到那个触发点。", "q": false}], [{"t": "黑天鹅不会因为你不信它就不来。它只会因为你的结构不同，而对你产生完全不同的结果——对有的人是灾难，对有的人是跳板。", "q": false}], [{"t": "下一章我们从一只火鸡开始。它会把“观察得越多就越确定”这个信念，拆得非常彻底。", "q": false}]], "gameIndex": 0}, {"n": 2, "t": "火鸡的一千天", "h": "喂得越久，它越确信，危险也越近", "ico": "🦃", "img": "art_turkey.jpg", "mini": "喂得越久，它越确信，危险也越近", "paras": [[{"t": "一只火鸡被养在农场里。第一天，农夫来喂食。第二天，又来。第三天，还来。", "q": false}], [{"t": "火鸡是有科学精神的。它开始记录：每天同一时间，食物出现。它做归纳，做统计，做置信区间。", "q": false}], [{"t": "到第一百天，它已经拥有一份极其漂亮的数据：一百次观察，零次例外。它得出结论——农夫爱我，我的世界是安全的。", "q": false}], [{"t": "到第一千天，它的结论变得不可动摇。它甚至写了论文，标题是《农场主行为规律性的实证研究》。", "q": false}], [{"t": "第一千零一天，是感恩节。农夫不是来喂食的，是来结束它的。", "q": false}], [{"t": "这个故事不是塔勒布原创。伯特兰·罗素讲过一个类似的版本，用来嘲弄归纳法：从“这只鸡昨天被喂了”推不出“它明天会被喂”。", "q": false}], [{"t": "塔勒布把它改得更狠：不是一百天，是一千天。因为真正的危险不是“证据少”，而是“证据多到让你忘了自己站在哪里”。", "q": false}], [{"t": "休谟在两百多年前就把这件事讲透了：我们从经验里看到的只是“过去如此”，推不出“将来必然如此”。这个推论不是逻辑，是习惯。", "q": false}], [{"t": "火鸡的悲剧在于，它把“喂食次数”当成了“安全程度”的度量。喂得越久，它的样本越大，置信度越高——而风险，正好在同一方向上累积。", "q": false}], [{"t": "这就是“归纳的陷阱”：样本增加，不等于风险下降；有时候，样本增加只是让你更深地走进那个即将关门的房间。", "q": false}], [{"t": "现实里的火鸡非常多。一家公司连续 12 个季度增长，分析师开始说“它有护城河”；一个产品上线 300 天零故障，团队开始删掉应急预案。", "q": false}], [{"t": "基金经理连续五年跑赢指数，媒体称他为“股神”；他的模型里没有“第六年”，因为第六年还没发生。", "q": false}], [{"t": "2008 年之前的房地产市场，就是一只巨大的火鸡。房价连续几十年上涨，“全国房价从未同时下跌”成了一条经验规律，被写进模型、做成结构化产品。", "q": false}], [{"t": "塔勒布的反问是：你怎么知道农夫不是碰巧今天心情好？你怎么知道你观察到的规律，不是屠宰前的倒计时？", "q": false}], [{"t": "他给出的解药不是“别相信经验”，而是给经验加一个边界：任何从过去推出的结论，都要标注“在农夫还愿意喂食的前提下成立”。", "q": false}], [{"t": "这个边界在统计学里叫“模型风险”，在生活里叫“前提”。绝大多数灾难不是因为算错了，而是因为前提没了，算式还在跑。", "q": false}], [{"t": "火鸡问题还有一个更隐蔽的版本：我们只看到被喂的那只火鸡，看不到隔壁棚里已经被宰的。这就是下一章要讲的沉默的证据。", "q": false}], [{"t": "可落地的第一个动作：把你手上最得意的那个“连续成功记录”，改写成一句带条件的话——“只要 A 还成立，这套方法就有效”。", "q": false}], [{"t": "第二个动作：给每个长期顺利的项目设一个“第 1001 天检查”。不是看它有没有出问题，而是问“如果明天规则变了，我们几天内能转向”。", "q": false}], [{"t": "第三个动作：主动寻找反例。火鸡从来不去看农夫的磨刀石，因为它不在喂食路径上。你要专门去看那些不在路径上的东西。", "q": false}], [{"t": "有一个反直觉的推论：越是被长期验证的方法，越要小心。因为它已经吸引了一堆人按同一套规则行动，一旦环境反转，拥挤会把损失放大。", "q": false}], [{"t": "塔勒布在书里写，他从不问“这件事发生的概率有多大”，而问“如果它发生，我能不能承受”。概率是火鸡的语言，承受力是幸存者的语言。", "q": false}], [{"t": "火鸡的置信度越高，离烤箱就越近。", "q": true}], [{"t": "把这条用在投资上：连续十年上涨的资产，不是“更安全”，而是“更多人相信它安全”，这两件事在极端斯坦里恰好相反。", "q": false}], [{"t": "用在职业上：一项技能被验证了二十年，可能不是因为它牢固，而是因为替代它的技术还没跨过成本线。", "q": false}], [{"t": "下一章我们进入塔勒布最重要的一个划分：有些世界讲平均，有些世界只讲极端。你站在哪个世界里，决定了你该用哪种活法。", "q": false}]], "gameIndex": 1}, {"n": 3, "t": "平均斯坦与极端斯坦", "h": "两个国度，两种命运，两套活法", "ico": "⚖️", "img": "art_stan.jpg", "mini": "两个国度，两种命运，两套活法", "paras": [[{"t": "想象你要统计一千个人的体重。把最重的那个人换成 400 公斤的超级胖子，一千人的平均体重会上升，但只上升一点点。", "q": false}], [{"t": "再想象你统计一千个人的财富。把其中一个人换成马斯克，一千人的平均财富会瞬间翻很多倍，而其余 999 人的财富一分没变。", "q": false}], [{"t": "塔勒布把第一种世界叫平均斯坦，第二种叫极端斯坦。这不是修辞，是两个数学结构完全不同的世界。", "q": false}], [{"t": "平均斯坦的特征：单个样本有上限，不会主导整体；分布集中，可以用平均值、标准差来描述；样本越多，越接近平均。", "q": false}], [{"t": "身高、体重、寿命、车速、酒量、智商，都在平均斯坦里。这里没有巨人能把你拉走，最极端的人也只比常人多几倍。", "q": false}], [{"t": "极端斯坦的特征：单个样本没有上限，一个样本可以决定整体；分布是肥尾的，平均值毫无意义；样本越多，越可能出现更大的怪物。", "q": false}], [{"t": "财富、图书销量、电影票房、公司规模、城市人口、病毒传播、战争死亡人数、社交媒体的粉丝数，都在极端斯坦里。", "q": false}], [{"t": "一本卖 5000 册的书和一本卖 500 万册的书，差的不是 1000 倍的努力，是 1000 倍的量级。而后者可能只是早发布了两周，或者被一个人转发了一次。", "q": false}], [{"t": "比尔·盖茨、J.K. 罗琳、一张爆款专辑、一次黑天鹅事件，都是极端斯坦的产物。它们不是“平均水平的加强版”，它们是另一个物种。", "q": false}], [{"t": "塔勒布举了一个粗鲁但精准的例子：一条腿踩在冰水里，一条腿踩在火里，平均温度很舒服。平均值在极端斯坦里就是这种“舒服”。", "q": false}], [{"t": "更麻烦的是，我们用的统计工具几乎全是为平均斯坦造的。正态分布、标准差、置信区间、六西格玛，都假设极端值会快速衰减。", "q": false}], [{"t": "而在极端斯坦，极端值不但不衰减，还常常是唯一重要的东西。你算出的“平均回报”，可能由一次事件贡献了 90%。", "q": false}], [{"t": "塔勒布认为，20 世纪后期开始，世界从平均斯坦大规模滑向极端斯坦。原因有三：全球化让赢家通吃，网络效应让规模自我强化，金融化让杠杆把波动放大。", "q": false}], [{"t": "在平均斯坦里，努力和回报大致成正比。你多练一小时，球技好一点；你多开一家店，收入多一份。勤奋是有效的。", "q": false}], [{"t": "在极端斯坦里，努力和回报是非线性的。你多写一千字，可能无人问津；也可能因为一次转发，突然被所有人看见。", "q": false}], [{"t": "这不是说努力没用，而是说在极端斯坦里，努力的作用是“留在牌桌上”，而不是“保证结果”。", "q": false}], [{"t": "所以两个国度需要两套活法。平均斯坦里，你应该优化效率、稳定积累、避免浪费。极端斯坦里，你应该优化暴露、保住下限、允许自己多次失败。", "q": false}], [{"t": "平均斯坦的错误是“追求暴富”。你在这里赌极端收益，只会把稳定的复利换成一次归零。", "q": false}], [{"t": "极端斯坦的错误是“追求平均”。你在这里做时间换钱的线性工作，等于把自己的上限锁死在平均值上。", "q": false}], [{"t": "塔勒布的建议是：先判断你在哪个国度，再决定用什么策略。判断方法很简单——问“这里最极端的那个样本，能比第二名大多少倍”。", "q": false}], [{"t": "如果答案在个位数，你在平均斯坦；如果答案是几十倍、几百倍、几千倍，你在极端斯坦，而且你可能一直在用错的公式。", "q": false}], [{"t": "另一个信号是“是否有上限”。职业运动员的薪水有上限吗？有，联盟工资帽；作家的版税有上限吗？没有。前者平均斯坦，后者极端斯坦。", "q": false}], [{"t": "在平均斯坦，平均值是真相；在极端斯坦，平均值是幻觉。", "q": true}], [{"t": "投资是最典型的极端斯坦。市场不是每天小幅波动的钟摆，而是长期平静加偶尔断裂。你看到的一千天平静，正是火鸡的一千天。", "q": false}], [{"t": "把这条用在职业选择上：如果一个行业的头部收入是平均收入的 50 倍，它就在极端斯坦。你要么想办法进入头部，要么准备好多次试错。", "q": false}], [{"t": "用在内容创作上：一篇爆款带来的读者，可能超过前一百篇的总和。所以策略不是“每篇都平均好”，而是“保证不被封号，然后持续发”。", "q": false}], [{"t": "下一章讲我们的大脑如何在这个极端世界里撒谎——它会把随机拼成故事，把故事当成因果。", "q": false}]], "gameIndex": 2}, {"n": 4, "t": "讲得通的谎言", "h": "大脑讨厌随机，于是编了一个因果", "ico": "📖", "img": "art_narrative.jpg", "mini": "大脑讨厌随机，于是编了一个因果", "paras": [[{"t": "塔勒布讲过一个实验般的事实：给他一串完全随机的数字，让他讲述，他会不由自主地加一句“因为”。", "q": false}], [{"t": "人类的大脑不是照相机，是编剧。它受不了“这件事没有原因”，于是自动补一条因果线，让事情显得顺理成章。", "q": false}], [{"t": "这就是叙述谬误：为了把世界塞进一个讲得通的故事，我们压缩信息、删除矛盾、夸大因果，最后记住的是一个漂亮的版本，而不是事实。", "q": false}], [{"t": "叙述谬误不是愚蠢的标志，它是大脑的省电模式。故事比数据好记，因果比相关好懂，英雄与坏人比复杂系统好用。", "q": false}], [{"t": "问题在于，省电模式会把风险一起省掉。一个故事越顺，你越不会去问“还有什么可能”，而黑天鹅永远藏在“还有什么可能”里。", "q": false}], [{"t": "塔勒布举了股市评论员的例子。今天大盘跌了 2%，评论员说“因为投资者获利回吐”。明天涨了 2%，同一个人说“因为市场情绪回暖”。", "q": false}], [{"t": "这些话有一个共同点：它们都能解释任何结果，因此什么也没有解释。它们提供的是“事后叙事”，不是“事前知识”。", "q": false}], [{"t": "更危险的是，叙事会反向塑造记忆。你听过一个解释之后，很难再想起自己当时其实什么都不知道。", "q": false}], [{"t": "心理学家发现，每次回忆都是一次重写。你回忆的次数越多，故事越顺，细节越少，你越自信。", "q": false}], [{"t": "塔勒布把这叫“事后失真”：事情发生后，我们不但解释它，还修改自己当时的判断，让“我早就知道”变成真的。", "q": false}], [{"t": "媒体是这个机制的放大器。新闻必须是一个有头有尾的故事，所以它天然过滤掉“没有原因的随机”和“尚未发生的可能”。", "q": false}], [{"t": "你读到的每一个“深度解析”，都是从一个已经发生的结果倒推出来的。倒推出来的因果，永远比正推准确，因为答案已经在那儿。", "q": false}], [{"t": "塔勒布说，这就像看一部已经剪好的电影，然后宣称自己看懂了拍摄现场。拍摄现场有几十个机位、几百小时废片，你看到的是被选中的两小时。", "q": false}], [{"t": "叙述谬误还有一个亲戚，叫“确认偏误”。一旦你有了故事，你会自动收集支持它的证据，忽略不支持它的证据。", "q": false}], [{"t": "所以“信息越多越好”是个假命题。当信息被故事筛过一遍之后，更多的信息只会让你更自信，而不是更准确。", "q": false}], [{"t": "塔勒布甚至说，读太多报纸会让人变蠢——不是报纸错了，是报纸的结构强迫你把噪声当成信号。", "q": false}], [{"t": "解药不是“不讲故事”，人做不到。解药是给故事加一道工序：先记事实，再记解释，两者分开写。", "q": false}], [{"t": "第一个可落地动作：做“反叙事练习”。写下你现在的解释，然后强迫自己写出三个同样能解释这件事、但结论完全相反的故事。", "q": false}], [{"t": "第二个动作：给重要判断标上“这是我的叙事”而不是“这是事实”。语言上的一个改动，会让你在证据变化时更容易改口。", "q": false}], [{"t": "第三个动作：保留原始记录。会议纪要、投资笔记、当时的聊天记录，别让记忆替你美化。原始记录是唯一能对抗事后失真的东西。", "q": false}], [{"t": "塔勒布自己有一个习惯：他把重要的判断写下来，公开，然后等结果。这不是为了炫耀，是为了不给自己改写记忆的机会。", "q": false}], [{"t": "故事越顺，你越不会去问“还有什么可能”；而黑天鹅就藏在“还有什么可能”里。", "q": true}], [{"t": "把这个方法用在复盘上：不要问“我为什么对了”，问“当时有哪些信息我忽略了，是因为它们不符合我的故事吗”。", "q": false}], [{"t": "用在上线上：一个产品数据好，团队会讲“因为我们的设计好”；数据差，会讲“因为渠道不行”。两个故事都成立，也都没用。", "q": false}], [{"t": "下一章我们去看那些没有进入故事的人——他们已经死了，所以无法讲述。", "q": false}]], "gameIndex": 3}, {"n": 5, "t": "看不见的死者", "h": "幸存者不会告诉你，他们是怎么活下来的", "ico": "🪦", "img": "art_silence.jpg", "mini": "幸存者不会告诉你，他们是怎么活下来的", "paras": [[{"t": "西塞罗讲过一个故事。有人拿出一幅画，画上是几个在海难中活下来的人，他们正在向神祈祷。画的主人说：你看，祈祷的人得救了。", "q": false}], [{"t": "西塞罗反问：那些祈祷之后仍然淹死的人，画在哪里？", "q": false}], [{"t": "这就是沉默的证据：我们看到的样本，是被结果筛选过的样本。失败者不会说话，因为他们已经不在了。", "q": false}], [{"t": "塔勒布把它叫作“沉默的证据问题”，也叫幸存者偏差。它不是统计学的边角料，它是绝大多数成功学的根基性错误。", "q": false}], [{"t": "一个创业者写了一本书《我如何从零到十亿》，你读得热泪盈眶。你没读到的是，同样做法的九百个人已经破产，他们没有机会出书。", "q": false}], [{"t": "一个基金经理出了一本《我的十个投资原则》，你奉为圭臬。你没看到的是，同一套原则在另外一百个人手里，已经爆了三次仓。", "q": false}], [{"t": "塔勒布说，这就像去看一场只允许赢家入场的聚会，然后得出结论：这个行业的人都活得很好。", "q": false}], [{"t": "更隐蔽的是，沉默的证据不只是“失败者”，还包括“没有发生的可能”。那些因为一个偶然选择而走上另一条路的人，你永远看不到。", "q": false}], [{"t": "他自己讲过一个例子：一位虔诚的人每天祈祷，然后出海平安归来。他把平安归功于祈祷。可他从未统计过那些祈祷了却没能回来的人。", "q": false}], [{"t": "这个机制在金融里叫“生存者偏差”，在医学里叫“选择偏倚”，在历史里叫“胜利者书写历史”。名字不同，错误相同。", "q": false}], [{"t": "二战时，统计学家沃德看到返航的轰炸机弹孔多集中在机翼和尾部，军方建议加固这些部位。沃德说，应该加固弹孔最少的地方——发动机和驾驶舱，因为那里中弹的飞机没有返航。", "q": false}], [{"t": "这是同一个道理：你看到的“伤”，是幸存者身上的伤；真正的致命处，在那些没能回来的人身上，是空的。", "q": false}], [{"t": "塔勒布进一步说，沉默的证据会系统性地高估世界的“可控性”。因为所有不可控的结局都被删除，剩下的看起来都像是人为努力的结果。", "q": false}], [{"t": "这带来一个残酷推论：成功者的经验，可信度远低于我们的想象。不是他们撒谎，是他们真的不知道分母有多大。", "q": false}], [{"t": "那该怎么办？第一个动作：任何成功学，先问分母。这个方法有多少人用过？失败了多少？失败者的条件与成功者有什么不同？", "q": false}], [{"t": "第二个动作：主动收集“死掉的样本”。破产的公司、下架的产品、退出的同行，他们的复盘比成功者的自传有用得多。", "q": false}], [{"t": "第三个动作：给自己做“反向墓志铭”。写下“如果我这次失败，最可能的原因是什么”，然后按这个原因去设计防线。", "q": false}], [{"t": "塔勒布说，他宁可向一个失败的交易员学习，也不愿向一个成功的交易员学习。因为前者会告诉他哪里会死人，后者只会告诉他哪里能赚钱。", "q": false}], [{"t": "这句话可以直接用在决策上：把“我想学他怎么成功”换成“我想知道他是怎么没死的”。", "q": false}], [{"t": "成功者的经验之所以可疑，是因为分母里的人已经无法开口。", "q": true}], [{"t": "用在职业规划上：你看到的行业偶像，是十万个同路人里剩下的那一个。复制他的路径，不等于复制他的概率。", "q": false}], [{"t": "用在产品上：你看到的爆款，是几千个同类产品里被算法选中的那一个。研究爆款的共性，往往研究的是“被选中的共性”，而不是“有效的共性”。", "q": false}], [{"t": "下一章我们进入赌场。那里有最精确的概率，也有最容易被忽略的真实风险。", "q": false}]], "gameIndex": 4}, {"n": 6, "t": "赌场里的假概率", "h": "真实的风险，从来不在骰子上", "ico": "🎲", "img": "art_casino.jpg", "mini": "真实的风险，从来不在骰子上", "paras": [[{"t": "塔勒布讲过他为一间赌场做顾问的经历。赌场有世界上最精确的概率模型：轮盘有 38 个格，骰子有六面，老虎机的赔付率精确到小数点后两位。", "q": false}], [{"t": "管理层最担心的风险是什么？赌客赢钱赢太多。于是他们雇人算期望值，做风控，盯着每一张桌子。", "q": false}], [{"t": "可真让这间赌场亏大钱的，是另外四件事：一名员工做假账；一个承包商在装修款上打官司；税务部门追缴；老板的女儿被绑架，赎金一付，全年的利润没了。", "q": false}], [{"t": "这四件事，没有一件在赌场的概率模型里。它们不在轮盘上，不在骰子里，不在老虎机的算法里。", "q": false}], [{"t": "塔勒布把这个错误叫“游戏谬误”（ludic fallacy）：把现实世界当成一个规则明确的游戏，把不确定性当成掷骰子。", "q": false}], [{"t": "游戏里的不确定性是“已知的不确定”：结果未知，但可能性空间是封闭的，你知道一共有 38 个格，知道每个格的概率。", "q": false}], [{"t": "现实里的不确定性是“未知的不确定”：你连有几个格都不知道。可能明天多出一个格，也可能是桌子被人抬走了。", "q": false}], [{"t": "这就是他说的“第四象限”：极端斯坦加上复杂的收益结构。赌场在第二象限（平均斯坦，简单收益），现实生活在第四象限。", "q": false}], [{"t": "在第四象限，最精确的模型也救不了你，因为模型描述的不是你所在的世界。", "q": false}], [{"t": "塔勒布举了另一个例子：一个金融模型告诉你“这笔投资有 95% 的概率赚钱”。它没说那 5%里包含“交易所关门”“对手方跑路”“监管一夜改规则”。", "q": false}], [{"t": "概率的分母，是模型作者想象出来的可能性空间。分母错了，分子再精确也是错的。", "q": false}], [{"t": "这也是为什么“用蒙特卡洛模拟”经常给人虚假的安全感。模拟能生成一万条路径，但生成不了那条“没人想到的路径”。", "q": false}], [{"t": "塔勒布说，真正的风险管理者不是算得最准的人，而是那个会问“如果我的模型漏了一整类事件，会怎样”的人。", "q": false}], [{"t": "他还区分了“赌徒的风险”和“银行家的风险”。赌徒每次下注独立，输赢有界；银行家把杠杆叠在相关性上，平时赚小钱，某天一次性赔光。", "q": false}], [{"t": "前者是平均斯坦里的重复游戏，后者是极端斯坦里的累积暴露。用前者的概率直觉去管后者，是 2008 年的标准操作。", "q": false}], [{"t": "可落地的第一个动作：给你的风险清单加一栏“模型外”，专门写那些“不可能被我的模型捕捉”的事。", "q": false}], [{"t": "第二个动作：凡是用概率说话的地方，追问一句“分母是什么，这个分母是谁定义的”。", "q": false}], [{"t": "第三个动作：区分“可重复的赌局”和“一次性的暴露”。前者可以用期望值优化，后者必须先算最坏情况。", "q": false}], [{"t": "把这条用在投资上：长期持有指数基金是重复赌局，加杠杆是一次性暴露；两者的风控不能通用。", "q": false}], [{"t": "用在创业上：A/B 测试是游戏，现金流断裂是现实；测试能优化转化率，优化不了“明天银行不放贷”。", "q": false}], [{"t": "概率的分母是模型作者想象的，风险却住在分母之外。", "q": true}], [{"t": "下一章我们去看那些最会算的人，为什么在最需要算准的时候，全都算错了。", "q": false}]], "gameIndex": 5}, {"n": 7, "t": "预测的耻辱", "h": "专家越自信，记录越难看", "ico": "🔮", "img": "art_prediction.jpg", "mini": "专家越自信，记录越难看", "paras": [[{"t": "1987 年 10 月 19 日，道琼斯指数一天跌了 22.6%。在此之前，最著名的预测者们在电视上说，牛市还会继续。", "q": false}], [{"t": "这不是一次意外失误，而是一个系统性事实：在极端斯坦里，预测的记录比抛硬币好不了多少。", "q": false}], [{"t": "心理学家菲利普·泰特洛克做过一项长达二十年的研究。他跟踪了 284 位政治与经济学专家，收集了他们数以万计的预测，然后拿现实去对照。", "q": false}], [{"t": "结果是：这些专家的预测准确率，略高于随机猜测，明显低于“简单外推”——也就是“明年和今年差不多”这种笨办法。", "q": false}], [{"t": "更刺人的是，越是名气大、表达越自信、理论越完整的专家，错得越厉害。泰特洛克把他们分成“刺猬”和“狐狸”：刺猬有一个大理论，狐狸有很多小经验。狐狸赢。", "q": false}], [{"t": "塔勒布的解释是“认知自大”：我们对自己知识的边界，系统性地估计过高。你知道的比你以为的少，你不知道的比你想象的多。", "q": false}], [{"t": "预测之所以失败，不是因为我们不够聪明，而是因为世界在极端斯坦里由少数事件驱动。那些事件本身不可预测。", "q": false}], [{"t": "地震不能预测，金融危机不能预测，技术突破不能预测，一场战争的转折点不能预测。能预测的是天气——因为天气是平均斯坦，由稳定的物理规律驱动。", "q": false}], [{"t": "所以“预测能力”的差异，很大程度上是“领域”的差异。在一个由肥尾驱动的领域里，最聪明的团队也只能给出故事，不能给出日期。", "q": false}], [{"t": "还有一个机制叫“点估计的暴政”。有人问你“明年 GDP 增速多少”，你说 4.2%。这个数字会被写进预算、写进合同、写进决策，而它的误差范围没人关心。", "q": false}], [{"t": "塔勒布说，正确的回答不是“4.2%”，而是“如果 A 发生是 5%，如果 B 发生是 2%，我不知道哪个会发生，但我准备了两种应对”。", "q": false}], [{"t": "预测还有一个时间上的悖论：预测越长期，误差越大，但长期预测越容易被相信。因为没人能在短期内验证它。", "q": false}], [{"t": "于是出现一个奇特的市场：短期预测被快速打脸，长期预测被反复引用。前者提供笑料，后者提供权威。", "q": false}], [{"t": "塔勒布自己不做预测。他做的是“暴露”：把自己放在能从波动中受益的位置，然后等。这不是消极，这是把“猜未来”换成“为未来准备”。", "q": false}], [{"t": "可落地的第一个动作：把预测改写成“情景 + 触发器 + 预案”。不写“会怎样”，写“如果出现 X，我就做 Y”。", "q": false}], [{"t": "第二个动作：建立预测日志。每次判断都写下日期、结论、置信度、以及“什么证据会让我改口”。三个月后复盘，你会看到自己的真实水平。", "q": false}], [{"t": "第三个动作：公开你的预测。不是为了负责，是为了阻止自己事后改写记忆。", "q": false}], [{"t": "用在团队管理上：季度目标可以定，但要同时定“如果核心假设失效，我们的 Plan B 是什么”，并且真的准备资源。", "q": false}], [{"t": "用在个人决策上：不要问“这份工作五年后还在吗”，问“如果它三年内消失，我现在的技能能不能迁移”。", "q": false}], [{"t": "在极端斯坦里，最聪明的人也只能给出故事，给不出日期。", "q": true}], [{"t": "塔勒布讽刺那些“预测明年油价”的机构：他们的报告有一百页图表，结论是一句话，而这句话和去年的那句只差一个数字。", "q": false}], [{"t": "下一章我们去看那个让所有预测看起来都很准的东西——钟形曲线。它可能是现代智力史上最大的一场骗局。", "q": false}]], "gameIndex": 6}, {"n": 8, "t": "钟形曲线大骗局", "h": "六西格玛事件，为什么天天发生", "ico": "🔔", "img": "art_bell.jpg", "mini": "六西格玛事件，为什么天天发生", "paras": [[{"t": "钟形曲线，也叫正态分布，是统计学最漂亮的发明。中间高，两边低，极端值迅速衰减，一切都可计算。", "q": false}], [{"t": "它的数学来自高斯，它的威力来自中心极限定理：只要样本足够多、彼此独立，总和就会趋向正态。", "q": false}], [{"t": "在平均斯坦里，它很好用。身高、血压、考试成绩、生产线上的零件误差，都乖乖地落在钟形里。", "q": false}], [{"t": "问题是，它被搬到了不该去的地方。财富、股价、图书销量、战争伤亡、病毒传播——这些是极端斯坦，它们的分布不衰减，尾巴很厚。", "q": false}], [{"t": "在钟形曲线里，一个“六西格玛”事件（偏离均值六个标准差）的概率，大约是十亿分之一，按人类尺度几乎不会发生。", "q": false}], [{"t": "而在肥尾世界里，这样的事件几年一次。1998 年，2008 年，2020 年，每一次都被称为“几百万年一遇”，然后下一年又来一次。", "q": false}], [{"t": "1998 年，长期资本管理公司（LTCM）倒下。这家基金有两位诺贝尔经济学奖得主，模型精确到让人敬畏，杠杆约为 25 倍。", "q": false}], [{"t": "他们的模型说，正在发生的市场波动是“几十亿年一遇”。几周之内，基金亏损了 46 亿美元，需要美联储牵头组织救助。", "q": false}], [{"t": "2008 年，华尔街的风险模型再次报出“25 个标准差”的波动。高盛的分析师说，这种事件在宇宙寿命里也不该出现。它出现了。", "q": false}], [{"t": "塔勒布指出，这不是模型参数错了，是模型形状错了。你把一条肥尾硬塞进钟形，尾巴上的概率会被低估几个数量级。", "q": false}], [{"t": "本华·曼德博在 1960 年代研究棉花价格，发现价格变动的尾部远比正态厚。他用分形与幂律描述它：大跳和小跳的比例，不服从高斯的衰减。", "q": false}], [{"t": "塔勒布说，曼德博的发现被主流忽略了半个世纪，因为钟形曲线太好用——它能算出漂亮的数字，而幂律只能告诉你“会很糟，但不知道多糟”。", "q": false}], [{"t": "可“不知道多糟”恰恰是真相。在极端斯坦里，你能估的是“量级”，不是“精确概率”。", "q": false}], [{"t": "保险业是最懂这一点的行业。他们不卖“精确概率”，他们卖“最坏情况下的赔付能力”，然后收一个包含巨额冗余的保费。", "q": false}], [{"t": "所以正确的做法不是“算得更准”，而是“先判断形状，再决定要不要用平均值”。形状不对，所有精确都是幻觉。", "q": false}], [{"t": "可落地的第一个动作：任何风险数字，先问一句“它假设的是钟形还是肥尾”。如果是肥尾，标准差没有意义。", "q": false}], [{"t": "第二个动作：用“最坏情况预算”替代“期望值预算”。问自己“最坏能坏到什么程度，我承受得起吗”，而不是“平均能赚多少”。", "q": false}], [{"t": "第三个动作：留意“六西格玛”“万年一遇”“历史罕见”这类词。它们是模型失效的信号，不是安全的证明。", "q": false}], [{"t": "用在投资上：不要用“过去十年的波动率”来定仓位。波动率是平静期的体温，发烧时它不管用。", "q": false}], [{"t": "用在项目上：不要把“上线以来零事故”当成稳定性证明，那只是你还没遇到那个能一次击穿的事件。", "q": false}], [{"t": "把肥尾硬塞进钟形，尾巴上的概率会被低估几个数量级——2008 年就是这么来的。", "q": true}], [{"t": "下一章我们换一个方向：既然预测不可靠，那就别预测了，改把自己摆成一个“波动越大越有利”的形状。", "q": false}]], "gameIndex": 7}, {"n": 9, "t": "杠铃", "h": "一头压到底，一头留给奇迹", "ico": "🏋️", "img": "art_barbell.jpg", "mini": "一头压到底，一头留给奇迹", "paras": [[{"t": "塔勒布给了一个非常具体的形状：杠铃。两头重，中间空。", "q": false}], [{"t": "在资产上，就是 85%–90% 放在极度安全的地方——现金、国债、能睡着觉的资产；10%–15% 放在极度激进、上限极高的地方——期权、创业、作品。", "q": false}], [{"t": "中间那一段“看起来稳健”的配置，他认为是陷阱。它既没有保底，也没有爆发，却在费用、相关性、隐性杠杆上悄悄吃掉你。", "q": false}], [{"t": "杠铃的本质不是“分散”，是“分离”：把“活下去”和“押注奇迹”分开，不要让同一笔钱同时承担两件事。", "q": false}], [{"t": "塔勒布自己的组合是：一边做稳定现金流的交易与教书，一边写书、做公开表达、买便宜的尾部期权。前者保证他不被迫做任何事，后者让他在黑天鹅到来时受益。", "q": false}], [{"t": "这里的关键叫“可选性”（optionality）：付出很小的固定成本，买一个“如果发生就很大”的可能性，而最坏结果只是这点成本。", "q": false}], [{"t": "期权是可选性的金融版本；写一本书是可选性的内容版本；认识一个新朋友是可选性的社交版本。它们的共同点是：下行有界，上行无界。", "q": false}], [{"t": "杠铃的反面，是“中等风险”的幻觉。很多人以为自己站在中间最安全，其实中间地带最脆弱：它需要稳定环境才能成立，而稳定环境正是黑天鹅要打破的东西。", "q": false}], [{"t": "塔勒布还提出“否定法”（via negativa）：先别想着加什么，先去掉什么。去掉杠杆，去掉单点依赖，去掉长期固定成本，去掉让你无法转身的承诺。", "q": false}], [{"t": "这比“优化”有效得多。因为优化的收益是线性的，去掉脆弱性的收益是保命的。", "q": false}], [{"t": "生物系统用的就是冗余：两个肾、两条腿、免疫系统的多重备份。冗余在效率上看起来浪费，在生存上是必需的。", "q": false}], [{"t": "企业也一样。现金储备、备用供应商、可切换的技术栈、能兼岗的人，都是冗余。它们在报表上是成本，在危机里是命。", "q": false}], [{"t": "一个反直觉的结论：你不需要预测哪只黑天鹅会来，你只需要保证“无论哪只来，我都还有牌”。这就是杠铃的全部逻辑。", "q": false}], [{"t": "可落地的第一个动作：画一张“毁灭清单”——列出哪些情况会让你彻底出局（不是亏钱，是出局），然后优先去掉它们。", "q": false}], [{"t": "第二个动作：设一个“小赌注预算”，每年拿收入的 5%–10% 去做上限极高、下限可控的事，允许失败，不允许借贷。", "q": false}], [{"t": "第三个动作：给生活留 6–12 个月的现金冗余，这不是保守，这是让你在所有谈判里都有说“不”的权利。", "q": false}], [{"t": "用在职业上：一份稳定收入 + 一个高上限的副业，比“一份看起来很有前途但随时可能归零的工作”更接近杠铃。", "q": false}], [{"t": "用在创作上：稳定的更新节奏 + 偶尔一次大胆的题材突破。前者保你不掉队，后者可能带来量级跃迁。", "q": false}], [{"t": "杠铃不是分散，是把“活下去”和“押注奇迹”分开。", "q": true}], [{"t": "下一章我们收束整本书：从“预测未来”转向“准备未来”，以及一个更根本的问题——我们凭什么活着。", "q": false}]], "gameIndex": 8}, {"n": 10, "t": "从预测到准备", "h": "灯塔不预测风，它只是亮着", "ico": "🗼", "img": "art_prepare.jpg", "mini": "灯塔不预测风，它只是亮着", "paras": [[{"t": "整本书走到最后，塔勒布给的不是一套预测技术，而是一种姿态：承认不知道，然后把自己安排成一个“不知道也没关系”的人。", "q": false}], [{"t": "他把这叫作“从预测到准备”。预测是问“明天会怎样”，准备是问“如果明天不是这样，我还在不在”。", "q": false}], [{"t": "这个转向听起来消极，其实极其积极。因为一旦你不再需要猜对，你就能把全部精力放在“增加自己遇到好运的概率”上。", "q": false}], [{"t": "正面黑天鹅是可以被“钓”的。写书、发作品、公开演讲、做开源、认识更多弱连接——这些事的共同点是：成本有限，上限无限，而且次数越多，撞上的概率越大。", "q": false}], [{"t": "塔勒布说，他从不追求“成功”，他追求“暴露”。成功是一次结果，暴露是一种结构。", "q": false}], [{"t": "斯多葛学派有一个练习，叫“预演最坏”：每天花几分钟，想象你失去健康、财富、亲人，然后问自己“那我还剩什么”。", "q": false}], [{"t": "这不是自虐，是脱敏。当最坏的情况已经被你想过一百遍，真正到来时，你不会瘫掉，你还能行动。", "q": false}], [{"t": "塔勒布在书里写了一句很朴素的话：如果你拥有一切，却随时可能失去，你其实一无所有；如果你拥有的不多，但知道失去后还能活，你才是自由的。", "q": false}], [{"t": "这也是“半神”那一章的意思。人不是神，人无法预知；但人可以做到“在不可预知面前保持尊严”，这已经接近神。", "q": false}], [{"t": "他最后回到自己的童年：贝鲁特的别墅、法语学校、海边的夏天，全都在一场内战里消失了。他没有变富，也没有变强，他只是变得“能承受”。", "q": false}], [{"t": "这就是全书最硬的一句总结：黑天鹅不是用来预测的，是用来承受并从中获益的。", "q": false}], [{"t": "可落地的第一个动作：每年做一次“黑天鹅演习”。写下三个“如果我明天归零”的场景，然后逐条写“我还有什么、我能做什么、我第一个电话打给谁”。", "q": false}], [{"t": "第二个动作：维护一张“可选性清单”——今年你做了哪几件“成本小、上限高”的事？如果少于三件，加一件。", "q": false}], [{"t": "第三个动作：把“我必须对”换成“我可以错，但我要知道自己错在哪”。前者让你在意外面前硬扛，后者让你快速转向。", "q": false}], [{"t": "第四个动作：留一份“感恩记录”。塔勒布说，我们都是幸存者——没被那辆车撞到，没生在战乱里，没在那一轮里出局。承认这一点，不是软弱，是清醒。", "q": false}], [{"t": "把这本书放回你的生活：你不需要成为一个预测大师，你需要成为一个“不容易被一次性击倒、且经常把自己放到好运路径上”的人。", "q": false}], [{"t": "如果你只能记住一件事，请记住：世界由少数极端事件改写，而你能控制的，只有自己在那些事件里的位置。", "q": false}], [{"t": "黑天鹅不是用来预测的，是用来承受，并从中获益的。", "q": true}]], "gameIndex": 9}], "games": [{"ico": "🦢", "t": "一只没人想到的鸟", "d": "欧洲人给天鹅下了一千年的定义，被一只鸟推翻", "qs": [{"q": "塔勒布说的黑天鹅三个特征，下列哪项不在其中", "opts": ["发生极其稀少", "一旦发生冲击巨大", "发生后总能找到解释", "发生前可以精确预测"], "a": 3}, {"q": "“第四特征”指的是什么", "opts": ["黑天鹅体型巨大", "我们对它视而不见、知识结构不承认它", "黑天鹅只发生在金融市场", "黑天鹅可以被统计出来"], "a": 1}, {"q": "塔勒布对“黑天鹅”和“小概率事件”的核心区分是", "opts": ["黑天鹅概率更小", "黑天鹅在模型之外，小概率在模型之内", "黑天鹅只发生在自然界", "两者没有区别"], "a": 1}]}, {"ico": "🦃", "t": "火鸡的一千天", "d": "喂得越久，它越确信，危险也越近", "qs": [{"q": "火鸡故事的真正教训是", "opts": ["农夫很坏", "样本增加不等于风险下降，长期顺利可能只是屠宰前的倒计时", "火鸡不该做统计", "农场不安全"], "a": 1}, {"q": "休谟提出的问题是", "opts": ["归纳推理无法从逻辑上证明未来会重复过去", "人类不该相信经验", "概率论是错的", "火鸡不会思考"], "a": 0}, {"q": "下列哪个做法最符合塔勒布对火鸡问题的解药", "opts": ["提高预测准确率", "给经验结论加上“前提仍成立”的边界条件", "增加更多历史数据", "相信专家"], "a": 1}]}, {"ico": "⚖️", "t": "平均斯坦与极端斯坦", "d": "两个国度，两种命运，两套活法", "qs": [{"q": "下列哪一项属于极端斯坦", "opts": ["成年人的身高", "一千人的体重平均值", "图书销量与电影票房", "人的体温"], "a": 2}, {"q": "塔勒布用“一条腿冰水一条腿火”说明", "opts": ["人应该注意保暖", "在极端斯坦里平均值毫无意义", "统计没有用", "冰火两重天很危险"], "a": 1}, {"q": "在极端斯坦里，努力的正确作用是", "opts": ["保证线性回报", "让自己留在牌桌上、保住下限并允许多次失败", "追求平均值", "避免一切风险"], "a": 1}]}, {"ico": "📖", "t": "讲得通的谎言", "d": "大脑讨厌随机，于是编了一个因果", "qs": [{"q": "叙述谬误指的是", "opts": ["人不会讲故事", "为了讲得通，我们压缩信息、夸大因果，记住的是故事而不是事实", "故事都是假的", "媒体不可信"], "a": 1}, {"q": "塔勒布认为“信息越多越好”是假命题，因为", "opts": ["信息都是错的", "信息被故事筛过之后，更多信息只会增加自信而非准确", "人脑容量有限", "报纸太贵"], "a": 1}, {"q": "对抗事后失真最有效的做法是", "opts": ["多回忆几次", "保留当时的原始记录，并公开写下判断", "相信自己的记忆", "多读新闻"], "a": 1}]}, {"ico": "🪦", "t": "看不见的死者", "d": "幸存者不会告诉你，他们是怎么活下来的", "qs": [{"q": "沉默的证据（幸存者偏差）的核心是", "opts": ["失败者不会说话，我们看到的样本已被结果筛选", "死者不会祈祷", "统计没有意义", "成功者都在撒谎"], "a": 0}, {"q": "沃德加固轰炸机的例子说明", "opts": ["应该加固弹孔多的地方", "真正的致命处出现在没能返航的飞机上", "弹孔分布随机", "统计学不可靠"], "a": 1}, {"q": "面对成功者经验，最合理的态度是", "opts": ["直接复制", "先问分母：多少人用同样方法失败，失败者条件有何不同", "完全不信", "只信数据"], "a": 1}]}, {"ico": "🎲", "t": "赌场里的假概率", "d": "真实的风险，从来不在骰子上", "qs": [{"q": "“游戏谬误”指的是", "opts": ["赌博不好", "把现实当成规则封闭的游戏，用已知概率去管未知不确定性", "赌场很危险", "模型都不准"], "a": 1}, {"q": "让赌场真正亏大钱的风险来自", "opts": ["赌客赢钱", "内部人做账、承包商纠纷、税务、绑架等模型外事件", "老虎机故障", "汇率波动"], "a": 1}, {"q": "塔勒布所说的“第四象限”是", "opts": ["平均斯坦 + 简单收益", "极端斯坦 + 复杂收益", "平均斯坦 + 复杂收益", "极端斯坦 + 简单收益"], "a": 1}]}, {"ico": "🔮", "t": "预测的耻辱", "d": "专家越自信，记录越难看", "qs": [{"q": "泰特洛克的研究发现", "opts": ["专家预测普遍很准", "名气越大、理论越完整的专家错得更厉害", "狐狸不如刺猬", "预测可以训练到很准"], "a": 1}, {"q": "天气可以被较好预测，而地震不能，塔勒布的解释是", "opts": ["气象学家更聪明", "天气属于平均斯坦、由稳定规律驱动，地震属于极端斯坦", "地震数据太少", "天气更简单"], "a": 1}, {"q": "塔勒布替代预测的做法是", "opts": ["更精细的模型", "情景 + 触发器 + 预案，把自己暴露在能从波动中受益的位置", "相信直觉", "不做任何准备"], "a": 1}]}, {"ico": "🔔", "t": "钟形曲线大骗局", "d": "六西格玛事件，为什么天天发生", "qs": [{"q": "钟形曲线在下列哪类事物上最不适用", "opts": ["身高", "零件误差", "股价与财富分布", "血压"], "a": 2}, {"q": "LTCM 的失败说明", "opts": ["诺奖得主不会投资", "模型形状错了：把肥尾塞进钟形，低估了极端事件", "杠杆不该用", "市场无效"], "a": 1}, {"q": "面对肥尾风险，更合理的做法是", "opts": ["算出精确概率", "先判断分布形状，用最坏情况预算替代期望值预算", "相信六西格玛", "忽略风险"], "a": 1}]}, {"ico": "🏋️", "t": "杠铃", "d": "一头压到底，一头留给奇迹", "qs": [{"q": "杠铃策略的结构是", "opts": ["全部押注高风险", "85%–90% 极安全 + 10%–15% 极高上限，中间留空", "平均分配到三类资产", "全部持有现金"], "a": 1}, {"q": "“可选性”的意思是", "opts": ["可以选择不投资", "付出很小的固定成本，买一个下行有界、上行无界的可能", "选择权在别人手里", "期权很危险"], "a": 1}, {"q": "塔勒布的“否定法”主张", "opts": ["不断增加新策略", "先去掉杠杆、单点依赖、固定成本等让你脆弱的东西", "否定一切预测", "只做负收益的事"], "a": 1}]}, {"ico": "🗼", "t": "从预测到准备", "d": "灯塔不预测风，它只是亮着", "qs": [{"q": "塔勒布说的“从预测到准备”是指", "opts": ["放弃思考未来", "不再需要猜对，而是把自己安排成“不知道也没关系”的结构", "只做保守投资", "完全不做计划"], "a": 1}, {"q": "正面黑天鹅可以被“钓”，靠的是", "opts": ["精确预测", "成本有限、上限无限、可重复的暴露（写作、作品、弱连接）", "运气", "内幕消息"], "a": 1}, {"q": "全书最核心的结论是", "opts": ["世界可预测", "黑天鹅不可预测，但可以被承受并从中获益", "专家不可信", "统计无用"], "a": 1}]}, {"ico": "🏆", "t": "全书通关", "d": "十道关卡之后，看看你带走了什么", "qs": [{"q": "黑天鹅的三个特征不包括", "opts": ["发生稀少", "冲击巨大", "事后可解释", "事前可精确预测"], "a": 3}, {"q": "平均斯坦与极端斯坦的核心差别是", "opts": ["前者人少后者人多", "前者单个样本有上限、平均值有效；后者单个样本可决定整体、平均值失效", "前者富有后者贫穷", "前者可预测后者不可预测"], "a": 1}, {"q": "火鸡故事里，火鸡错在哪里", "opts": ["不该做统计", "把样本数量当成了安全程度，忽略了前提可能消失", "农夫太坏", "没有同伴"], "a": 1}, {"q": "沉默的证据（幸存者偏差）要求我们先问", "opts": ["成功者做对了什么", "分母有多大、失败者是谁", "运气占几成", "行业前景如何"], "a": 1}, {"q": "钟形曲线被误用的后果是", "opts": ["算得太慢", "低估肥尾事件的概率几个数量级", "样本太少", "图像不美观"], "a": 1}, {"q": "塔勒布给出的最终姿态是", "opts": ["更精确地预测", "承认不知道，把自己安排成能从波动中受益的结构", "远离一切风险", "只相信专家"], "a": 1}]}], "badges": ["🦢", "🦃", "⚖️", "📖", "🪦", "🎲", "🔮", "🔔", "🏋️", "🗼", "🏆"], "badgeNames": ["认出黑天鹅", "不做火鸡", "分清两个国度", "拆掉剧本", "看见墓碑", "识破假概率", "不信点估计", "看穿钟形", "两头压重", "学会准备", "不确定性通关"], "platform": "https://4kyy5784jsu53.doubao.link/app/app_17dxnfyt8s2", "chars": 12420, "quizCount": 36, "badgeCount": 11, "_src": "json"}</script>
 <script>
-const SLUG='black-swan';
-const FREE=7;
-let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
-const games=[
- {ico:'🦢',t:'黑天鹅',d:'书名之义',qs:[{q:'核心？',opts:['不可预知的重大事件','可预测的常规波动','无感'],a:0},{q:'作者？',opts:['纳西姆·塔勒布','巴菲特','无感'],a:0},{q:'态度？',opts:['不预测只做准备','精确预测','无感'],a:0}]},
- {ico:'🎲',t:'不可预知',d:'为什么无法预测',qs:[{q:'未来？',opts:['本质不可预知','可以精确预测','无感'],a:0},{q:'预测？',opts:['专家也常错','专家都可靠','无感'],a:0},{q:'态度？',opts:['承认无知','假装全知','无感'],a:0}]},
- {ico:'💥',t:'极端事件',d:'罕见但影响巨大',qs:[{q:'影响？',opts:['一次巨变改变全局','日常微变主导','无感'],a:0},{q:'频率？',opts:['罕见但必发生','永远不会发生','无感'],a:0},{q:'例子？',opts:['金融危机疫情','每天小波动','无感'],a:0}]},
- {ico:'🔄',t:'事后解释',d:'后见之明的陷阱',qs:[{q:'事后？',opts:['总能编出合理解释','当初就能预见','无感'],a:0},{q:'叙事？',opts:['故事会歪曲真相','故事等于真相','无感'],a:0},{q:'警惕？',opts:['别信马后炮','马后炮可信','无感'],a:0}]},
- {ico:'🦃',t:'火鸡问题',d:'均值回归陷阱',qs:[{q:'火鸡？',opts:['前1000天安全不等于第1001天','越来越安全','无感'],a:0},{q:'归纳？',opts:['过去不能证明未来','历史必然重复','无感'],a:0},{q:'投资？',opts:['暴涨多年也可能崩盘','涨了就会一直涨','无感'],a:0}]},
- {ico:'🏋️',t:'杠铃策略',d:'两端重中间轻',qs:[{q:'策略？',opts:['极保守+极进取','全部中庸','无感'],a:0},{q:'配置？',opts:['90%安全+10%冒险','满仓一种','无感'],a:0},{q:'目标？',opts:['保住下限博取上限','追求平均','无感'],a:0}]},
- {ico:'🌱',t:'反脆弱',d:'在波动中受益',qs:[{q:'反脆弱？',opts:['波动中变得更强的能力','害怕一切波动','无感'],a:0},{q:'波动？',opts:['适度波动是养分','波动全是坏事','无感'],a:0},{q:'目标？',opts:['让不确定性为我所用','消除不确定性','无感'],a:0}]},
- {ico:'🧘',t:'心法纪律',d:'投资之外',qs:[{q:'无知？',opts:['承认不可知是智慧','假装全知','无感'],a:0},{q:'准备？',opts:['为极端情况做准备','只算平均数','无感'],a:0},{q:'目标？',opts:['立于不败再求胜','赌一把大的','无感'],a:0}]},
- {ico:'💡',t:'概念速记',d:'核心关键词',qs:[{q:'本质？',opts:['黑天鹅-火鸡-杠铃-反脆弱','可预测世界','无感'],a:0},{q:'关键？',opts:['不预测只准备','精确预测','无感'],a:0},{q:'方法？',opts:['杠铃配置+反脆弱思维','满仓单点','无感'],a:0}]},
- {ico:'🔎',t:'自省练习',d:'检查理解',qs:[{q:'我预测？',opts:['承认未来不可知','相信专家预测','无'],a:0},{q:'我准备？',opts:['为极端做预案','只规划常规','无'],a:0},{q:'我配置？',opts:['杠铃式分散','满仓集中','无'],a:0}]},
- {ico:'🧭',t:'智慧启示',d:'学到什么',qs:[{q:'第一？',opts:['承认无知才能应对未知','掌握一切才安全','无感'],a:0},{q:'核心？',opts:['杠铃+反脆弱','精准预测','无感'],a:0},{q:'终点？',opts:['在不确定性中立于不败','消除不确定性','无感'],a:0}]},
- {ico:'📖',t:'金句补全',d:'经典语句',qs:[{q:'"预测"？',opts:['是不可靠的','是可靠的','无感'],a:0},{q:'"准备"？',opts:['比预测更重要','不如预测','无感'],a:0},{q:'"波动"？',opts:['可以成为养分','永远是灾难','无感'],a:0}]},
- {ico:'🧩',t:'情境判断',d:'对号入座',qs:[{q:'牛市十年？',opts:['准备崩盘预案','认定永涨','无感'],a:0},{q:'专家预测？',opts:['参考不迷信','全信','无感'],a:0},{q:'黑天鹅？',opts:['配置杠铃应对','裸奔面对','无感'],a:0}]},
- {ico:'🔄',t:'思维闭环',d:'四步闭环',qs:[{q:'理解？',opts:['黑天鹅改变世界','世界可预测','无感'],a:0},{q:'记忆？',opts:['火鸡与杠铃','记不住比喻','无感'],a:0},{q:'练习？',opts:['设计极端预案','不做预案','无感'],a:0}]},
- {ico:'🚀',t:'应用演练',d:'落地理解',qs:[{q:'我配置？',opts:['90%安全+10%冒险','全投一种','无'],a:0},{q:'我预案？',opts:['写极端情况应对','无预案','无'],a:0},{q:'我复盘？',opts:['检查被叙事误导','信故事','无'],a:0}]},
- {ico:'👑',t:'黑天鹅大师挑战',d:'10题综合测验',qs:[{q:'核心？',opts:['不可预知的重大事件','可预测的常规波动','无感'],a:0},{q:'未来？',opts:['本质不可预知','可以精确预测','无感'],a:0},{q:'影响？',opts:['一次巨变改变全局','日常微变主导','无感'],a:0},{q:'事后？',opts:['总能编出合理解释','当初就能预见','无感'],a:0},{q:'火鸡？',opts:['过去不能证明未来','历史必然重复','无感'],a:0},{q:'策略？',opts:['极保守+极进取','全部中庸','无感'],a:0},{q:'反脆弱？',opts:['波动中变得更强','害怕一切波动','无感'],a:0},{q:'本质？',opts:['黑天鹅-火鸡-杠铃-反脆弱','可预测世界','无感'],a:0},{q:'态度？',opts:['不预测只做准备','精确预测','无感'],a:0},{q:'终点？',opts:['在不确定性中立于不败','消除不确定性','无感'],a:0}]}
-];
-const badges=['🦢','🎲','💥','🔄','🦃','🏋️','🌱','🧘','💡','🔎','🧭','👑'];
-const badgeNames=['黑天鹅观察者','不确定性学徒','极端事件警觉者','叙事破译者','火鸡幸存者','杠铃构建师','反脆弱达人','心法修习者','概念掌握者','自省者','智慧导航员','黑天鹅大师'];
-let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
-function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
-function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
-function track(ev){try{const k='xz_events_'+SLUG;const q=JSON.parse(localStorage.getItem(k)||'[]');q.push({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest',ts:Date.now()});localStorage.setItem(k,JSON.stringify(q.slice(-100)));}catch(e){}}
-function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
-function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
-function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
-function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
-function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
-function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
-function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
-function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
-function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
-setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
-function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
-document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
-if(unlocked){showAll();}
-initGames();renderBadges();updateProgress();track('view');
+const BOOK = JSON.parse(document.getElementById('bookData').textContent);
+const games = [{"ico": "🦢", "t": "一只没人想到的鸟", "d": "欧洲人给天鹅下了一千年的定义，被一只鸟推翻", "qs": [{"q": "塔勒布说的黑天鹅三个特征，下列哪项不在其中", "opts": ["发生极其稀少", "一旦发生冲击巨大", "发生后总能找到解释", "发生前可以精确预测"], "a": 3}, {"q": "“第四特征”指的是什么", "opts": ["黑天鹅体型巨大", "我们对它视而不见、知识结构不承认它", "黑天鹅只发生在金融市场", "黑天鹅可以被统计出来"], "a": 1}, {"q": "塔勒布对“黑天鹅”和“小概率事件”的核心区分是", "opts": ["黑天鹅概率更小", "黑天鹅在模型之外，小概率在模型之内", "黑天鹅只发生在自然界", "两者没有区别"], "a": 1}]}, {"ico": "🦃", "t": "火鸡的一千天", "d": "喂得越久，它越确信，危险也越近", "qs": [{"q": "火鸡故事的真正教训是", "opts": ["农夫很坏", "样本增加不等于风险下降，长期顺利可能只是屠宰前的倒计时", "火鸡不该做统计", "农场不安全"], "a": 1}, {"q": "休谟提出的问题是", "opts": ["归纳推理无法从逻辑上证明未来会重复过去", "人类不该相信经验", "概率论是错的", "火鸡不会思考"], "a": 0}, {"q": "下列哪个做法最符合塔勒布对火鸡问题的解药", "opts": ["提高预测准确率", "给经验结论加上“前提仍成立”的边界条件", "增加更多历史数据", "相信专家"], "a": 1}]}, {"ico": "⚖️", "t": "平均斯坦与极端斯坦", "d": "两个国度，两种命运，两套活法", "qs": [{"q": "下列哪一项属于极端斯坦", "opts": ["成年人的身高", "一千人的体重平均值", "图书销量与电影票房", "人的体温"], "a": 2}, {"q": "塔勒布用“一条腿冰水一条腿火”说明", "opts": ["人应该注意保暖", "在极端斯坦里平均值毫无意义", "统计没有用", "冰火两重天很危险"], "a": 1}, {"q": "在极端斯坦里，努力的正确作用是", "opts": ["保证线性回报", "让自己留在牌桌上、保住下限并允许多次失败", "追求平均值", "避免一切风险"], "a": 1}]}, {"ico": "📖", "t": "讲得通的谎言", "d": "大脑讨厌随机，于是编了一个因果", "qs": [{"q": "叙述谬误指的是", "opts": ["人不会讲故事", "为了讲得通，我们压缩信息、夸大因果，记住的是故事而不是事实", "故事都是假的", "媒体不可信"], "a": 1}, {"q": "塔勒布认为“信息越多越好”是假命题，因为", "opts": ["信息都是错的", "信息被故事筛过之后，更多信息只会增加自信而非准确", "人脑容量有限", "报纸太贵"], "a": 1}, {"q": "对抗事后失真最有效的做法是", "opts": ["多回忆几次", "保留当时的原始记录，并公开写下判断", "相信自己的记忆", "多读新闻"], "a": 1}]}, {"ico": "🪦", "t": "看不见的死者", "d": "幸存者不会告诉你，他们是怎么活下来的", "qs": [{"q": "沉默的证据（幸存者偏差）的核心是", "opts": ["失败者不会说话，我们看到的样本已被结果筛选", "死者不会祈祷", "统计没有意义", "成功者都在撒谎"], "a": 0}, {"q": "沃德加固轰炸机的例子说明", "opts": ["应该加固弹孔多的地方", "真正的致命处出现在没能返航的飞机上", "弹孔分布随机", "统计学不可靠"], "a": 1}, {"q": "面对成功者经验，最合理的态度是", "opts": ["直接复制", "先问分母：多少人用同样方法失败，失败者条件有何不同", "完全不信", "只信数据"], "a": 1}]}, {"ico": "🎲", "t": "赌场里的假概率", "d": "真实的风险，从来不在骰子上", "qs": [{"q": "“游戏谬误”指的是", "opts": ["赌博不好", "把现实当成规则封闭的游戏，用已知概率去管未知不确定性", "赌场很危险", "模型都不准"], "a": 1}, {"q": "让赌场真正亏大钱的风险来自", "opts": ["赌客赢钱", "内部人做账、承包商纠纷、税务、绑架等模型外事件", "老虎机故障", "汇率波动"], "a": 1}, {"q": "塔勒布所说的“第四象限”是", "opts": ["平均斯坦 + 简单收益", "极端斯坦 + 复杂收益", "平均斯坦 + 复杂收益", "极端斯坦 + 简单收益"], "a": 1}]}, {"ico": "🔮", "t": "预测的耻辱", "d": "专家越自信，记录越难看", "qs": [{"q": "泰特洛克的研究发现", "opts": ["专家预测普遍很准", "名气越大、理论越完整的专家错得更厉害", "狐狸不如刺猬", "预测可以训练到很准"], "a": 1}, {"q": "天气可以被较好预测，而地震不能，塔勒布的解释是", "opts": ["气象学家更聪明", "天气属于平均斯坦、由稳定规律驱动，地震属于极端斯坦", "地震数据太少", "天气更简单"], "a": 1}, {"q": "塔勒布替代预测的做法是", "opts": ["更精细的模型", "情景 + 触发器 + 预案，把自己暴露在能从波动中受益的位置", "相信直觉", "不做任何准备"], "a": 1}]}, {"ico": "🔔", "t": "钟形曲线大骗局", "d": "六西格玛事件，为什么天天发生", "qs": [{"q": "钟形曲线在下列哪类事物上最不适用", "opts": ["身高", "零件误差", "股价与财富分布", "血压"], "a": 2}, {"q": "LTCM 的失败说明", "opts": ["诺奖得主不会投资", "模型形状错了：把肥尾塞进钟形，低估了极端事件", "杠杆不该用", "市场无效"], "a": 1}, {"q": "面对肥尾风险，更合理的做法是", "opts": ["算出精确概率", "先判断分布形状，用最坏情况预算替代期望值预算", "相信六西格玛", "忽略风险"], "a": 1}]}, {"ico": "🏋️", "t": "杠铃", "d": "一头压到底，一头留给奇迹", "qs": [{"q": "杠铃策略的结构是", "opts": ["全部押注高风险", "85%–90% 极安全 + 10%–15% 极高上限，中间留空", "平均分配到三类资产", "全部持有现金"], "a": 1}, {"q": "“可选性”的意思是", "opts": ["可以选择不投资", "付出很小的固定成本，买一个下行有界、上行无界的可能", "选择权在别人手里", "期权很危险"], "a": 1}, {"q": "塔勒布的“否定法”主张", "opts": ["不断增加新策略", "先去掉杠杆、单点依赖、固定成本等让你脆弱的东西", "否定一切预测", "只做负收益的事"], "a": 1}]}, {"ico": "🗼", "t": "从预测到准备", "d": "灯塔不预测风，它只是亮着", "qs": [{"q": "塔勒布说的“从预测到准备”是指", "opts": ["放弃思考未来", "不再需要猜对，而是把自己安排成“不知道也没关系”的结构", "只做保守投资", "完全不做计划"], "a": 1}, {"q": "正面黑天鹅可以被“钓”，靠的是", "opts": ["精确预测", "成本有限、上限无限、可重复的暴露（写作、作品、弱连接）", "运气", "内幕消息"], "a": 1}, {"q": "全书最核心的结论是", "opts": ["世界可预测", "黑天鹅不可预测，但可以被承受并从中获益", "专家不可信", "统计无用"], "a": 1}]}, {"ico": "🏆", "t": "全书通关", "d": "十道关卡之后，看看你带走了什么", "qs": [{"q": "黑天鹅的三个特征不包括", "opts": ["发生稀少", "冲击巨大", "事后可解释", "事前可精确预测"], "a": 3}, {"q": "平均斯坦与极端斯坦的核心差别是", "opts": ["前者人少后者人多", "前者单个样本有上限、平均值有效；后者单个样本可决定整体、平均值失效", "前者富有后者贫穷", "前者可预测后者不可预测"], "a": 1}, {"q": "火鸡故事里，火鸡错在哪里", "opts": ["不该做统计", "把样本数量当成了安全程度，忽略了前提可能消失", "农夫太坏", "没有同伴"], "a": 1}, {"q": "沉默的证据（幸存者偏差）要求我们先问", "opts": ["成功者做对了什么", "分母有多大、失败者是谁", "运气占几成", "行业前景如何"], "a": 1}, {"q": "钟形曲线被误用的后果是", "opts": ["算得太慢", "低估肥尾事件的概率几个数量级", "样本太少", "图像不美观"], "a": 1}, {"q": "塔勒布给出的最终姿态是", "opts": ["更精确地预测", "承认不知道，把自己安排成能从波动中受益的结构", "远离一切风险", "只相信专家"], "a": 1}]}];
+const badges = ["🦢", "🦃", "⚖️", "📖", "🪦", "🎲", "🔮", "🔔", "🏋️", "🗼", "🏆"];
+const badgeNames = ["认出黑天鹅", "不做火鸡", "分清两个国度", "拆掉剧本", "看见墓碑", "识破假概率", "不信点估计", "看穿钟形", "两头压重", "学会准备", "不确定性通关"];
 </script>
-<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+<script>
+(function(){
+'use strict';
+const SKEY = 'xz2_' + BOOK.slug;
+const DEF = {ch:0, done:[], marks:[], badges:[], sec:0, days:[], lastDay:'', awarded:[], bgm:false, fin:false};
+let S = (function(){
+  try{ const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(SKEY)||'{}')); return s; }catch(e){ return Object.assign({},DEF); }
+})();
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function touchStreak(){
+  const t = today();
+  if(S.lastDay !== t){
+    if(S.lastDay){
+      const p = new Date(S.lastDay), n = new Date(t);
+      const diff = Math.round((n-p)/86400000);
+      if(diff === 1) S.days.push(t); else if(diff > 1) S.days = [t];
+    } else S.days = [t];
+    S.lastDay = t; save();
+  }
+}
+touchStreak();
+
+/* ---------- 阅读宇宙：跨书积分 / 签到 / 成就 ---------- */
+const MKEY = 'xz_me';
+const ACH = [
+  {id:'c1',  e:'📖', n:'翻开第一页', t:'读完第 1 章',      ok:s=>s.chapters>=1},
+  {id:'c10', e:'📚', n:'十章精读',   t:'累计读满 10 章',   ok:s=>s.chapters>=10},
+  {id:'c30', e:'🏛', n:'三十章通读', t:'累计读满 30 章',   ok:s=>s.chapters>=30},
+  {id:'s3',  e:'🔥', n:'连读三日',   t:'连续签到 3 天',    ok:s=>s.streak>=3},
+  {id:'s7',  e:'⚡', n:'七日不断',   t:'连续签到 7 天',    ok:s=>s.streak>=7},
+  {id:'b1',  e:'🏅', n:'第一枚徽章', t:'章末速测全对',     ok:s=>s.badges>=1},
+  {id:'k20', e:'✎', n:'二十条划线', t:'划满 20 条',       ok:s=>s.marks>=20},
+  {id:'f1',  e:'🎓', n:'读完一本',   t:'读完任意一本',     ok:s=>s.books>=1},
+  {id:'f3',  e:'👑', n:'读完三本',   t:'累计读完 3 本',    ok:s=>s.books>=3},
+];
+let ME = (function(){
+  const d = {pts:0, days:[], last:'', chapters:0, badges:0, marks:0, books:0, achv:[]};
+  try{ return Object.assign(d, JSON.parse(localStorage.getItem(MKEY)||'{}')); }catch(e){ return d; }
+})();
+function meSave(){ try{ localStorage.setItem(MKEY, JSON.stringify(ME)); }catch(e){} }
+function meStreak(){
+  if(!ME.days.length) return 0;
+  const t = today(), y = (()=>{ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); })();
+  const last = ME.days[ME.days.length-1];
+  if(last !== t && last !== y) return 0;
+  let n = 1;
+  for(let i=ME.days.length-1; i>0; i--){
+    const a = new Date(ME.days[i]), b = new Date(ME.days[i-1]);
+    if(Math.round((a-b)/86400000) === 1) n++; else break;
+  }
+  return n;
+}
+function meStats(){
+  return {pts:ME.pts, chapters:ME.chapters, badges:ME.badges, marks:ME.marks, books:ME.books, streak:meStreak()};
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+function grant(n){
+  ME.pts = Math.max(0, ME.pts + n); meSave(); refreshMe();
+}
+function refreshMe(){
+  const s = meStats();
+  ACH.forEach(a=>{ if(!ME.achv.includes(a.id) && a.ok(s)){ ME.achv.push(a.id); meSave(); toast('🏅 解锁成就 · ' + a.n); } });
+  const bar = $('#meBar');
+  if(bar){
+    const checked = ME.last === today();
+    bar.innerHTML = '<span>🏅</span><span>阅读宇宙 · <b>'+ME.pts+'</b> 积分</span>'+
+      '<span style="color:var(--dim)">连读 '+s.streak+' 天 · 成就 '+ME.achv.length+'/'+ACH.length+'</span>'+
+      '<span class="sp">'+(checked?'今日已签到':'签到 +5')+'</span>'+(checked?'':'<i class="dot"></i>');
+  }
+  const pts = $('#mePts'); if(pts) pts.textContent = ME.pts;
+  const row = $('#meRow');
+  if(row) row.innerHTML = [
+    ['<b>'+ME.chapters+'</b>','累计精读章'],
+    ['<b>'+ME.badges+'</b>','枚徽章'],
+    ['<b>'+ME.marks+'</b>','条划线'],
+    ['<b>'+s.streak+'</b>','天连读']
+  ].map(x=>'<div class="cellM">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const wrap = $('#achWrap');
+  if(wrap) wrap.innerHTML = ACH.map(a=>{
+    const got = ME.achv.includes(a.id);
+    return '<div class="ach'+(got?' got':'')+'"><div class="e">'+(got?a.e:'🔒')+'</div>'+
+      '<div class="n">'+a.n+'</div><div class="t">'+a.t+'</div></div>';
+  }).join('');
+  const cnt = $('#achCnt'); if(cnt) cnt.textContent = ME.achv.length;
+  const btn = $('#btnCheck');
+  if(btn){
+    const checked = ME.last === today();
+    btn.classList.toggle('dis', checked);
+    btn.textContent = checked ? '今天已签到 · 明天再来' : '今日签到 +5';
+  }
+}
+
+/* ---------- 背景音乐 ---------- */
+let bgmEl = null, bgmTimer = null;
+function fadeBgm(target){
+  if(!bgmEl) return;
+  clearInterval(bgmTimer);
+  const step = bgmEl.volume < target ? 0.025 : -0.025;
+  bgmTimer = setInterval(()=>{
+    const v = bgmEl.volume + step;
+    if((step > 0 && v >= target) || (step < 0 && v <= target)){
+      bgmEl.volume = Math.max(0, Math.min(1, target)); clearInterval(bgmTimer);
+      if(target === 0) bgmEl.pause();
+    } else bgmEl.volume = Math.max(0, Math.min(1, v));
+  }, 70);
+}
+function initBgm(){
+  if(!BOOK.bgm){ const r = $('#bgmRow'); if(r) r.style.display = 'none'; return; }
+  bgmEl = new Audio(encodeURI(BOOK.bgm));
+  bgmEl.loop = true; bgmEl.volume = 0;
+  applyBgm();
+}
+function applyBgm(){
+  document.querySelectorAll('#bgmSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.bgm) === String(S.bgm?1:0)));
+  if(!bgmEl) return;
+  if(S.bgm){ bgmEl.play().then(()=>fadeBgm(0.16)).catch(()=>{ S.bgm=false; save(); applyBgm(); }); }
+  else fadeBgm(0);
+}
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const d=document.createElement(tag); if(cls)d.className=cls; if(html!=null)d.innerHTML=html; return d; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHAPTERS = BOOK.chapters || [];
+const TOTAL = CHAPTERS.length;
+const MARKERS = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+
+/* ---------- 状态与进度 ---------- */
+function overallPct(){
+  if(!TOTAL) return 0;
+  const n = Math.max(S.ch, 0) / TOTAL * 100;
+  return Math.min(100, Math.round(n));
+}
+function setProgress(){
+  const p = overallPct();
+  $('#progFill').style.width = p + '%';
+}
+
+/* ---------- 封面 ---------- */
+function renderCover(){
+  document.title = '《' + BOOK.title + '》精读 · 熙祺智书';
+  const cover = BOOK.cover;
+  if(cover){ $('#cvImg').src = cover; } else { $('.cvTop').style.display='none'; }
+  $('#cvTitle').textContent = BOOK.title;
+  $('#cvAuthor').textContent = BOOK.author || '';
+  $('#cvTags').innerHTML = (BOOK.tags||[]).slice(0,5).map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+  const minutes = Math.max(3, Math.round((BOOK.chars||0)/400));
+  $('#cvStats').innerHTML = [
+    ['<b>'+TOTAL+'</b>','章精读'],
+    ['<b>'+minutes+'</b>','分钟读完'],
+    ['<b>'+((BOOK.quizCount||0))+'</b>','道互动题'],
+    ['<b>'+((BOOK.badgeCount||0))+'</b>','枚徽章']
+  ].map(x=>'<div>'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const intro = (BOOK.intro||'').replace(/\s+/g,' ').slice(0,150);
+  $('#cvIntro').textContent = intro;
+  const resume = $('#cvResume');
+  if(S.ch > 0 && S.ch < TOTAL){
+    resume.innerHTML = '上次读到 <b>第 '+(S.ch+1)+' 章</b> · 已读 '+S.done.length+'/'+TOTAL+' 章';
+  } else if(S.done.length >= TOTAL && TOTAL){
+    resume.innerHTML = '全书已读完 · 可以重温或生成金句卡片';
+  } else {
+    resume.innerHTML = '建议边读边听：每章约 2 分钟';
+  }
+  setProgress();
+  if(typeof refreshMe === 'function') refreshMe();
+}
+
+/* ---------- 进入阅读 ---------- */
+function enterReader(chIdx){
+  $('#cover').style.display = 'none';
+  $('#finish').style.display = 'none';
+  $('#reader').style.display = 'block';
+  $('#dock').style.display = 'flex';
+  openChapter(chIdx == null ? (S.ch || 0) : chIdx);
+}
+function backToCover(){
+  stopTTS();
+  $('#reader').style.display='none';
+  $('#finish').style.display='none';
+  $('#cover').style.display='flex';
+  $('#dock').style.display='none';
+  $('#barTitle').textContent='封面';
+  renderCover();
+  window.scrollTo(0,0);
+}
+
+let cur = -1;
+function openChapter(i){
+  if(i < 0 || i >= TOTAL) return;
+  stopTTS();
+  cur = i; S.ch = i;
+  if(!S.done.includes(i)) S.done.push(i);
+  save();
+  // 首次读本章：记积分 + 记录"最近在读"给书库首页
+  if(!S.awarded.includes(i)){ S.awarded.push(i); save(); ME.chapters++; grant(10); }
+  try{ localStorage.setItem('xz_last', JSON.stringify({slug:BOOK.slug, title:BOOK.title, ch:i, ts:Date.now()})); }catch(e){}
+  $('#barTitle').textContent = '第 ' + (i+1) + ' 章 · ' + CHAPTERS[i].t;
+  $('#progFill').style.width = Math.round((i+1)/TOTAL*100) + '%';
+
+  const ch = CHAPTERS[i];
+  const stage = $('#stage');
+  stage.innerHTML = '';
+  const art = el('article','chapter');
+  art.innerHTML =
+    '<div class="chHead"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span class="lbl">第 '+(i+1)+' 章 · 共 '+TOTAL+' 章 · 约 '+
+        Math.max(1, Math.round((ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0)/380))+' 分钟</span></div>'+
+    '<h2 class="chTitle">'+esc(ch.t)+'</h2>'+
+    (ch.h ? '<p class="chSub">'+esc(ch.h)+'</p>' : '')+
+    (ch.img ? '<figure class="figure"><img src="'+esc(ch.img)+'" alt=""></figure>' : '<div class="rule"></div>')+
+    '<div class="body" id="chBody"></div>'+
+    (ch.mini ? '<div class="keyline"><span class="ki">'+esc((ch.ico||'💡'))+'</span><span class="kt">'+esc(ch.mini)+'</span></div>' : '')+
+    '<div class="quizZone" id="quizZone"></div>'+
+    '<div class="chNav">'+
+      (i>0 ? '<button class="navbtn" id="np">‹ 上一章</button>' : '<button class="navbtn" id="nc">回封面</button>')+
+      (i<TOTAL-1 ? '<button class="navbtn main" id="nn">下一章 ›</button>'
+                 : '<button class="navbtn main" id="nf">读完本书 ✓</button>')+
+    '</div>';
+  stage.appendChild(art);
+
+  // 正文：保留金句强调，切句为可高亮单元
+  const body = art.querySelector('#chBody');
+  let si = 0;
+  (ch.paras||[]).forEach((para, pi)=>{
+    const p = el('p');
+    if(S.marks.includes(pi)) p.classList.add('marked');
+    p.dataset.pi = pi;
+    para.forEach(seg=>{
+      const parts = seg.t.match(/[^。！？!?；;…]+[。！？!?；;…]*/g) || [seg.t];
+      parts.forEach(tx=>{
+        const sp = el('span', 'sn' + (seg.q ? ' qseg' : ''), esc(tx));
+        sp.dataset.si = si++;
+        p.appendChild(sp);
+      });
+    });
+    body.appendChild(p);
+  });
+  // 点击句子划线
+  body.addEventListener('click', e=>{
+    const sp = e.target.closest('.sn'); if(!sp) return;
+    const p = sp.closest('p'); const pi = +p.dataset.pi;
+    const k = pi;
+    if(S.marks.includes(k)){ S.marks = S.marks.filter(x=>x!==k); p.classList.remove('marked'); }
+    else { S.marks.push(k); p.classList.add('marked'); ME.marks++; grant(2); }
+    save(); $('#markCount').textContent = S.marks.length + ' 条';
+  });
+
+  renderQuiz(i);
+  bind('#np', backToCoverOnFirst(i) ? backToCover : ()=>openChapter(i-1));
+  bind('#nn', ()=>openChapter(i+1));
+  bind('#nc', backToCover);
+  bind('#nf', goFinish);
+  bind('#nf2', goFinish);
+
+  stopTTS();
+  window.scrollTo({top:0, behavior:'instant'});
+  $('#markCount').textContent = S.marks.length + ' 条';
+  track(i);
+}
+function backToCoverOnFirst(i){ return i === 0; }
+function bind(sel, fn){ const n = document.querySelector(sel); if(n) n.onclick = fn; }
+
+function track(i){
+  try{
+    const q = JSON.parse(localStorage.getItem('xz2_events')||'[]');
+    q.push({bookKey:BOOK.slug, eventType:'chapter_read', chapterIndex:i, ts:Date.now()});
+    localStorage.setItem('xz2_events', JSON.stringify(q.slice(-200)));
+  }catch(e){}
+}
+
+/* ---------- 互动测验 ---------- */
+function renderQuiz(i){
+  const zone = $('#quizZone'); if(!zone) return;
+  const gi = (CHAPTERS[i].gameIndex != null) ? CHAPTERS[i].gameIndex : i;
+  const g = games[gi] || null;
+  if(!g || !g.qs || !g.qs.length){ zone.innerHTML = ''; return; }
+  const got = S.badges.includes(gi);
+  zone.innerHTML = '<div class="zoneHead">本章速测 · '+g.qs.length+' 题</div><div id="qBox"></div>';
+  const box = zone.querySelector('#qBox');
+  g.qs.forEach((qq, qi)=>{
+    const card = el('div','q');
+    card.innerHTML = '<h4><em>'+MARKERS[qi % 10]+'</em>'+esc(qq.q)+'</h4>';
+    // 选项乱序，避免"永远选第一个"
+    const opts = qq.opts.map((t,idx)=>({t, ok: idx===qq.a}));
+    for(let k=opts.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [opts[k],opts[r]]=[opts[r],opts[k]]; }
+    opts.forEach(o=>{
+      const b = el('button','opt',esc(o.t)); b.dataset.ok = o.ok ? '1' : '';
+      b.onclick = ()=>{
+        if(card.dataset.answered) return;
+        card.dataset.answered = '1';
+        card.querySelectorAll('.opt').forEach(x=>{
+          if(x.dataset.ok === '1') x.classList.add('correct');
+        });
+        if(o.ok){ b.classList.add('correct'); card.querySelector('.fb').textContent='✅ 答对了'; }
+        else { b.classList.add('wrong'); card.querySelector('.fb').textContent='❌ 正确选项已标绿'; }
+        card.dataset.right = o.ok ? '1' : '';
+        checkChapterQuiz(gi, g);
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(el('div','fb',''));
+    box.appendChild(card);
+  });
+  if(got){
+    const done = el('div','keyline','<span class="ki">🏅</span><span class="kt">本章徽章：<b>'+esc(badgeNames[gi]||'')+'</b> 已收入徽章墙</span>');
+    zone.appendChild(done);
+  }
+}
+function checkChapterQuiz(gi, g){
+  const cards = Array.from(document.querySelectorAll('#qBox .q'));
+  if(!cards.every(c=>c.dataset.answered)) return;
+  const allRight = cards.every(c=>c.dataset.right === '1');
+  if(allRight && !S.badges.includes(gi)){
+    S.badges.push(gi); save(); renderBadges();
+    ME.badges++; grant(15);
+    toast('🏅 全对 · 徽章入墙 · +15 积分');
+    const tip = el('div','keyline','<span class="ki">🎉</span><span class="kt">全对！解锁徽章 <b>'+esc(badgeNames[gi]||('第 '+(gi+1)+' 章'))+'</b>  ·  积分 +15</span>');
+    document.querySelector('#quizZone').appendChild(tip);
+  }
+}
+
+/* ---------- 语音跟读 ---------- */
+let ttsQueue = [], ttsOn = false, zhVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  zhVoice = vs.find(v=>/zh[-_]CN|Chinese|中文|Xiaoxiao|Huihui|Yunxi/i.test(v.lang+' '+v.name)) || null;
+}
+if(window.speechSynthesis){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function stopTTS(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  ttsQueue = []; ttsOn = false;
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  const b = $('#dkTts'); if(b){ b.classList.remove('on'); b.textContent='🔊'; }
+}
+function speakChapter(){
+  if(!window.speechSynthesis){ alert('当前浏览器不支持朗读，请用 Edge / Chrome 打开。'); return; }
+  if(ttsOn){ stopTTS(); return; }
+  const spans = Array.from(document.querySelectorAll('#chBody .sn'));
+  if(!spans.length) return;
+  ttsOn = true;
+  const b = $('#dkTts'); b.classList.add('on'); b.textContent = '⏸';
+  ttsQueue = spans;
+  speakNext(0);
+}
+function speakNext(k){
+  if(!ttsOn) return;
+  if(k >= ttsQueue.length){
+    if(S.auto && cur < TOTAL-1){
+      const nx = cur + 1;
+      stopTTS(); openChapter(nx);
+      setTimeout(()=>{ if($('#reader').style.display!=='none') speakChapter(); }, 650);
+      return;
+    }
+    stopTTS(); return;
+  }
+  const sp = ttsQueue[k];
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  sp.classList.add('active');
+  try{ sp.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  const u = new SpeechSynthesisUtterance(sp.textContent);
+  u.lang = 'zh-CN'; u.rate = S.rate || 1; u.pitch = 1;
+  if(zhVoice) u.voice = zhVoice;
+  u.onend = ()=>speakNext(k+1);
+  u.onerror = ()=>speakNext(k+1);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 徽章 / 完成页 ---------- */
+function renderBadges(){
+  const wall = $('#badgeWall'); if(!wall) return;
+  wall.innerHTML = '';
+  badges.forEach((e,i)=>{
+    const got = S.badges.includes(i);
+    const d = el('div','bd'+(got?' got':''),
+      '<div class="e">'+e+'</div><div class="nm">'+esc(badgeNames[i]||('第 '+(i+1)+' 章'))+'</div>');
+    wall.appendChild(d);
+  });
+}
+function goFinish(){
+  stopTTS();
+  if(S.done.length >= TOTAL && !S.fin){ S.fin = true; save(); ME.books++; grant(50); toast('🎓 全书读完 · +50 积分'); }
+  $('#reader').style.display='none'; $('#cover').style.display='none';
+  $('#finish').style.display='block'; $('#dock').style.display='none';
+  $('#barTitle').textContent='完成';
+  const mins = Math.max(1, Math.round((S.done.length/TOTAL) * Math.max(3,(BOOK.chars||0)/400)));
+  $('#finSub').textContent = '《' + BOOK.title + '》 · ' + TOTAL + ' 章精读';
+  $('#finEm').textContent = S.badges.length >= Math.min(3,badges.length) ? '🏆' : '🏅';
+  $('#finTitle').textContent = S.badges.length >= Math.min(3,badges.length) ? '读完全书，徽章到手' : '又读完一章';
+  $('#finGrid').innerHTML = [
+    ['<b>'+S.done.length+'</b>','已读章节 / '+TOTAL],
+    ['<b>'+mins+'</b>','分钟沉浸'],
+    ['<b>'+S.marks.length+'</b>','条划线'],
+    ['<b>'+S.badges.length+'</b>','枚徽章'],
+    ['<b>'+(S.days.length||1)+'</b>','天连续'],
+    ['<b>'+Math.max(1,Math.round(S.done.length/TOTAL*100))+'</b>','% 完成度'],
+    ['<b>'+ME.pts+'</b>','累计积分']
+  ].map(x=>'<div class="cell">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  renderBadges();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 金句卡片 ---------- */
+let quotePool = [], quoteIdx = 0;
+function collectQuotes(){
+  const pool = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    (ch.paras||[]).forEach(para=>{
+      para.forEach(seg=>{
+        if(seg.q && seg.t.trim().length > 8) pool.push({text: seg.t.trim(), ci});
+      });
+    });
+  });
+  if(!pool.length){
+    (BOOK.chapters||[]).forEach((ch,ci)=>{ if(ch.mini) pool.push({text: ch.mini.replace(/^[^\u4e00-\u9fa5]+/,'').trim(), ci}); });
+  }
+  quotePool = pool;
+}
+function openCard(){
+  collectQuotes();
+  if(!quotePool.length){ alert('本书暂无可提取的金句'); return; }
+  if(!quoteIdx || quoteIdx >= quotePool.length) quoteIdx = 0;
+  drawCard();
+  openSheet('#cardSheet');
+}
+function drawCard(){
+  const cv = $('#cardCv'); const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#12151c'); g.addColorStop(.55,'#191f2a'); g.addColorStop(1,'#0d1016');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // 金色细边框
+  ctx.strokeStyle = 'rgba(217,178,106,.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(46,46,W-92,H-92);
+  // 顶部标识
+  ctx.fillStyle = 'rgba(242,215,156,.85)';
+  ctx.font = '500 30px "Songti SC","SimSun",serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('熙 祺 智 书', W/2, 150);
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillRect(W/2-46, 176, 92, 2);
+
+  const q = quotePool[quoteIdx];
+  let fs = 80;
+  const maxW = W - 210;
+  // 中文换行：标点不出现在行首（悬挂标点），末行不留孤字
+  const NO_HEAD = '，。、；：？！）》”’…—·';
+  const wrap = (text)=>{
+    const lines = []; let line = '';
+    for(const ch of text){
+      if(NO_HEAD.indexOf(ch) >= 0 && line){
+        line += ch; continue;
+      }
+      const t = line + ch;
+      if(ctx.measureText(t).width > maxW){ lines.push(line); line = ch; }
+      else line = t;
+    }
+    if(line) lines.push(line);
+    if(lines.length > 1 && lines[lines.length-1].length <= 2){
+      lines[lines.length-2] += lines[lines.length-1];
+      lines.pop();
+    }
+    return lines;
+  };
+  let lines;
+  do{ ctx.font = '600 ' + fs + 'px "Songti SC","SimSun",serif'; lines = wrap(q.text); fs -= 3; }
+  while(lines.length > 6 && fs > 42);
+  fs += 3;
+  const lh = fs * 1.66;
+  const startY = H/2 - (lines.length-1)*lh/2 + 20;
+  ctx.fillStyle = '#f3efe6'; ctx.textAlign = 'center';
+  lines.forEach((ln,i)=>ctx.fillText(ln, W/2, startY + i*lh));
+  // 下部署名
+  ctx.fillStyle = 'rgba(242,215,156,.9)';
+  ctx.font = '400 34px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('《' + BOOK.title + '》 · 第 ' + (q.ci+1) + ' 章', W/2, H-190);
+  ctx.fillStyle = 'rgba(255,255,255,.34)';
+  ctx.font = '400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('— 每天一章，把好书读完 —', W/2, H-130);
+}
+function downloadCard(){
+  const cv = $('#cardCv');
+  const a = document.createElement('a');
+  a.download = '金句_' + BOOK.slug + '_' + (quoteIdx+1) + '.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
+
+/* ---------- 60 秒回顾 ---------- */
+let rcTimer = null, rcIdx = 0;
+function openRecap(){
+  const box = $('#recap');
+  const segs = $('#rcSegs');
+  box.querySelectorAll('.rc').forEach(n=>n.remove());
+  segs.innerHTML = '';
+  const slides = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    const quote = (ch.paras||[]).flatMap(p=>p.filter(s=>s.q).map(s=>s.t)).find(t=>t.length>6) || ch.mini || '';
+    slides.push({img: ch.img, no: '第 ' + (ci+1) + ' 章', t: ch.t, q: quote.replace(/^[^\u4e00-\u9fa5]+/,'').slice(0,70)});
+  });
+  slides.forEach(s=>{
+    const d = el('div','rc');
+    d.innerHTML = (s.img ? '<img src="'+esc(s.img)+'" alt="">' : '<img alt="" style="background:#111">') +
+      '<div class="g"></div><div class="txt"><div class="no">'+esc(s.no)+'</div>' +
+      '<div class="t">'+esc(s.t)+'</div>' + (s.q ? '<div class="q">'+esc(s.q)+'</div>' : '') + '</div>';
+    box.appendChild(d);
+    const i = el('i'); segs.appendChild(i);
+  });
+  box.classList.add('open');
+  rcIdx = 0; showSlide(0);
+  clearInterval(rcTimer);
+  rcTimer = setInterval(()=>{ if(rcIdx < slides.length-1) showSlide(rcIdx+1); else closeRecap(); }, 4300);
+}
+function showSlide(i){
+  rcIdx = i;
+  const slides = document.querySelectorAll('#recap .rc');
+  const segs = document.querySelectorAll('#rcSegs i');
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  segs.forEach((s,k)=>s.classList.toggle('f', k <= i));
+}
+function closeRecap(){
+  clearInterval(rcTimer);
+  $('#recap').classList.remove('open');
+}
+
+/* ---------- 面板 ---------- */
+function openSheet(sel){ $(sel).classList.add('open'); }
+function closeSheet(sel){ $(sel).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick = ()=> closeSheet('#' + b.dataset.close);
+});
+function renderToc(){
+  const list = $('#tocList');
+  list.innerHTML = '';
+  let totalChars = 0;
+  CHAPTERS.forEach(ch=>{ totalChars += (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0); });
+  const head = document.querySelector('#tocSheet .ph h3');
+  if(head) head.innerHTML = '目录<i style="font-style:normal;font-size:11.5px;color:var(--dim);margin-left:8px;letter-spacing:.02em">共 '+CHAPTERS.length+' 章 · '+totalChars+' 字 · 约 '+Math.max(1, Math.round(totalChars/380))+' 分钟</i>';
+  CHAPTERS.forEach((ch,i)=>{
+    const d = el('div','tocItem' + (S.done.includes(i)?' done':''));
+    const cnt = (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0);
+    const mins = Math.max(1, Math.round(cnt/380));
+    const hasTest = (typeof games !== 'undefined') && games && (games[ch.game!==undefined?ch.game:i] || games[i]);
+    const meta = [ch.h||'', cnt+' 字', '约 '+mins+' 分钟', hasTest?'有测验':''].filter(Boolean).join(' · ');
+    d.innerHTML = '<div class="n">'+String(i+1).padStart(2,'0')+'</div>'+
+      '<div class="tt">'+esc(ch.t)+'<small>'+esc(meta)+'</small></div>'+
+      (i===cur ? '<div class="cur">在读</div>' : (S.done.includes(i) ? '<div class="done-tag">已读</div>' : ''));
+    d.onclick = ()=>{ closeSheet('#tocSheet'); if($('#reader').style.display==='none') enterReader(i); else openChapter(i); };
+    list.appendChild(d);
+  });
+}
+
+/* ---------- 设置 ---------- */
+function applyFs(){
+  document.documentElement.style.setProperty('--fs', (S.fs||18) + 'px');
+  $('#fsVal').textContent = S.fs || 18;
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.theme || 'ink');
+  document.querySelectorAll('#themeSeg b').forEach(b=>b.classList.toggle('on', b.dataset.th === (S.theme||'ink')));
+}
+function applyRate(){
+  document.querySelectorAll('#rateSeg b').forEach(b=>b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rt) - (S.rate||1)) < 0.01));
+}
+function applyAuto(){
+  document.querySelectorAll('#autoSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.auto) === String(S.auto ? 1 : 0)));
+}
+
+/* ---------- 事件 ---------- */
+$('#btnStart').onclick = ()=>enterReader();
+$('#btnListen').onclick = ()=>{ enterReader(); setTimeout(speakChapter, 260); };
+$('#btnBack').onclick = ()=>{ if($('#reader').style.display!=='none'){ backToCover(); } else { backToCover(); } };
+$('#btnToc').onclick = ()=>{ renderToc(); openSheet('#tocSheet'); };
+$('#dkPrev').onclick = ()=>{ if(cur>0) openChapter(cur-1); };
+$('#dkNext').onclick = ()=>{ if(cur<TOTAL-1) openChapter(cur+1); else goFinish(); };
+$('#dkTts').onclick = speakChapter;
+$('#dkMark').onclick = ()=>{ openSheet('#setSheet'); $('#markCount').textContent = S.marks.length + ' 条'; };
+$('#dkCard2').onclick = openCard;
+$('#dkSet').onclick = ()=>{ openSheet('#setSheet'); };
+$('#meBar').onclick = ()=>{ refreshMe(); openSheet('#meSheet'); };
+$('#btnCheck').onclick = ()=>{
+  const t = today();
+  if(ME.last === t){ toast('今天已经签过了，明天再来'); return; }
+  ME.last = t; ME.days.push(t); ME.pts += 5; meSave();
+  const st = meStreak();
+  if(st > 0 && st % 7 === 0){ ME.pts += 20; meSave(); toast('🔥 连读 ' + st + ' 天 · 额外 +20 积分'); }
+  else toast('签到成功 · +5 积分');
+  refreshMe();
+};
+document.querySelectorAll('#bgmSeg b').forEach(b=>b.onclick = ()=>{ S.bgm = b.dataset.bgm === '1'; save(); applyBgm(); });
+$('#btnCard').onclick = openCard;
+$('#btnRecap').onclick = openRecap;
+$('#btnAgain').onclick = ()=>{ S.ch=0; save(); enterReader(0); };
+$('#btnSwapQuote').onclick = ()=>{ quoteIdx = (quoteIdx+1) % quotePool.length; drawCard(); };
+$('#btnDownload').onclick = downloadCard;
+$('#rcClose').onclick = closeRecap;
+$('#fsMinus').onclick = ()=>{ S.fs = Math.max(15,(S.fs||18)-1); save(); applyFs(); };
+$('#fsPlus').onclick = ()=>{ S.fs = Math.min(24,(S.fs||18)+1); save(); applyFs(); };
+document.querySelectorAll('#themeSeg b').forEach(b=>b.onclick = ()=>{ S.theme=b.dataset.th; save(); applyTheme(); });
+document.querySelectorAll('#rateSeg b').forEach(b=>b.onclick = ()=>{ S.rate=parseFloat(b.dataset.rt); save(); applyRate(); });
+document.querySelectorAll('#autoSeg b').forEach(b=>b.onclick = ()=>{ S.auto = b.dataset.auto === '1'; save(); applyAuto(); });
+
+// 键盘
+document.addEventListener('keydown', e=>{
+  if($('#reader').style.display==='none') return;
+  if(e.key==='ArrowRight'){ if(cur<TOTAL-1) openChapter(cur+1); }
+  if(e.key==='ArrowLeft'){ if(cur>0) openChapter(cur-1); }
+  if(e.key===' '){ e.preventDefault(); speakChapter(); }
+});
+// 顶栏阴影 + 工具栏随滚动隐现
+let lastY = 0, dockTimer = null;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  $('#bar').classList.toggle('solid', y > 12);
+  const dock = $('#dock');
+  if($('#reader').style.display !== 'none'){
+    if(y > lastY + 12 && y > 120){ dock.classList.add('away'); }
+    else if(y < lastY - 12){ dock.classList.remove('away'); }
+    clearTimeout(dockTimer);
+    dockTimer = setTimeout(()=>dock.classList.remove('away'), 900);
+  }
+  lastY = y;
+}, {passive:true});
+// 回顾页点击推进
+$('#recap').addEventListener('click', e=>{
+  if(e.target.closest('#rcClose')) return;
+  const n = document.querySelectorAll('#recap .rc').length;
+  if(rcIdx < n-1) showSlide(rcIdx+1); else closeRecap();
+});
+
+/* ---------- 初始化 ---------- */
+if(BOOK.platform){ $('#platLink').href = BOOK.platform; }
+applyFs(); applyTheme(); applyRate(); applyAuto();
+initBgm(); refreshMe();
+renderCover(); renderBadges(); setProgress();
+$('#dock').style.display = 'none';
+document.title = '《' + BOOK.title +'》精读 · 熙祺智书';
+
+// 深链接：可直接分享到某一章
+(function(){
+  const h = location.hash;
+  const m = /#ch=(\d+)/.exec(h);
+  if(m){ enterReader(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+  else if(h === '#finish'){ goFinish(); }
+  else if(h === '#card'){ openCard(); }
+  else if(h === '#set'){ enterReader(0); openSheet('#setSheet'); }
+  else if(h === '#toc'){ enterReader(0); renderToc(); openSheet('#tocSheet'); }
+  else if(h === '#me'){ refreshMe(); openSheet('#meSheet'); }
+})();
+window.addEventListener('hashchange', ()=>{
+  const m = /#ch=(\d+)/.exec(location.hash);
+  if(m && $('#reader').style.display !== 'none'){ openChapter(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+});
+})();
+</script>
 </body>
 </html>
