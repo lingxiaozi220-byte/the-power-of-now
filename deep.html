@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>熙祺智书 · 精读长卷</title>
+<style>
+:root{
+  --bg:#0e1014; --panel:#161a21; --panel2:#1e232c; --ink:#eae7df; --dim:#9aa2b1;
+  --gold:#d9b26a; --gold2:#f2d79c; --line:rgba(255,255,255,.09);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 22px 70px}
+.kick{font-size:10.5px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:34px;letter-spacing:.04em;margin:10px 0 6px;font-weight:700}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:#cfd4de;font-size:14.5px;line-height:1.9;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 15px;min-width:120px}
+.stat b{display:block;font-family:var(--serif);font-size:21px;color:var(--gold2);line-height:1.3}
+.stat span{font-size:11px;color:var(--dim);letter-spacing:.12em}
+.std{margin:26px 0 8px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(217,178,106,.07),transparent);padding:14px 16px;border-radius:0 10px 10px 0}
+.std h2{font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+.std p{font-size:13px;color:#c6ccd8;line-height:1.95}
+h2.grp{font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--gold);margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2.grp i{font-style:normal;color:var(--dim);font-size:11.5px;letter-spacing:.1em;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+a.card{display:flex;gap:0;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .18s,transform .18s}
+a.card:hover{border-color:rgba(217,178,106,.45);transform:translateY(-2px)}
+.thumb{width:104px;flex:none;background:#0b0d11;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;left:0;top:0;width:104px;height:74px;background:linear-gradient(180deg,rgba(6,8,12,.82),rgba(6,8,12,0));pointer-events:none}
+.no{position:absolute;left:0;top:0;width:104px;padding:8px 9px;font-family:var(--serif);font-size:21px;color:rgba(242,215,156,.95);text-shadow:0 2px 12px rgba(0,0,0,.9);z-index:2}
+.body{padding:14px 16px 13px;flex:1;min-width:0}
+.t2{font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.02em;line-height:1.45}
+.t2 span{color:var(--gold2)}
+.p2{font-size:12.5px;color:#b5bcca;line-height:1.8;margin-top:7px}
+.m{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.m i{font-style:normal;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.m i.on{color:var(--gold);border-color:rgba(217,178,106,.4)}
+.go{margin-top:11px;font-size:11.5px;color:var(--gold);letter-spacing:.1em}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.9}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:560px){
+  .wrap{padding:30px 16px 56px}
+  h1{font-size:27px}
+  .grid{grid-template-columns:1fr}
+  .thumb{width:86px}
+  .no{width:86px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">XIQI ZHISHU · CLOSE READING</div>
+  <h1>精读长卷 · <em>12</em> 本</h1>
+  <p class="lead">这些书不是摘要。每一本都保留原著的论证链、原始例子与数字、可对照的金句，以及能今天就动手的做法；十章上下、每章七百到一千六十字，章末三题速测，全书通关六题。</p>
+
+  <div class="stats">
+    <div class="stat"><b>12</b><span>本精读</span></div>
+    <div class="stat"><b>107,459</b><span>总字数</span></div>
+    <div class="stat"><b>≈269</b><span>分钟读完</span></div>
+    <div class="stat"><b>469</b><span>道速测题</span></div>
+    <div class="stat"><b>≥8,000</b><span>每本字数下限</span></div>
+  </div>
+
+  <div class="std">
+    <h2>精读标准（每本都过这一关）</h2>
+    <p>① 9–12 章，总量 8,000 字以上；② 每章 700–1,600 字、18–30 段；③ 保留原著人物、实验、数据与可落地做法清单；④ 每章一处金句整段着色；⑤ 每章 1 张同风格插画；⑥ 章末 3 题 + 全书通关 6 题；⑦ 徽章数与游戏关数一一对应。</p>
+  </div>
+
+  <h2 class="grp">心理与成长<i>5 本 · 43,811 字</i></h2>
+  <div class="grid">
+    <a class="card" href="meaning-of-life/index.html#toc">
+      <div class="thumb"><img src="thumbs/meaning-of-life.jpg" alt=""><div class="no">01</div></div>
+      <div class="body">
+        <div class="t2">活出生命的意义</div>
+        <div class="p2">编号 119104：一个维也纳医生在奥斯维辛失去名字、手稿、父母与妻子，却在冰面上想明白——人可以失去一切，除了「为什么而活」。</div>
+        <div class="m"><i class="on">9,415 字</i><i>10 章</i><i>36 题</i><i>约 24 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="money-psychology/index.html#toc">
+      <div class="thumb"><img src="thumbs/money-psychology.jpg" alt=""><div class="no">02</div></div>
+      <div class="body">
+        <div class="t2">金钱心理学</div>
+        <div class="p2">理财不是数学题，是行为题：道理人人会算，能扛住波动的人赢。</div>
+        <div class="m"><i class="on">9,131 字</i><i>12 章</i><i>42 题</i><i>约 23 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="flow/index.html#toc">
+      <div class="thumb"><img src="thumbs/flow.jpg" alt=""><div class="no">03</div></div>
+      <div class="body">
+        <div class="t2">心流</div>
+        <div class="p2">三十年研究和一台会响的寻呼机：最好的时刻不是躺着放松，是身心被自愿拉伸到极限。</div>
+        <div class="m"><i class="on">8,645 字</i><i>10 章</i><i>36 题</i><i>约 22 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="road-less-traveled/index.html#toc">
+      <div class="thumb"><img src="thumbs/road-less-traveled.jpg" alt=""><div class="no">04</div></div>
+      <div class="body">
+        <div class="t2">少有人走的路</div>
+        <div class="p2">人生苦难重重；成熟不是没有痛苦，是愿意面对痛苦、承担责任、更新地图、学会爱。</div>
+        <div class="m"><i class="on">8,563 字</i><i>10 章</i><i>36 题</i><i>约 21 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="counseling-toad/index.html#toc">
+      <div class="thumb"><img src="thumbs/counseling-toad.jpg" alt=""><div class="no">05</div></div>
+      <div class="body">
+        <div class="t2">蛤蟆先生去看心理医生</div>
+        <div class="p2">八次谈话之后，他没有变成另一个蛤蟆，他学会了不再责怪自己。</div>
+        <div class="m"><i class="on">8,057 字</i><i>10 章</i><i>36 题</i><i>约 20 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+  </div>
+
+  <h2 class="grp">财商启蒙<i>3 本 · 26,209 字</i></h2>
+  <div class="grid">
+    <a class="card" href="moneydog/index.html#toc">
+      <div class="thumb"><img src="thumbs/moneydog.jpg" alt=""><div class="no">06</div></div>
+      <div class="body">
+        <div class="t2">小狗钱钱</div>
+        <div class="p2">一只会说话的拉布拉多，把理财教成十二岁也能懂的童话：梦想相册、成功日记、鹅与蛋。</div>
+        <div class="m"><i class="on">9,391 字</i><i>10 章</i><i>58 题</i><i>约 23 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="richdad/index.html#toc">
+      <div class="thumb"><img src="thumbs/richdad.jpg" alt=""><div class="no">07</div></div>
+      <div class="body">
+        <div class="t2">富爸爸穷爸爸</div>
+        <div class="p2">两个爸爸的两套账本：资产与负债，只看钱往哪边流；老鼠赛跑、先付自己、五个障碍。</div>
+        <div class="m"><i class="on">8,677 字</i><i>10 章</i><i>36 题</i><i>约 22 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="richest-babylon/index.html#toc">
+      <div class="thumb"><img src="thumbs/richest-babylon.jpg" alt=""><div class="no">08</div></div>
+      <div class="body">
+        <div class="t2">巴比伦最富有的人</div>
+        <div class="p2">把收入的十分之一留给自己——六千年前的巴比伦，这条规则没变过。</div>
+        <div class="m"><i class="on">8,141 字</i><i>11 章</i><i>39 题</i><i>约 20 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+  </div>
+
+  <h2 class="grp">思维与通识<i>2 本 · 20,486 字</i></h2>
+  <div class="grid">
+    <a class="card" href="blackswan/index.html#toc">
+      <div class="thumb"><img src="thumbs/blackswan.jpg" alt=""><div class="no">09</div></div>
+      <div class="body">
+        <div class="t2">黑天鹅</div>
+        <div class="p2">一只黑天鹅推翻了欧洲人一千年的知识：世界由极少数事件改写，你能选的不是预测，是自己站在哪儿。</div>
+        <div class="m"><i class="on">12,420 字</i><i>10 章</i><i>36 题</i><i>约 31 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="thinking-fast-slow/index.html#toc">
+      <div class="thumb"><img src="thumbs/thinking-fast-slow.jpg" alt=""><div class="no">10</div></div>
+      <div class="body">
+        <div class="t2">思考，快与慢</div>
+        <div class="p2">你以为自己在做决定，其实系统 1 先做完了，系统 2 事后签了个字。</div>
+        <div class="m"><i class="on">8,066 字</i><i>8 章</i><i>45 题</i><i>约 20 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+  </div>
+
+  <h2 class="grp">文学与人文<i>2 本 · 16,953 字</i></h2>
+  <div class="grid">
+    <a class="card" href="siddhartha/index.html#toc">
+      <div class="thumb"><img src="siddhartha/art_brahmin.jpg" alt=""><div class="no">11</div></div>
+      <div class="body">
+        <div class="t2">悉达多</div>
+        <div class="p2">一个什么都有了的婆罗门少年，用一辈子问同一个问题：我是谁。做过苦行僧，听过佛陀，爱过，赚过，赌过，最后在一条河边学会听。</div>
+        <div class="m"><i class="on">8,647 字</i><i>10 章</i><i>36 题</i><i>约 22 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+    <a class="card" href="peaceful/index.html#toc">
+      <div class="thumb"><img src="thumbs/peaceful.jpg" alt=""><div class="no">12</div></div>
+      <div class="body">
+        <div class="t2">深夜加油站遇见苏格拉底</div>
+        <div class="p2">凌晨三点的加油站，一个老人只问三句话：你在哪里、现在几点、你在做什么。丹花了很久才听懂。</div>
+        <div class="m"><i class="on">8,306 字</i><i>9 章</i><i>33 题</i><i>约 21 分钟</i></div>
+        <div class="go">开始读 →</div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    合计 12 本 · 107,459 字 · 469 道速测题 · 每本十章上下、章末三题、通关六题<br>
+    其余 95 本仍是 15 分钟摘要版，可在 <a href="books.html">书库</a> 里按主题挑；精读版会一本一本往上加。<br>
+    主站 the-power-of-now.pages.dev　备用站 lingxiaozi220-byte.github.io/the-power-of-now
+  </footer>
+</div>
+</body>
+</html>
