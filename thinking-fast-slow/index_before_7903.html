@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>熙祺智书 · 精读</title>
+<style>
+:root{
+  --bg:#0e1014; --panel:#161a21; --panel2:#1e232c; --ink:#eae7df; --dim:#9aa2b1;
+  --gold:#d9b26a; --gold2:#f2d79c; --line:rgba(255,255,255,.09); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --ok:#4ec36f; --no:#e46a6a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:18px; --rate:1;
+}
+html[data-theme="paper"]{
+  --bg:#f4efe4; --panel:#fffdf7; --panel2:#f7f1e3; --ink:#2a2420; --dim:#7c7264;
+  --gold:#9c6c2c; --gold2:#7a4f19; --line:rgba(40,30,20,.12); --shadow:0 18px 46px rgba(90,70,40,.16);
+  --ok:#2f8f52; --no:#b8443f;
+}
+html[data-theme="green"]{
+  --bg:#0f211c; --panel:#152c26; --panel2:#1b3630; --ink:#dfeae4; --dim:#8fa79f;
+  --gold:#8fc9a8; --gold2:#d6efdf; --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+img{display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hide{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.bar.solid{border-bottom-color:var(--line)}
+.bar .ic{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border-radius:11px;color:var(--ink);opacity:.85}
+.bar .ic:active{background:var(--panel2);opacity:1}
+.bar .bt{flex:1;text-align:center;font-size:13px;letter-spacing:.06em;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.progline{position:fixed;top:0;left:0;right:0;height:2px;z-index:61;background:transparent}
+.progline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+
+/* ---------- 封面 ---------- */
+#cover{min-height:100vh;display:flex;flex-direction:column;padding-bottom:16px}
+.cvTop{position:relative;height:38vh;min-height:230px;max-height:340px;overflow:hidden;flex:none}
+.cvTop img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);
+  animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.09)}to{transform:scale(1.02)}}
+.cvTop .scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,12,.25) 0%,rgba(8,9,12,.55) 55%,var(--bg) 100%)}
+html[data-theme="paper"] .cvTop .scrim{background:linear-gradient(180deg,rgba(244,239,228,.05) 0%,rgba(244,239,228,.55) 60%,var(--bg) 100%)}
+.cvPanel{position:relative;margin-top:-46px;padding:0 24px;flex:1;z-index:2}
+.kicker{font-size:11.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:14px}
+.cvPanel h1{font-family:var(--serif);font-size:38px;line-height:1.22;letter-spacing:.02em;
+  font-weight:700;margin-bottom:12px;text-shadow:0 4px 24px rgba(0,0,0,.25);
+  text-wrap:balance}
+.cvAuthor{font-size:13.5px;color:var(--dim);line-height:1.9;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chip{font-size:11.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  background:color-mix(in srgb,var(--gold) 8%,transparent);padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:11px 0;margin-bottom:14px}
+.stats div{flex:1;text-align:center;position:relative}
+.stats div+div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold2);letter-spacing:.02em}
+.stats span{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.intro{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink);opacity:.82;margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cta{display:flex;gap:10px}
+.primary{flex:1;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;
+  font-size:15.5px;font-weight:700;letter-spacing:.14em;padding:15px;border-radius:14px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--gold) 28%,transparent);transition:.2s}
+.primary:active{transform:scale(.985)}
+.ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;
+  padding:15px 20px;border-radius:14px;letter-spacing:.08em}
+.resume{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.05em}
+.resume b{color:var(--gold)}
+
+/* ---------- 阅读 ---------- */
+#reader{display:none;padding:66px 0 96px}
+.chapter{max-width:720px;margin:0 auto;padding:0 22px;animation:chIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes chIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chHead{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.chHead .num{font-family:var(--serif);font-size:34px;color:var(--gold);opacity:.5;line-height:1}
+.chHead .lbl{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.chTitle{font-family:var(--serif);font-size:29px;line-height:1.36;margin:2px 0 8px;letter-spacing:.01em}
+.chSub{font-family:var(--serif);font-size:14.5px;color:var(--gold);opacity:.85;margin-bottom:4px;
+  font-style:italic;letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.figure{margin:22px -22px;position:relative;overflow:hidden}
+.figure img{width:100%;max-height:60vh;object-fit:cover}
+.figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -40px 60px -30px var(--bg)}
+.body p{font-family:var(--serif);font-size:var(--fs);line-height:2.1;margin:0 0 20px;
+  text-align:justify;text-justify:inter-ideograph;letter-spacing:.01em}
+.body p:first-child{color:var(--ink)}
+.body p:first-child .sn:first-child{color:var(--gold2);font-weight:600}
+.qseg{color:var(--gold2);font-weight:600}
+.sn{border-radius:4px;transition:background .18s;padding:1px 0}
+.sn.active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+p.marked .sn{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--gold) 65%,transparent)}
+.keyline{margin:24px 0 6px;padding:16px 18px;border-radius:14px;
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  display:flex;gap:12px;align-items:flex-start}
+.keyline .ki{font-size:19px;line-height:1.4}
+.keyline .kt{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink)}
+.keyline .kt b{color:var(--gold2)}
+
+/* 互动 */
+.quizZone{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.zoneHead{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--dim);margin-bottom:16px}
+.zoneHead::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 16px 12px;margin-bottom:12px}
+.q h4{font-size:14.5px;font-weight:600;line-height:1.7;margin-bottom:12px}
+.q h4 em{font-style:normal;color:var(--gold);font-family:var(--serif);margin-right:8px}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13.5px;
+  margin-bottom:8px;transition:.18s;line-height:1.5}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+.q .fb{font-size:12.5px;color:var(--dim);min-height:18px;padding-top:2px}
+
+/* 章节导航 */
+.chNav{display:flex;gap:10px;margin-top:26px}
+.navbtn{flex:1;text-align:center;padding:14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel);font-size:14px;letter-spacing:.06em;color:var(--ink);opacity:.9}
+.navbtn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700;border:none;opacity:1}
+
+/* 底部工具条 */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;z-index:55;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:opacity .3s,transform .3s}
+.dock.away{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.dock button{width:44px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:16px;color:var(--ink);opacity:.8}
+.dock button:active{background:var(--panel2);opacity:1}
+.dock button.on{color:var(--gold);opacity:1}
+.dock .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+
+/* ---------- 抽屉 / 设置 ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;
+  background:var(--panel);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  animation:up .3s cubic-bezier(.2,.8,.3,1);border-top:1px solid var(--line)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel .ph h3{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+.tocItem{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.tocItem .n{font-family:var(--serif);font-size:15px;color:var(--dim);width:24px;flex:none}
+.tocItem .tt{flex:1;font-size:14px;line-height:1.5}
+.tocItem .tt small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.tocItem.done .n{color:var(--gold)}
+.done-tag{font-size:10px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:4px;padding:1px 5px;flex:none;letter-spacing:.05em}
+.tocItem .cur{font-size:11px;color:var(--gold)}
+.setRow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);gap:14px}
+.setRow .lb{font-size:13.5px;color:var(--ink)}
+.setRow .lb small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg b{padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--dim);background:var(--panel2)}
+.seg b.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:16px}
+.stepper span{font-size:13px;min-width:34px;text-align:center;color:var(--gold)}
+
+/* ---------- 完成页 ---------- */
+#finish{display:none;padding:76px 22px 40px;max-width:680px;margin:0 auto}
+.finHead{text-align:center;margin-bottom:26px}
+.finHead .em{font-size:40px;line-height:1;margin-bottom:12px}
+.finHead h2{font-family:var(--serif);font-size:26px;letter-spacing:.04em;margin-bottom:8px}
+.finHead p{font-size:12.5px;color:var(--dim);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.cell b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1.2}
+.cell span{font-size:11px;color:var(--dim);letter-spacing:.08em}
+.badgeWall{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 24px}
+.bd{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 4px;text-align:center;opacity:.28;transition:.3s}
+.bd.got{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.bd .e{font-size:23px;line-height:1.3}
+.bd .nm{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.bd.got .nm{color:var(--gold2)}
+.bigBtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cta2{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:15px;
+  font-size:14px;letter-spacing:.1em}
+.hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.9}
+.hint a{color:var(--gold);text-decoration:none}
+
+/* ---------- 金句卡片 ---------- */
+#cardSheet .panel{text-align:center}
+#cardCv{width:100%;max-width:330px;border-radius:14px;box-shadow:var(--shadow);margin:6px auto 16px}
+.cardActs{display:flex;gap:10px}
+.cardActs .ghost{flex:1;padding:13px}
+.cardActs .primary{flex:1.4;padding:13px;font-size:14px}
+
+/* ---------- 60 秒回顾 ---------- */
+#recap{position:fixed;inset:0;z-index:90;background:#05060a;display:none;overflow:hidden}
+#recap.open{display:block}
+.rcSegs{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.rcSegs i{flex:1;height:2.5px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.rcSegs i::after{content:"";display:block;height:100%;width:0;background:#f2d79c;transition:width .2s linear}
+.rcSegs i.f::after{width:100%}
+.rc{position:absolute;inset:0;display:none}
+.rc.on{display:block;animation:rcIn .6s}
+@keyframes rcIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.rc img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.rc .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.42),rgba(0,0,0,.88) 72%)}
+.rc .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:0 30px;gap:14px}
+.rc .no{font-size:11px;letter-spacing:.3em;color:#f2d79c}
+.rc .t{font-family:var(--serif);font-size:26px;line-height:1.5;color:#fff;letter-spacing:.03em;text-wrap:balance}
+.rc .q{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.72);max-width:520px}
+.rcClose{position:absolute;right:14px;top:34px;z-index:4;width:36px;height:36px;border-radius:9px;
+  color:#fff;opacity:.6;font-size:18px}
+.rcFoot{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:3;font-size:11px;color:rgba(255,255,255,.42);letter-spacing:.2em}
+
+/* ---------- 阅读宇宙：积分 / 签到 / 成就 ---------- */
+.meBar{margin-top:16px;padding:11px 14px;border-radius:13px;display:flex;align-items:center;gap:8px;
+  background:rgba(232,195,126,.07);border:1px solid rgba(232,195,126,.24);font-size:12px;color:#c4b58b;cursor:pointer}
+.meBar b{color:var(--gold);font-family:var(--serif);font-size:14px}
+.meBar .sp{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.meBar .dot{width:7px;height:7px;border-radius:50%;background:#e0654f;box-shadow:0 0 0 3px rgba(224,101,79,.16);flex:none}
+.ptsBig{font-family:var(--serif);font-size:36px;color:var(--gold);line-height:1;letter-spacing:.02em}
+.meRow{display:flex;gap:9px;margin:15px 0 12px}
+.meRow .cellM{flex:1;text-align:center;padding:12px 5px;border-radius:11px;background:#161a21;border:1px solid rgba(255,255,255,.07)}
+.meRow .cellM b{display:block;font-family:var(--serif);font-size:19px;color:#f0e9db;margin-bottom:3px}
+.meRow .cellM span{font-size:10px;color:var(--dim);letter-spacing:.05em}
+.achWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.ach{padding:12px 7px;border-radius:11px;text-align:center;background:#14181f;border:1px solid rgba(255,255,255,.06);opacity:.4}
+.ach.got{opacity:1;border-color:rgba(232,195,126,.45);background:rgba(232,195,126,.08)}
+.ach .e{font-size:19px;line-height:1}
+.ach .n{font-size:10.5px;color:#c5ccd6;margin-top:5px}
+.ach .t{font-size:9px;color:var(--dim);margin-top:2px}
+.checkBtn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(100deg,#e8c37e,#f2d79c);
+  color:#1a1508;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.checkBtn.dis{background:rgba(255,255,255,.08);color:#8a93a1;font-weight:500}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);z-index:120;padding:11px 18px;
+  border-radius:999px;background:rgba(20,23,29,.94);border:1px solid rgba(232,195,126,.5);color:#f2d79c;
+  font-size:12.5px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.28s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="progline"><i id="progFill"></i></div>
+<header class="bar" id="bar">
+  <button class="ic" id="btnBack">←</button>
+  <div class="bt" id="barTitle">封面</div>
+  <button class="ic" id="btnToc">☰</button>
+</header>
+
+<section id="cover">
+  <div class="cvTop"><img id="cvImg" alt=""><div class="scrim"></div></div>
+  <div class="cvPanel">
+    <div class="kicker">熙祺智书 · 多媒体精读</div>
+    <h1 id="cvTitle"></h1>
+    <p class="cvAuthor" id="cvAuthor"></p>
+    <div class="chips" id="cvTags"></div>
+    <div class="stats" id="cvStats"></div>
+    <p class="intro" id="cvIntro"></p>
+    <div class="cta">
+      <button class="primary" id="btnStart">开始阅读</button>
+      <button class="ghost" id="btnListen">听书</button>
+    </div>
+    <div class="resume" id="cvResume"></div>
+    <div class="meBar" id="meBar"></div>
+  </div>
+</section>
+
+<section id="reader"><div id="stage"></div></section>
+
+<section id="finish">
+  <div class="finHead">
+    <div class="em" id="finEm">🏅</div>
+    <h2 id="finTitle">读完了</h2>
+    <p id="finSub"></p>
+  </div>
+  <div class="grid" id="finGrid"></div>
+  <div class="zoneHead">成就徽章</div>
+  <div class="badgeWall" id="badgeWall"></div>
+  <div class="bigBtns">
+    <button class="primary" id="btnCard">生成我的金句卡片</button>
+    <button class="cta2" id="btnRecap">60 秒回顾 · 重温全书</button>
+    <button class="cta2" id="btnAgain">从第一章重读</button>
+  </div>
+  <p class="hint">本书来自「熙祺智书」多媒体书库<br><a href="../books.html" target="_blank" rel="noopener">← 回书库，挑下一本</a><br><a id="platLink" href="#" target="_blank" rel="noopener">更多精读 · 音频 · 互动测验 →</a></p>
+</section>
+
+<div class="dock" id="dock">
+  <button id="dkPrev" title="上一章">‹</button>
+  <div class="sep"></div>
+  <button id="dkTts" title="朗读本章">🔊</button>
+  <button id="dkMark" title="划线">✎</button>
+  <button id="dkCard2" title="金句卡片">❖</button>
+  <button id="dkSet" title="设置">Aa</button>
+  <div class="sep"></div>
+  <button id="dkNext" title="下一章">›</button>
+</div>
+
+<div class="sheet" id="tocSheet">
+  <div class="mask" data-close="tocSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>目录</h3><button class="ic" data-close="tocSheet">✕</button></div>
+    <div id="tocList"></div>
+  </div>
+</div>
+
+<div class="sheet" id="setSheet">
+  <div class="mask" data-close="setSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>阅读设置</h3><button class="ic" data-close="setSheet">✕</button></div>
+    <div class="setRow">
+      <div class="lb">字号<small>正文缩放</small></div>
+      <div class="stepper"><button id="fsMinus">A−</button><span id="fsVal">18</span><button id="fsPlus">A+</button></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">主题<small>夜读 / 纸感 / 护眼</small></div>
+      <div class="seg" id="themeSeg">
+        <b data-th="ink">墨黑</b><b data-th="paper">纸感</b><b data-th="green">护眼</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">朗读语速<small>跟读 / 听书</small></div>
+      <div class="seg" id="rateSeg">
+        <b data-rt="0.85">慢</b><b data-rt="1">常速</b><b data-rt="1.2">快</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">连续听书<small>一章读完自动接下一章</small></div>
+      <div class="seg" id="autoSeg"><b data-auto="0">关</b><b data-auto="1">开</b></div>
+    </div>
+    <div class="setRow" id="bgmRow">
+      <div class="lb">背景音乐<small>低音量环境音，随书播放</small></div>
+      <div class="seg" id="bgmSeg"><b data-bgm="0">关</b><b data-bgm="1">开</b></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">本章标注<small>点句子即可划线收藏</small></div>
+      <div class="stepper"><span id="markCount">0 条</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="meSheet">
+  <div class="mask" data-close="meSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>我的阅读宇宙</h3><button class="ic" data-close="meSheet">✕</button></div>
+    <div style="text-align:center;margin:8px 0 0">
+      <div class="ptsBig" id="mePts">0</div>
+      <div style="font-size:10.5px;color:var(--dim);letter-spacing:.2em;margin-top:7px">累计积分</div>
+    </div>
+    <div class="meRow" id="meRow"></div>
+    <button class="checkBtn" id="btnCheck">今日签到 +5</button>
+    <div class="zoneHead" style="margin-top:20px">成就墙 · <span id="achCnt" style="color:var(--gold)">0</span></div>
+    <div class="achWrap" id="achWrap"></div>
+    <p class="hint" style="margin-top:16px;text-align:left">积分规则：读一章 +10 · 速测全对 +15 · 划线 +2 · 读完一本 +50 · 每日签到 +5（连读 7 天 +20）</p>
+  </div>
+</div>
+
+<div class="sheet" id="cardSheet">
+  <div class="mask" data-close="cardSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>金句卡片</h3><button class="ic" data-close="cardSheet">✕</button></div>
+    <canvas id="cardCv" width="1080" height="1440"></canvas>
+    <div class="cardActs">
+      <button class="ghost" id="btnSwapQuote">换一句</button>
+      <button class="primary" id="btnDownload">保存图片</button>
+    </div>
+  </div>
+</div>
+
+<div id="recap">
+  <div class="rcSegs" id="rcSegs"></div>
+  <button class="rcClose" id="rcClose">✕</button>
+  <div class="rcFoot">熙祺智书 · 60 秒回顾</div>
+</div>
+<div id="toast"></div>
+
+<script id="bookData" type="application/json">{"slug": "thinking-fast-slow", "title": "思考，快与慢", "author": "丹尼尔·卡尼曼 · 诺贝尔经济学奖得主 · 行为经济学奠基之作（2011）", "tags": ["系统1与系统2", "认知放松", "锚定", "前景理论", "峰终定律"], "intro": "这本书出版于 2011 年，是卡尼曼把四十年实验研究写成的一本“人类判断错在哪里”的总账。它不教你变聪明，它教你在哪些场合别相信自己的直觉——以及为什么那些错误不是偶然，而是大脑的设计。", "cover": "art_cover.jpg", "chapters": [{"n": 1, "t": "两套系统", "h": "快的那个人一直在替你做主", "ico": "⚡", "img": "art_system.jpg", "mini": "关键：系统2 不是理性总管，是个懒惰的编辑。", "game": 0, "paras": [[{"t": "卡尼曼开篇给了一个自测：看到“2+2”，答案自己冒出来；看到“17×24”，你得停下来，瞳孔放大、肌肉紧绷，一步步算。两种体验的差别，就是两套系统的分界线。", "q": false}], [{"t": "系统1 的特征是自动、快速、并行、联想、带情绪，几乎不耗能。它认脸、听语气、判断一句话顺不顺、把“香蕉”和“呕吐”迅速连起来——这些都不需要你批准。", "q": false}], [{"t": "系统2 的特征是缓慢、串行、需要注意力，能处理抽象规则和统计。它负责心算、核对合同、在两个方案之间权衡，也负责在你要骂人时踩一脚刹车。", "q": false}], [{"t": "书里最重要的一个判断是：系统2 并不是“理性的总管”，而是“懒惰的编辑”。它大部分时间处于低耗模式，只在遇到意外、矛盾或代价很高时才被叫醒。", "q": false}], [{"t": "于是顺序经常是颠倒的：系统1 先给出直觉结论，系统2 事后去找支持这个结论的证据。卡尼曼把这叫“直觉的自信”——自信程度反映的是叙事的连贯，而不是证据的质量。", "q": false}], [{"t": "注意力是稀缺资源，这一点书里有硬证据。做三位数乘法时，人听不见旁边的话，也看不见突然出现的东西；瞳孔直径会随心理负荷同步放大。所以“一边开车一边想工作”不是分心，是在抢同一份资源。", "q": false}], [{"t": "自我损耗：连续做需要自控的事之后，后面的判断会变差——更容易选默认项、更容易吃甜食、更容易说“随便”。书中把它当成真实现象（需要说明的是，这一效应在 2010 年代后的重复实验中争议很大，学界至今没有定论）。", "q": false}], [{"t": "你以为自己在思考，多数时候只是在认出来。", "q": true}], [{"t": "两个系统不是两个人格，而是两种处理模式。同一个人在不同状态下切换：疲劳、嘈杂、赶时间时，系统2 直接退出，剩下的全是系统1。", "q": false}], [{"t": "书里用“心算 17×24”拆出系统2 的三项开销：设定目标、维持中间结果、监控自己有没有算错。三样都吃注意力，所以系统2 极易被一句插话打断。", "q": false}], [{"t": "系统1 也不是坏东西。棋手看一眼棋盘、医生扫一眼片子、老会计瞄一眼报表就知道哪里不对，靠的正是系统1 训练出来的模式识别。问题只在于：它不知道自己的边界。", "q": false}], [{"t": "卡尼曼把这类错误类比成视错觉：两条等长的线，你量过、知道它们一样长，看上去还是不一样。系统1 的偏差同样无法靠“知道”消除，只能靠流程绕开。", "q": false}], [{"t": "还有个偏好常被忽略：人偏爱“认知轻松”的结论。简单、肯定、不带条件的说法自动获得信任票；复杂、带数字、需要前提的说法天然吃亏，哪怕它更准。", "q": false}], [{"t": "所以实用推论是：别指望把自己训练得更理性，去改造环境——移走干扰、减少选项、把大决定拆成几次小的。系统2 的保护，靠的是结构不是意志。", "q": false}], [{"t": "可操作的部分很具体：把高代价决策放到精力好、时间宽、不被打断的时段；把重复出现的判断做成清单，别每次都现场动脑。省下来的注意力，留给真正需要系统2 的地方。", "q": false}]], "gameIndex": 0}, {"n": 2, "t": "顺口的错觉", "h": "重复三遍就成真", "ico": "🔁", "img": "art_conf.jpg", "mini": "关键：流畅感被大脑当成了可信度，这就是真值错觉。", "game": 1, "paras": [[{"t": "试着读两句：一句“小明很聪明”，一句“小明聪敏”。第二句你会觉得别扭。不是意思问题，是流畅度问题——大脑对“读得顺”和“想得通”用的是同一套信号。", "q": false}], [{"t": "认知放松的触发条件有清单：重复、字迹清晰、语言押韵、字体易读、心情好、先看到熟悉的词。放松时人感觉良好、相信眼前的东西、倾向于同意；紧张时人警惕、怀疑、更努力。", "q": false}], [{"t": "这里有个反直觉的发现：努力本身会提高信任。同一段论证，用难读的字体重排，读者反而更愿意相信自己的判断——因为他真的动过脑。", "q": false}], [{"t": "真值错觉（illusion of truth）：同一句假话重复三次，可信度会上升。因为“熟悉”被误当成“真实”。广告、谣言、口号、会议纪要里反复出现的那句话，都靠这个机制生效。", "q": false}], [{"t": "曝光效应是它的温和版本：见过一次的东西，第二次更容易被喜欢，即使你完全不记得见过。这就是为什么“混个脸熟”在选举、面试、销售里真的有用。", "q": false}], [{"t": "书里还介绍了启动效应：先看“老年”相关词的人，走出实验室的脚步会变慢；先看到“钱”的概念，人会变得更独立、更少求助。卡尼曼当年把它当作系统1 自动联想的证据。", "q": false}], [{"t": "这里必须加一条注脚，也是对原书的尊重：2012 年之后，这类启动效应的重复实验大面积失败，卡尼曼本人也公开表示过对这部分研究可信度的怀疑。读这本书要带走的是“流畅影响判断”这个稳健结论，而不是记住每一个漂亮实验。", "q": false}], [{"t": "顺口不等于正确，可大脑把顺口当成了正确。", "q": true}], [{"t": "认知放松还有身体版本：光线、噪音、气味、椅子的舒适度，都会轻微改变判断。这不是玄学，是系统1 一直在读环境信号，然后据此决定“要不要警惕”。", "q": false}], [{"t": "书里引用的字体实验很说明问题：同一段材料用清晰字体或浅灰模糊字体呈现，读模糊版的人读得更慢，但记得更多，评价也更谨慎。难读，反而让人动脑。", "q": false}], [{"t": "真值错觉有边界：明显荒谬的句子重复再多也不会变可信，它主要作用于“说不准真假”的那些话——而日常信息十有八九属于这一类。", "q": false}], [{"t": "这解释了商业沟通的一条暗规则：短句、押韵、反复出现，比论证更容易赢。因为受众不是在评估内容，是在评估“这句话顺不顺、熟不熟”。", "q": false}], [{"t": "反过来，专业沟通应该故意制造一点认知紧张：合同、风险提示、医学告知，写得“不那么顺”，才能把人从系统1 拽进系统2。", "q": false}], [{"t": "给自己留一句检查：我信它，是因为它反复出现，还是因为我核对过来源？这一问能挡掉大部分顺口谎言。", "q": false}], [{"t": "应用很简单：判断一份重要材料时，先把它换成难看的排版、别扭的措辞再读一遍。如果你那时不同意了，说明你原本信的是流畅，不是内容。", "q": false}]], "gameIndex": 1}, {"n": 3, "t": "第一个数字", "h": "锚定与可得性", "ico": "⚓", "img": "art_anchor.jpg", "mini": "关键：锚不需要合理，只需要先出现。", "game": 2, "paras": [[{"t": "书里那个著名实验：让人先转一个轮盘，停在随机数字上（10 或 65），再问“非洲国家占联合国成员国的比例是多少”。看到 10 的人平均估 25%，看到 65 的人平均估 45%。数字是随机的，判断却被它拖走。", "q": false}], [{"t": "锚定有两套机制。一是启动：那个数字先让相关记忆浮上来；二是调整不足：人从锚出发向上或向下调整，往往走不到该到的位置，就停了。", "q": false}], [{"t": "生活里的锚到处都是：房产挂牌价、薪资谈判的第一个数字、菜单最后那道贵菜、电商的划线原价、捐赠页面上“建议捐 200 元”。它们不提供信息，它们提供起点。", "q": false}], [{"t": "专业领域也躲不开。评估师看过卖方报价后，估价会明显靠近它；书里还引用过法官实验，看到的保释金数字会影响刑期判断。经验不免疫，专业也不免疫。", "q": false}], [{"t": "可得性是另一种偷懒：容易想起来的事，被当成经常发生的事。飞机失事上头条、恐袭被反复报道，人就高估这些概率，同时低估日常风险——而日常风险才是真正杀人的那部分。", "q": false}], [{"t": "情感启发式更省事：你喜欢一件事，就觉得它风险低、收益高；讨厌它，结论立刻反过来。判断被情绪一键替代，人还以为自己在分析。", "q": false}], [{"t": "锚不需要合理，只需要先出现。", "q": true}], [{"t": "反制要落在流程上，不是意志上：先自己独立估值再看对方报价；谈判前写下自己的区间而不是一个点；把“我觉得概率多大”换成“过去三年真实发生了几次”。", "q": false}], [{"t": "锚定的强度与锚是否合理无关。书里甚至用社会安全号码后两位去锚定家具价格，结果依然有效——荒唐的数字照样能拖走判断。", "q": false}], [{"t": "调整不足还有个原因：人一旦找到一个“看起来合理”的位置就停。从 65 往下调，调到“50 差不多”就不动了，而真实值可能在 25。", "q": false}], [{"t": "可得性偏差在组织里会被放大：会上第一个发言的人定义了讨论框架，后面所有人都在他的锚附近调整，最后形成的“共识”其实是第一个人的数字。", "q": false}], [{"t": "它也解释了为什么风控总在事后变强：灾难被记住，于是对已发生的风险过度反应，对没发生的风险视而不见。风险管理变成风险管理过的那几种。", "q": false}], [{"t": "情感启发式有个学名叫“风险与收益同向”：你喜欢一个项目，就自动认为它风险低、收益高；讨厌它，结论立刻反过来。而现实中收益通常要靠承担风险换来。", "q": false}], [{"t": "可以练一个动作：重大判断之前，先写下“我的初始数字是多少、依据是什么”，再去看别人的报价。写下来，是为了让锚进不来。", "q": false}], [{"t": "一个重要提醒：知道锚定存在，并不能让你免疫。书里明确写过，即使告知受试者实验目的，锚定依然生效。唯一可靠的办法是隔离顺序——先判断，后接触。", "q": false}]], "gameIndex": 2}, {"n": 4, "t": "像不像与有多少", "h": "代表性、合取谬误与小数定律", "ico": "🎲", "img": "art_avail.jpg", "mini": "关键：故事越具体，概率越低。", "game": 3, "paras": [[{"t": "系统1 判断“这属于哪一类”时，用的是相似性：这人像不像图书管理员？而不去算概率。结果是一个安静、戴眼镜、爱读书的描述，就让人忽视基础比率——图书管理员在人口里只占极小一部分。", "q": false}], [{"t": "琳达问题是这一族错误的标本。给她一段“关心社会议题、参加过游行”的描述，多数人认为“琳达是银行出纳并且积极参与女权运动”比“琳达是银行出纳”更可能。多一个条件，概率只会更低，可听起来更连贯。", "q": false}], [{"t": "这叫合取谬误：细节让故事更像真的，同时让概率更低。它广泛存在于医疗诊断、投资叙事、招聘判断里——越是“说得很具体”的案子，越容易被放过核查。", "q": false}], [{"t": "小数定律：人把随机波动当成信号。抛六次硬币，“正反正反正反”和“正正正反反反”概率完全相同，可后者看起来“不像随机”。人对随机性的直觉，本来就是错的。", "q": false}], [{"t": "书里那个著名的县级数据：美国肾癌发病率最低的县，几乎都是人口稀少的乡村县；发病率最高的县，也几乎都是人口稀少的乡村县。不是乡村更健康或更致病，是小样本波动大。", "q": false}], [{"t": "均值回归则是它的另一面：极端表现之后，下一次大概率靠近平均。飞行教练坚信“批评有用、表扬没用”，其实是因为：表现特别好之后被表扬，下一次自然回落；表现特别差之后被批评，下一次自然回升。", "q": false}], [{"t": "所以“我骂完他就进步了”往往只是回归，不是因果。商业、教育、医疗里大量“有效干预”，都是回归错觉——这也是很多管理经验无法复现的原因。", "q": false}], [{"t": "故事越具体越可信，概率却越低。", "q": true}], [{"t": "代表性启发在招聘里最贵：四十分钟面试形成的“像不像我们的人”的印象，往往压倒简历里的硬指标，而后者才是与绩效相关的部分。", "q": false}], [{"t": "基础比率被忽视的经典例子是医学检测：某病在人群里千分之一，检测准确率 95%，查出阳性也不代表大概率患病——因为健康人基数太大，假阳性会比真阳性多。", "q": false}], [{"t": "小数定律的组织版本很常见：一个季度业绩好就推广“最佳实践”，一个季度差就换负责人，都是在给随机波动编故事，还编得很有管理感。", "q": false}], [{"t": "均值回归难被接受，因为它同时否定两件事：努力立刻有回报，以及成功全靠能力。承认回归，等于承认一部分结果不由自己决定。", "q": false}], [{"t": "但回归预测不是宿命论。它只说极端之后更可能靠近平均，所以别在峰值加注，也别在谷底放弃——这两条在投资和育儿上都成立。", "q": false}], [{"t": "实操：给每个异常指标记两个数——当期值、三年均值。差值就是“这次有多少可能是波动”。先算这个，再谈原因。", "q": false}], [{"t": "对策三步：先算基础比率再看个案特征；看到极端结果先问“这会不会只是波动”；预测时假设回归，而不是继续外推。三步都很扫兴，但比讲故事准。", "q": false}]], "gameIndex": 3}, {"n": 5, "t": "怕亏的人", "h": "前景理论与损失厌恶", "ico": "📉", "img": "art_loss.jpg", "mini": "关键：人按“相对参照点的变化”做选择，不按最终财富。", "game": 4, "paras": [[{"t": "两百多年来，经济学假设人按最终财富的绝对值做选择。卡尼曼与特沃斯基的发现是：人按“相对于某个参照点的变化”做选择。参照点一变，同一笔钱就从收益变成损失。", "q": false}], [{"t": "从 100 万变成 90 万，和从 80 万变成 90 万，账户余额一样，感受完全相反。前者是“亏了十万”，后者是“赚了十万”。人的情绪跟着参照点走，不跟着余额走。", "q": false}], [{"t": "损失厌恶：等额损失带来的痛，大约是等额收益带来快乐的两倍左右。书里给的经验值在 1.5 到 2.5 之间浮动，具体倍数随情境变化，但方向稳定。", "q": false}], [{"t": "价值函数是 S 形的：收益那一侧越来越平（越赚越不敏感），损失那一侧越来越陡（越亏越难受），原点处有个折点。这条曲线就是“人为什么宁可赌一把也不肯认赔”的图形解释。", "q": false}], [{"t": "概率权重是前景理论的另一半：人高估极小概率，低估中高概率。于是保险好卖（怕那小概率的灾难），彩票也好卖（赌那小概率的大奖），而“大概率小赚”的稳健方案反而没人要。", "q": false}], [{"t": "禀赋效应：卡尼曼、克内奇、塞勒做过杯子实验——先发到杯子的人，开价明显高于没拿到杯子的人。一旦拥有，参照点就变成“我的”，卖出就成了损失。", "q": false}], [{"t": "处置效应是它在股市里的样子：人更愿意卖掉赚钱的股票，拖着亏钱的股票。不是因为他判断后者会涨，而是因为卖出亏损等于承认自己错了。", "q": false}], [{"t": "人不是怕亏钱，是怕承认自己亏了。", "q": true}], [{"t": "参照点可以被人为设置：打折前的原价、入职时的起薪、结婚时的生活标准，都会成为此后所有感受的基准，而且很难下调。", "q": false}], [{"t": "损失厌恶解释了组织里一个怪现象：同样的金额，降薪的痛远大于涨薪的快，所以公司宁愿冻结工资、发一次性奖金，也不愿动基本工资。", "q": false}], [{"t": "概率权重还能解释“怕坐飞机不怕开车”：小概率灾难被放大，中概率的日常风险被低估。恐惧的分配，和真实死亡率几乎无关。", "q": false}], [{"t": "书里另一个相关发现是后悔厌恶：人宁可不做，也不愿做了之后后悔。所以“错过”的痛常常小于“做错”的痛，人因此长期偏向不行动。", "q": false}], [{"t": "处置效应之外还有平均成本谬误：不断补仓摊薄成本，看起来在降低风险，其实是在给一个已被证伪的判断加注。成本是历史，市场只认未来。", "q": false}], [{"t": "落地靠两条：把“我亏了多少”换成“从今天起我还会买它吗”；把成本价从交易界面上遮掉。你看不见它，才不会为它做决定。", "q": false}], [{"t": "落地要靠规则而不是感觉：提前写下“跌破什么逻辑就退出”，把判断前置到冷静的时候；把持仓成本从屏幕上删掉，因为市场不知道你的成本。", "q": false}]], "gameIndex": 4}, {"n": 6, "t": "换个说法", "h": "框架效应、心理账户与默认选项", "ico": "🖼", "img": "art_frame.jpg", "mini": "关键：没有中立的呈现方式，措辞本身就是决策。", "game": 5, "paras": [[{"t": "亚洲疾病实验：方案 A 说“能救 200 人”，方案 B 说“400 人会死”。同一结果，前者被多数人选；把措辞换成死亡框架，多数人立刻改选。医生群体也一样，专业训练没能免疫。", "q": false}], [{"t": "框架不只改措辞，它改的是参照点和情绪。同一笔支出叫“投资”还是“浪费”，手感截然不同；同一笔收入叫“奖金”还是“工资”，花法完全不同。", "q": false}], [{"t": "心理账户：钱被分袋管理。同样一百块，来自工资要省着花，来自红包可以马上喝一杯。商家很懂这件事——满减、礼品卡、积分，本质都是替你开一个新账户。", "q": false}], [{"t": "默认选项的威力更大。器官捐献“默认加入”和“默认退出”的国家，登记率能差出几十个百分点，而这与国民是否更善良无关。书里把默认归入框架家族：不动，也是一种被设计出来的选择。", "q": false}], [{"t": "沉没成本是框架的时间版本：票买了不好看也不走；项目明显不行还继续投，因为“已经投了这么多”。这不是算错，是不肯承认过去的自己错了。", "q": false}], [{"t": "换个问法，人会做出另一个决定。", "q": true}], [{"t": "自检方法：把金额、得失、时间窗口各换一种说法，再问自己一遍。如果答案变了，说明刚才不是你在判断，是框架在判断。", "q": false}], [{"t": "组织层面，默认值是最便宜的政策工具：自动加入养老计划、自动续保、默认电子发票、默认双面打印——不改动机，只改不动时的结果。", "q": false}], [{"t": "框架的日常版到处都是：同一件家务说“帮我”还是“我们一起”，接受度差很多；同一笔钱叫“收费”还是“押金”，抵触程度完全不同。", "q": false}], [{"t": "心理账户的商家版最熟练：399 拆成“每天一块一”，年费拆成“每月一杯咖啡”，大额一次性支出被切成小额日常支出，痛感立刻下降。", "q": false}], [{"t": "沉没成本的解药是归零提问：如果今天从零开始，我还会投入这笔钱、这段时间吗？答案是不会，就该停，而不是再投一点证明自己没错。", "q": false}], [{"t": "默认选项之所以强，是因为它把“做决定”变成“不做决定”，而人天生倾向不动。不动不是中立，不动是被设计出来的结果。", "q": false}], [{"t": "书里还谈过选择本身有成本：选项越多，人越容易不选、选了也更不满意。所以“给你全部自由”有时是一种负担转移。", "q": false}], [{"t": "组织设计可以直接用：想让人做的事设成默认（自动加入、自动续费提醒前先给方案），不想让人做的事设成需要主动申请（退订要打电话）。", "q": false}], [{"t": "记住一句冷话：框架没有中立版本。你选择怎么呈现，就已经在选择别人怎么决定。", "q": false}]], "gameIndex": 5}, {"n": 7, "t": "早就知道", "h": "过度自信、后见之明与规划谬误", "ico": "🎯", "img": "art_checklist.jpg", "mini": "关键：复盘时最危险的一句话是“我早就知道”。", "game": 6, "paras": [[{"t": "校准实验很打脸：让人给自己算出的数字配一个“90% 置信区间”，实际情况经常落在区间之外——不是偶尔，是经常。人对自己的无知，缺少一个准确的刻度。", "q": false}], [{"t": "后见之明：结果一出来，大脑就重写记忆，把“没想到”改成“早有预感”。于是复盘常常变成自我表扬，专家也显得永远正确——因为他们只记得自己说对的那部分。", "q": false}], [{"t": "叙事谬误与光环效应联手：公司业绩好，就说 CEO 有远见；业绩差，就说他傲慢。同一个特质，随结果改名。传记和商业案例大多是这样倒着写出来的。", "q": false}], [{"t": "规划谬误有硬例子：悉尼歌剧院最初预算 700 万澳元，最后花到一亿多，工期拖了近十年。家庭装修、写书、创业、系统上线，全都同构——估算时参照的都是“一切顺利”的那条路径。", "q": false}], [{"t": "专家预测呢？泰特洛克的研究显示：上电视的“刺猬型”专家（有一套大理论，讲话斩钉截铁）比“狐狸型”专家（接受复杂与不确定，说话带条件）更受欢迎，但长期准确率更低。媒体奖励自信，不奖励准确。", "q": false}], [{"t": "解法叫外部视角，也叫参考类别预测：不问“我需要多久”，改问“同类项目平均多久、平均超支多少”，然后按那个数字准备。", "q": false}], [{"t": "复盘时最危险的一句话，是“我早就知道”。", "q": true}], [{"t": "三个动作可以马上用：把估算乘以 1.5 当基线；给每个重要预测写下“如果我错了，会先出现什么信号”；复盘时先写“当时我不知道什么”，再写“我做了什么”。", "q": false}], [{"t": "过度自信其实有三种：高估自己的表现、高估自己相对他人的排名、高估自己预测的精确度。第三种最贵，因为前两种只影响面子，第三种影响资源配置。", "q": false}], [{"t": "书里的“专家幻觉”很直白：名气和自信越强的人越容易被请去预测，而他们的预测记录被遗忘得比谁都快。观众记住的是语气，不是命中率。", "q": false}], [{"t": "规划谬误的机制是内部视角：只盯着这次的特殊情况，不看同类项目的历史分布。所有超支的项目，当初都觉得“这次不一样”。", "q": false}], [{"t": "后见之明还有社会成本：它让失败者被过度追责、让成功者被过度神化，也让后来的人学不到真教训——因为一切都被解释成“本来就该如此”。", "q": false}], [{"t": "提高校准有个笨办法：预测时给概率而不是给结论（说“六成会”，不说“肯定会”），然后记账。半年后回看，你会知道自己偏乐观还是偏悲观。", "q": false}], [{"t": "再加一个仪式：项目启动时写“死亡预演”——假设一年后彻底失败，最可能的三个原因是什么。写下来的那三条，通常就是后来真正出问题的地方。", "q": false}], [{"t": "承认不确定不是软弱，是让判断可以被修正。反过来，永远自信的人，也永远学不到东西。", "q": false}]], "gameIndex": 6}, {"n": 8, "t": "两个自我", "h": "峰终定律与记忆的剪辑权", "ico": "🕯", "img": "art_cover.jpg", "mini": "关键：体验自我活在当下，记忆自我事后剪辑，而后者握着选择权。", "game": 7, "paras": [[{"t": "冷手实验：一组把手放进冰水 60 秒；另一组 90 秒，但最后 30 秒水温略微升高。事后让人再选一次，多数人选 90 秒那次——更长、更痛，但结尾更舒服。", "q": false}], [{"t": "结肠镜实验更狠：缩短检查时长并不改善事后评价，改善“最后几分钟”的体验才改善。人评价一段痛苦，靠的不是总时长，是峰值和结尾。这就是峰终定律。", "q": false}], [{"t": "随之而来的是时长忽视：一段经历持续多久，对回忆的评价影响很小。一场三小时的会议和一场一小时的会议，如果峰值和结尾一样，你对它们的评价几乎一样。", "q": false}], [{"t": "于是有两个自我。体验自我活在当下，一秒一秒地过；记忆自我事后剪辑、打分、讲故事，并且支配我们的选择——我们其实是在为“未来的回忆”做决定。", "q": false}], [{"t": "冲突因此常见：为了一个漂亮结尾，人愿意多受罪（旅行最后一天安排最好的餐厅）；也会因为结尾糟糕，把整段本来不错的经历判成失败。", "q": false}], [{"t": "幸福怎么测？卡尼曼更相信日重现法（DRM）：不问“你幸福吗”，而问“昨天你做了什么、每一段感受如何”。整体评价容易被叙事污染，逐段体验更接近真实。", "q": false}], [{"t": "决定你人生感受的，不是总时长，而是你记住的那几个瞬间。", "q": true}], [{"t": "卡尼曼的立场很清楚：两个自我都真实。但当决策涉及“真实体验”时，别让记忆自我垄断投票权——政策评估、医疗方案、工作安排，都该问一句“当事人当下过得怎么样”。", "q": false}], [{"t": "峰终定律在商业里被用得很熟：排队时给个进度提示、医院流程里安排好最后一句话、客服挂电话前那句让人舒服的收尾，都是在管理“最后印象”。", "q": false}], [{"t": "时长忽视的极端版本有点刺人：一段二十年的婚姻和一段二十天的恋情，如果只按峰值和结尾打分，权重可能相差无几。回忆就是这么工作的，虽然它不符合我们的整体判断。", "q": false}], [{"t": "体验自我难测，因为它不发言。卡尼曼建议用“当下感受抽样”而不是事后回忆：随机提醒自己记一笔“此刻几分”，积累出来的才是真实分布。", "q": false}], [{"t": "两个自我也解释了为什么人愿意重复痛苦的旅行：记忆里只剩几张好看的照片和一个漂亮结尾，中间那些疲惫、争吵、晒伤，被剪辑掉了。", "q": false}], [{"t": "政策含义很具体：评价一项公共服务，别只问“总体满意吗”，要问“过程中哪一段最难受”。改善那一段，比拉长整体时长有效得多。", "q": false}], [{"t": "落到个人就是两件事分开做：让每天过得好（照顾高频体验），和让回忆好看（设计几个高峰与好结尾）。别用后者替代前者，那是拿故事换生活。", "q": false}], [{"t": "落到个人：日常那些高频低强度的时段要照顾好（它们构成大部分体验），同时有意识地设计几个高峰和一个好结尾。这两件事不冲突，只是多数人只顾后者。", "q": false}]], "gameIndex": 7}], "games": [{"ico": "⚡", "t": "两套系统", "d": "第 1 章 · 谁在做主", "qs": [{"q": "系统1 的特征不包括？", "opts": ["自动", "快速", "几乎不耗能", "需要长时间专注"], "a": 3}, {"q": "卡尼曼对系统2 的定位是？", "opts": ["理性总管", "懒惰的编辑", "情绪中心", "记忆仓库"], "a": 1}, {"q": "“直觉的自信”反映的是？", "opts": ["证据质量", "叙事的连贯程度", "计算准确度", "经验多少"], "a": 1}, {"q": "做三位数乘法时听不见旁边的话，说明？", "opts": ["注意力是有限资源", "听力下降", "系统1 关闭", "人多嘈杂"], "a": 0}, {"q": "作者建议把高代价决策安排在？", "opts": ["疲惫时快速决定", "精力好、不被打断时", "情绪激动时", "别人催得急时"], "a": 1}]}, {"ico": "🔁", "t": "认知放松", "d": "第 2 章 · 顺口的错觉", "qs": [{"q": "认知放松的触发条件不包括？", "opts": ["重复", "字迹清晰", "押韵", "逻辑跳跃"], "a": 3}, {"q": "真值错觉指？", "opts": ["假话重复多次后更可信", "真话总被怀疑", "记忆会美化", "人爱听好话"], "a": 0}, {"q": "曝光效应说明？", "opts": ["见过一次的东西更容易被喜欢", "熟悉让人厌烦", "第一次印象最重要", "广告无效"], "a": 0}, {"q": "书中对启动效应的注脚是？", "opts": ["完全可靠", "后来重复实验大面积失败，需谨慎", "已被彻底否定", "只对老年人有效"], "a": 1}, {"q": "检验自己是否被“流畅”骗到的方法是？", "opts": ["多读几遍", "换成难看排版再读一遍", "问别人", "记住结论"], "a": 1}]}, {"ico": "⚓", "t": "锚定与可得性", "d": "第 3 章 · 第一个数字", "qs": [{"q": "轮盘实验中，随机数字影响的是？", "opts": ["记忆", "对非洲国家比例的估值", "计算速度", "情绪"], "a": 1}, {"q": "锚定的两套机制是？", "opts": ["启动与调整不足", "记忆与遗忘", "奖励与惩罚", "模仿与创新"], "a": 0}, {"q": "可得性启发让人？", "opts": ["高估容易想起的事的概率", "低估常见风险", "只信数据", "忽略情绪"], "a": 0}, {"q": "知道锚定存在后，人能免疫吗？", "opts": ["可以", "不能，需要流程隔离", "专家可以", "多练可以"], "a": 1}, {"q": "作者建议的替代问法是？", "opts": ["我感觉概率多大", "过去三年发生了几次", "别人怎么看", "最坏能多坏"], "a": 1}]}, {"ico": "🎲", "t": "代表性启发", "d": "第 4 章 · 像不像与有多少", "qs": [{"q": "琳达问题展示了？", "opts": ["合取谬误", "锚定效应", "损失厌恶", "曝光效应"], "a": 0}, {"q": "合取谬误的机制是？", "opts": ["细节越多越像真的，概率却更低", "样本越大越准", "人偏爱简单故事", "记忆会失真"], "a": 0}, {"q": "肾癌发病率最高与最低的县共同点是？", "opts": ["都在城市", "都是人口稀少的乡村县", "都沿海", "都贫穷"], "a": 1}, {"q": "飞行教练误以为批评有效，其实是？", "opts": ["批评真有效", "均值回归", "学员怕他", "样本太大"], "a": 1}, {"q": "作者建议先算什么？", "opts": ["基础比率", "个案细节", "情绪强度", "别人评价"], "a": 0}]}, {"ico": "📉", "t": "前景理论", "d": "第 5 章 · 怕亏的人", "qs": [{"q": "前景理论认为人按什么做选择？", "opts": ["最终财富绝对值", "相对参照点的变化", "平均收益", "他人建议"], "a": 1}, {"q": "损失厌恶的经验倍数是？", "opts": ["约 0.2 倍", "约 2 倍", "约 10 倍", "无差别"], "a": 1}, {"q": "价值函数在损失一侧？", "opts": ["更平缓", "更陡", "对称", "先陡后平"], "a": 1}, {"q": "概率权重让人高估？", "opts": ["极小概率", "中高概率", "确定性", "平均值"], "a": 0}, {"q": "处置效应指投资者？", "opts": ["愿卖盈利、拖着亏损", "只买不卖", "追涨杀跌", "分散投资"], "a": 0}]}, {"ico": "🖼", "t": "框架与默认", "d": "第 6 章 · 换个说法", "qs": [{"q": "亚洲疾病实验说明？", "opts": ["措辞能改变选择", "医生更理性", "数字最重要", "人只看结果"], "a": 0}, {"q": "心理账户的例子是？", "opts": ["工资省着花、红包立刻花", "所有钱一起算", "只买便宜货", "从不记账"], "a": 0}, {"q": "器官捐献登记率差异主要来自？", "opts": ["国民道德", "默认选项设置", "医疗水平", "收入"], "a": 1}, {"q": "沉没成本的本质是？", "opts": ["算错了账", "不肯承认过去的自己错了", "市场波动", "信息不足"], "a": 1}, {"q": "作者对“框架中立”的看法是？", "opts": ["存在中立呈现", "没有中立版本", "只有数据中立", "措辞不重要"], "a": 1}]}, {"ico": "🎯", "t": "过度自信", "d": "第 7 章 · 早就知道", "qs": [{"q": "校准实验显示人的置信区间？", "opts": ["总是过宽", "经常装不下真实值", "完全准确", "无关紧要"], "a": 1}, {"q": "后见之明的后果是？", "opts": ["复盘变成自我表扬", "预测更准", "记忆更清晰", "决策更慢"], "a": 0}, {"q": "悉尼歌剧院案例说明？", "opts": ["规划谬误", "禀赋效应", "锚定", "曝光效应"], "a": 0}, {"q": "泰特洛克研究发现？", "opts": ["刺猬型专家更准", "刺猬型更受欢迎但准确率更低", "专家都准", "狐狸型不受欢迎"], "a": 1}, {"q": "外部视角的具体做法是？", "opts": ["问自己需要多久", "问同类项目平均多久、超支多少", "问领导", "问客户"], "a": 1}]}, {"ico": "🕯", "t": "两个自我", "d": "第 8 章 · 峰终定律", "qs": [{"q": "冷手实验中多数人选择？", "opts": ["更短的 60 秒", "更长的 90 秒（结尾更温和）", "都不选", "无所谓"], "a": 1}, {"q": "峰终定律说的是？", "opts": ["回忆由峰值与结尾决定", "时长决定评价", "开头最重要", "平均值决定"], "a": 0}, {"q": "时长忽视指？", "opts": ["经历长短对回忆评价影响很小", "人记不住时间", "时间过得快", "人爱拖延"], "a": 0}, {"q": "记忆自我的特点是？", "opts": ["活在当下", "事后剪辑并支配选择", "只记痛苦", "不做评价"], "a": 1}, {"q": "卡尼曼更相信哪种幸福测量？", "opts": ["你幸福吗", "日重现法（逐段体验）", "收入水平", "朋友圈"], "a": 1}]}, {"ico": "🏁", "t": "全书通关", "d": "综合 · 判断力自检", "qs": [{"q": "系统1 最容易出错的地方是？", "opts": ["计算太慢", "把熟悉与流畅当成正确", "记忆太好", "注意力太集中"], "a": 1}, {"q": "下列哪个不是本书概念？", "opts": ["锚定效应", "损失厌恶", "峰终定律", "复利效应"], "a": 3}, {"q": "作者对直觉的态度是？", "opts": ["完全否定", "完全信任", "分场合，知道何时不该信", "只信专家直觉"], "a": 2}, {"q": "复盘时最危险的一句话是？", "opts": ["我早就知道", "我当时不知道什么", "如果我错了会看到什么", "同类项目平均多久"], "a": 0}, {"q": "这本书真正的用途是？", "opts": ["让人变聪明", "识别自己会在哪里出错", "学会预测", "提高智商"], "a": 1}]}], "badges": ["⚡", "🔁", "⚓", "🎲", "📉", "🖼", "🎯", "🕯", "🏁"], "badgeNames": ["看见快系统", "拆掉顺口", "拔掉锚", "不做故事奴", "敢认赔", "换框重看", "外部视角", "记住瞬间", "判断力通关"], "platform": "https://4kyy5784jsu53.doubao.link/app/app_17dxnfyt8s2", "bgm": "bgm.wav", "chars": 7903, "quizCount": 45, "badgeCount": 9, "_src": "json"}</script>
+<script>
+const BOOK = JSON.parse(document.getElementById('bookData').textContent);
+const games = [{"ico": "⚡", "t": "两套系统", "d": "第 1 章 · 谁在做主", "qs": [{"q": "系统1 的特征不包括？", "opts": ["自动", "快速", "几乎不耗能", "需要长时间专注"], "a": 3}, {"q": "卡尼曼对系统2 的定位是？", "opts": ["理性总管", "懒惰的编辑", "情绪中心", "记忆仓库"], "a": 1}, {"q": "“直觉的自信”反映的是？", "opts": ["证据质量", "叙事的连贯程度", "计算准确度", "经验多少"], "a": 1}, {"q": "做三位数乘法时听不见旁边的话，说明？", "opts": ["注意力是有限资源", "听力下降", "系统1 关闭", "人多嘈杂"], "a": 0}, {"q": "作者建议把高代价决策安排在？", "opts": ["疲惫时快速决定", "精力好、不被打断时", "情绪激动时", "别人催得急时"], "a": 1}]}, {"ico": "🔁", "t": "认知放松", "d": "第 2 章 · 顺口的错觉", "qs": [{"q": "认知放松的触发条件不包括？", "opts": ["重复", "字迹清晰", "押韵", "逻辑跳跃"], "a": 3}, {"q": "真值错觉指？", "opts": ["假话重复多次后更可信", "真话总被怀疑", "记忆会美化", "人爱听好话"], "a": 0}, {"q": "曝光效应说明？", "opts": ["见过一次的东西更容易被喜欢", "熟悉让人厌烦", "第一次印象最重要", "广告无效"], "a": 0}, {"q": "书中对启动效应的注脚是？", "opts": ["完全可靠", "后来重复实验大面积失败，需谨慎", "已被彻底否定", "只对老年人有效"], "a": 1}, {"q": "检验自己是否被“流畅”骗到的方法是？", "opts": ["多读几遍", "换成难看排版再读一遍", "问别人", "记住结论"], "a": 1}]}, {"ico": "⚓", "t": "锚定与可得性", "d": "第 3 章 · 第一个数字", "qs": [{"q": "轮盘实验中，随机数字影响的是？", "opts": ["记忆", "对非洲国家比例的估值", "计算速度", "情绪"], "a": 1}, {"q": "锚定的两套机制是？", "opts": ["启动与调整不足", "记忆与遗忘", "奖励与惩罚", "模仿与创新"], "a": 0}, {"q": "可得性启发让人？", "opts": ["高估容易想起的事的概率", "低估常见风险", "只信数据", "忽略情绪"], "a": 0}, {"q": "知道锚定存在后，人能免疫吗？", "opts": ["可以", "不能，需要流程隔离", "专家可以", "多练可以"], "a": 1}, {"q": "作者建议的替代问法是？", "opts": ["我感觉概率多大", "过去三年发生了几次", "别人怎么看", "最坏能多坏"], "a": 1}]}, {"ico": "🎲", "t": "代表性启发", "d": "第 4 章 · 像不像与有多少", "qs": [{"q": "琳达问题展示了？", "opts": ["合取谬误", "锚定效应", "损失厌恶", "曝光效应"], "a": 0}, {"q": "合取谬误的机制是？", "opts": ["细节越多越像真的，概率却更低", "样本越大越准", "人偏爱简单故事", "记忆会失真"], "a": 0}, {"q": "肾癌发病率最高与最低的县共同点是？", "opts": ["都在城市", "都是人口稀少的乡村县", "都沿海", "都贫穷"], "a": 1}, {"q": "飞行教练误以为批评有效，其实是？", "opts": ["批评真有效", "均值回归", "学员怕他", "样本太大"], "a": 1}, {"q": "作者建议先算什么？", "opts": ["基础比率", "个案细节", "情绪强度", "别人评价"], "a": 0}]}, {"ico": "📉", "t": "前景理论", "d": "第 5 章 · 怕亏的人", "qs": [{"q": "前景理论认为人按什么做选择？", "opts": ["最终财富绝对值", "相对参照点的变化", "平均收益", "他人建议"], "a": 1}, {"q": "损失厌恶的经验倍数是？", "opts": ["约 0.2 倍", "约 2 倍", "约 10 倍", "无差别"], "a": 1}, {"q": "价值函数在损失一侧？", "opts": ["更平缓", "更陡", "对称", "先陡后平"], "a": 1}, {"q": "概率权重让人高估？", "opts": ["极小概率", "中高概率", "确定性", "平均值"], "a": 0}, {"q": "处置效应指投资者？", "opts": ["愿卖盈利、拖着亏损", "只买不卖", "追涨杀跌", "分散投资"], "a": 0}]}, {"ico": "🖼", "t": "框架与默认", "d": "第 6 章 · 换个说法", "qs": [{"q": "亚洲疾病实验说明？", "opts": ["措辞能改变选择", "医生更理性", "数字最重要", "人只看结果"], "a": 0}, {"q": "心理账户的例子是？", "opts": ["工资省着花、红包立刻花", "所有钱一起算", "只买便宜货", "从不记账"], "a": 0}, {"q": "器官捐献登记率差异主要来自？", "opts": ["国民道德", "默认选项设置", "医疗水平", "收入"], "a": 1}, {"q": "沉没成本的本质是？", "opts": ["算错了账", "不肯承认过去的自己错了", "市场波动", "信息不足"], "a": 1}, {"q": "作者对“框架中立”的看法是？", "opts": ["存在中立呈现", "没有中立版本", "只有数据中立", "措辞不重要"], "a": 1}]}, {"ico": "🎯", "t": "过度自信", "d": "第 7 章 · 早就知道", "qs": [{"q": "校准实验显示人的置信区间？", "opts": ["总是过宽", "经常装不下真实值", "完全准确", "无关紧要"], "a": 1}, {"q": "后见之明的后果是？", "opts": ["复盘变成自我表扬", "预测更准", "记忆更清晰", "决策更慢"], "a": 0}, {"q": "悉尼歌剧院案例说明？", "opts": ["规划谬误", "禀赋效应", "锚定", "曝光效应"], "a": 0}, {"q": "泰特洛克研究发现？", "opts": ["刺猬型专家更准", "刺猬型更受欢迎但准确率更低", "专家都准", "狐狸型不受欢迎"], "a": 1}, {"q": "外部视角的具体做法是？", "opts": ["问自己需要多久", "问同类项目平均多久、超支多少", "问领导", "问客户"], "a": 1}]}, {"ico": "🕯", "t": "两个自我", "d": "第 8 章 · 峰终定律", "qs": [{"q": "冷手实验中多数人选择？", "opts": ["更短的 60 秒", "更长的 90 秒（结尾更温和）", "都不选", "无所谓"], "a": 1}, {"q": "峰终定律说的是？", "opts": ["回忆由峰值与结尾决定", "时长决定评价", "开头最重要", "平均值决定"], "a": 0}, {"q": "时长忽视指？", "opts": ["经历长短对回忆评价影响很小", "人记不住时间", "时间过得快", "人爱拖延"], "a": 0}, {"q": "记忆自我的特点是？", "opts": ["活在当下", "事后剪辑并支配选择", "只记痛苦", "不做评价"], "a": 1}, {"q": "卡尼曼更相信哪种幸福测量？", "opts": ["你幸福吗", "日重现法（逐段体验）", "收入水平", "朋友圈"], "a": 1}]}, {"ico": "🏁", "t": "全书通关", "d": "综合 · 判断力自检", "qs": [{"q": "系统1 最容易出错的地方是？", "opts": ["计算太慢", "把熟悉与流畅当成正确", "记忆太好", "注意力太集中"], "a": 1}, {"q": "下列哪个不是本书概念？", "opts": ["锚定效应", "损失厌恶", "峰终定律", "复利效应"], "a": 3}, {"q": "作者对直觉的态度是？", "opts": ["完全否定", "完全信任", "分场合，知道何时不该信", "只信专家直觉"], "a": 2}, {"q": "复盘时最危险的一句话是？", "opts": ["我早就知道", "我当时不知道什么", "如果我错了会看到什么", "同类项目平均多久"], "a": 0}, {"q": "这本书真正的用途是？", "opts": ["让人变聪明", "识别自己会在哪里出错", "学会预测", "提高智商"], "a": 1}]}];
+const badges = ["⚡", "🔁", "⚓", "🎲", "📉", "🖼", "🎯", "🕯", "🏁"];
+const badgeNames = ["看见快系统", "拆掉顺口", "拔掉锚", "不做故事奴", "敢认赔", "换框重看", "外部视角", "记住瞬间", "判断力通关"];
+</script>
+<script>
+(function(){
+'use strict';
+const SKEY = 'xz2_' + BOOK.slug;
+const DEF = {ch:0, done:[], marks:[], badges:[], sec:0, days:[], lastDay:'', awarded:[], bgm:false, fin:false};
+let S = (function(){
+  try{ const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(SKEY)||'{}')); return s; }catch(e){ return Object.assign({},DEF); }
+})();
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function touchStreak(){
+  const t = today();
+  if(S.lastDay !== t){
+    if(S.lastDay){
+      const p = new Date(S.lastDay), n = new Date(t);
+      const diff = Math.round((n-p)/86400000);
+      if(diff === 1) S.days.push(t); else if(diff > 1) S.days = [t];
+    } else S.days = [t];
+    S.lastDay = t; save();
+  }
+}
+touchStreak();
+
+/* ---------- 阅读宇宙：跨书积分 / 签到 / 成就 ---------- */
+const MKEY = 'xz_me';
+const ACH = [
+  {id:'c1',  e:'📖', n:'翻开第一页', t:'读完第 1 章',      ok:s=>s.chapters>=1},
+  {id:'c10', e:'📚', n:'十章精读',   t:'累计读满 10 章',   ok:s=>s.chapters>=10},
+  {id:'c30', e:'🏛', n:'三十章通读', t:'累计读满 30 章',   ok:s=>s.chapters>=30},
+  {id:'s3',  e:'🔥', n:'连读三日',   t:'连续签到 3 天',    ok:s=>s.streak>=3},
+  {id:'s7',  e:'⚡', n:'七日不断',   t:'连续签到 7 天',    ok:s=>s.streak>=7},
+  {id:'b1',  e:'🏅', n:'第一枚徽章', t:'章末速测全对',     ok:s=>s.badges>=1},
+  {id:'k20', e:'✎', n:'二十条划线', t:'划满 20 条',       ok:s=>s.marks>=20},
+  {id:'f1',  e:'🎓', n:'读完一本',   t:'读完任意一本',     ok:s=>s.books>=1},
+  {id:'f3',  e:'👑', n:'读完三本',   t:'累计读完 3 本',    ok:s=>s.books>=3},
+];
+let ME = (function(){
+  const d = {pts:0, days:[], last:'', chapters:0, badges:0, marks:0, books:0, achv:[]};
+  try{ return Object.assign(d, JSON.parse(localStorage.getItem(MKEY)||'{}')); }catch(e){ return d; }
+})();
+function meSave(){ try{ localStorage.setItem(MKEY, JSON.stringify(ME)); }catch(e){} }
+function meStreak(){
+  if(!ME.days.length) return 0;
+  const t = today(), y = (()=>{ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); })();
+  const last = ME.days[ME.days.length-1];
+  if(last !== t && last !== y) return 0;
+  let n = 1;
+  for(let i=ME.days.length-1; i>0; i--){
+    const a = new Date(ME.days[i]), b = new Date(ME.days[i-1]);
+    if(Math.round((a-b)/86400000) === 1) n++; else break;
+  }
+  return n;
+}
+function meStats(){
+  return {pts:ME.pts, chapters:ME.chapters, badges:ME.badges, marks:ME.marks, books:ME.books, streak:meStreak()};
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+function grant(n){
+  ME.pts = Math.max(0, ME.pts + n); meSave(); refreshMe();
+}
+function refreshMe(){
+  const s = meStats();
+  ACH.forEach(a=>{ if(!ME.achv.includes(a.id) && a.ok(s)){ ME.achv.push(a.id); meSave(); toast('🏅 解锁成就 · ' + a.n); } });
+  const bar = $('#meBar');
+  if(bar){
+    const checked = ME.last === today();
+    bar.innerHTML = '<span>🏅</span><span>阅读宇宙 · <b>'+ME.pts+'</b> 积分</span>'+
+      '<span style="color:var(--dim)">连读 '+s.streak+' 天 · 成就 '+ME.achv.length+'/'+ACH.length+'</span>'+
+      '<span class="sp">'+(checked?'今日已签到':'签到 +5')+'</span>'+(checked?'':'<i class="dot"></i>');
+  }
+  const pts = $('#mePts'); if(pts) pts.textContent = ME.pts;
+  const row = $('#meRow');
+  if(row) row.innerHTML = [
+    ['<b>'+ME.chapters+'</b>','累计精读章'],
+    ['<b>'+ME.badges+'</b>','枚徽章'],
+    ['<b>'+ME.marks+'</b>','条划线'],
+    ['<b>'+s.streak+'</b>','天连读']
+  ].map(x=>'<div class="cellM">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const wrap = $('#achWrap');
+  if(wrap) wrap.innerHTML = ACH.map(a=>{
+    const got = ME.achv.includes(a.id);
+    return '<div class="ach'+(got?' got':'')+'"><div class="e">'+(got?a.e:'🔒')+'</div>'+
+      '<div class="n">'+a.n+'</div><div class="t">'+a.t+'</div></div>';
+  }).join('');
+  const cnt = $('#achCnt'); if(cnt) cnt.textContent = ME.achv.length;
+  const btn = $('#btnCheck');
+  if(btn){
+    const checked = ME.last === today();
+    btn.classList.toggle('dis', checked);
+    btn.textContent = checked ? '今天已签到 · 明天再来' : '今日签到 +5';
+  }
+}
+
+/* ---------- 背景音乐 ---------- */
+let bgmEl = null, bgmTimer = null;
+function fadeBgm(target){
+  if(!bgmEl) return;
+  clearInterval(bgmTimer);
+  const step = bgmEl.volume < target ? 0.025 : -0.025;
+  bgmTimer = setInterval(()=>{
+    const v = bgmEl.volume + step;
+    if((step > 0 && v >= target) || (step < 0 && v <= target)){
+      bgmEl.volume = Math.max(0, Math.min(1, target)); clearInterval(bgmTimer);
+      if(target === 0) bgmEl.pause();
+    } else bgmEl.volume = Math.max(0, Math.min(1, v));
+  }, 70);
+}
+function initBgm(){
+  if(!BOOK.bgm){ const r = $('#bgmRow'); if(r) r.style.display = 'none'; return; }
+  bgmEl = new Audio(encodeURI(BOOK.bgm));
+  bgmEl.loop = true; bgmEl.volume = 0;
+  applyBgm();
+}
+function applyBgm(){
+  document.querySelectorAll('#bgmSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.bgm) === String(S.bgm?1:0)));
+  if(!bgmEl) return;
+  if(S.bgm){ bgmEl.play().then(()=>fadeBgm(0.16)).catch(()=>{ S.bgm=false; save(); applyBgm(); }); }
+  else fadeBgm(0);
+}
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const d=document.createElement(tag); if(cls)d.className=cls; if(html!=null)d.innerHTML=html; return d; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHAPTERS = BOOK.chapters || [];
+const TOTAL = CHAPTERS.length;
+const MARKERS = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+
+/* ---------- 状态与进度 ---------- */
+function overallPct(){
+  if(!TOTAL) return 0;
+  const n = Math.max(S.ch, 0) / TOTAL * 100;
+  return Math.min(100, Math.round(n));
+}
+function setProgress(){
+  const p = overallPct();
+  $('#progFill').style.width = p + '%';
+}
+
+/* ---------- 封面 ---------- */
+function renderCover(){
+  document.title = '《' + BOOK.title + '》精读 · 熙祺智书';
+  const cover = BOOK.cover;
+  if(cover){ $('#cvImg').src = cover; } else { $('.cvTop').style.display='none'; }
+  $('#cvTitle').textContent = BOOK.title;
+  $('#cvAuthor').textContent = BOOK.author || '';
+  $('#cvTags').innerHTML = (BOOK.tags||[]).slice(0,5).map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+  const minutes = Math.max(3, Math.round((BOOK.chars||0)/400));
+  $('#cvStats').innerHTML = [
+    ['<b>'+TOTAL+'</b>','章精读'],
+    ['<b>'+minutes+'</b>','分钟读完'],
+    ['<b>'+((BOOK.quizCount||0))+'</b>','道互动题'],
+    ['<b>'+((BOOK.badgeCount||0))+'</b>','枚徽章']
+  ].map(x=>'<div>'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const intro = (BOOK.intro||'').replace(/\s+/g,' ').slice(0,150);
+  $('#cvIntro').textContent = intro;
+  const resume = $('#cvResume');
+  if(S.ch > 0 && S.ch < TOTAL){
+    resume.innerHTML = '上次读到 <b>第 '+(S.ch+1)+' 章</b> · 已读 '+S.done.length+'/'+TOTAL+' 章';
+  } else if(S.done.length >= TOTAL && TOTAL){
+    resume.innerHTML = '全书已读完 · 可以重温或生成金句卡片';
+  } else {
+    resume.innerHTML = '建议边读边听：每章约 2 分钟';
+  }
+  setProgress();
+  if(typeof refreshMe === 'function') refreshMe();
+}
+
+/* ---------- 进入阅读 ---------- */
+function enterReader(chIdx){
+  $('#cover').style.display = 'none';
+  $('#finish').style.display = 'none';
+  $('#reader').style.display = 'block';
+  $('#dock').style.display = 'flex';
+  openChapter(chIdx == null ? (S.ch || 0) : chIdx);
+}
+function backToCover(){
+  stopTTS();
+  $('#reader').style.display='none';
+  $('#finish').style.display='none';
+  $('#cover').style.display='flex';
+  $('#dock').style.display='none';
+  $('#barTitle').textContent='封面';
+  renderCover();
+  window.scrollTo(0,0);
+}
+
+let cur = -1;
+function openChapter(i){
+  if(i < 0 || i >= TOTAL) return;
+  stopTTS();
+  cur = i; S.ch = i;
+  if(!S.done.includes(i)) S.done.push(i);
+  save();
+  // 首次读本章：记积分 + 记录"最近在读"给书库首页
+  if(!S.awarded.includes(i)){ S.awarded.push(i); save(); ME.chapters++; grant(10); }
+  try{ localStorage.setItem('xz_last', JSON.stringify({slug:BOOK.slug, title:BOOK.title, ch:i, ts:Date.now()})); }catch(e){}
+  $('#barTitle').textContent = '第 ' + (i+1) + ' 章 · ' + CHAPTERS[i].t;
+  $('#progFill').style.width = Math.round((i+1)/TOTAL*100) + '%';
+
+  const ch = CHAPTERS[i];
+  const stage = $('#stage');
+  stage.innerHTML = '';
+  const art = el('article','chapter');
+  art.innerHTML =
+    '<div class="chHead"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span class="lbl">第 '+(i+1)+' 章 · 共 '+TOTAL+' 章 · 约 '+
+        Math.max(1, Math.round((ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0)/380))+' 分钟</span></div>'+
+    '<h2 class="chTitle">'+esc(ch.t)+'</h2>'+
+    (ch.h ? '<p class="chSub">'+esc(ch.h)+'</p>' : '')+
+    (ch.img ? '<figure class="figure"><img src="'+esc(ch.img)+'" alt=""></figure>' : '<div class="rule"></div>')+
+    '<div class="body" id="chBody"></div>'+
+    (ch.mini ? '<div class="keyline"><span class="ki">'+esc((ch.ico||'💡'))+'</span><span class="kt">'+esc(ch.mini)+'</span></div>' : '')+
+    '<div class="quizZone" id="quizZone"></div>'+
+    '<div class="chNav">'+
+      (i>0 ? '<button class="navbtn" id="np">‹ 上一章</button>' : '<button class="navbtn" id="nc">回封面</button>')+
+      (i<TOTAL-1 ? '<button class="navbtn main" id="nn">下一章 ›</button>'
+                 : '<button class="navbtn main" id="nf">读完本书 ✓</button>')+
+    '</div>';
+  stage.appendChild(art);
+
+  // 正文：保留金句强调，切句为可高亮单元
+  const body = art.querySelector('#chBody');
+  let si = 0;
+  (ch.paras||[]).forEach((para, pi)=>{
+    const p = el('p');
+    if(S.marks.includes(pi)) p.classList.add('marked');
+    p.dataset.pi = pi;
+    para.forEach(seg=>{
+      const parts = seg.t.match(/[^。！？!?；;…]+[。！？!?；;…]*/g) || [seg.t];
+      parts.forEach(tx=>{
+        const sp = el('span', 'sn' + (seg.q ? ' qseg' : ''), esc(tx));
+        sp.dataset.si = si++;
+        p.appendChild(sp);
+      });
+    });
+    body.appendChild(p);
+  });
+  // 点击句子划线
+  body.addEventListener('click', e=>{
+    const sp = e.target.closest('.sn'); if(!sp) return;
+    const p = sp.closest('p'); const pi = +p.dataset.pi;
+    const k = pi;
+    if(S.marks.includes(k)){ S.marks = S.marks.filter(x=>x!==k); p.classList.remove('marked'); }
+    else { S.marks.push(k); p.classList.add('marked'); ME.marks++; grant(2); }
+    save(); $('#markCount').textContent = S.marks.length + ' 条';
+  });
+
+  renderQuiz(i);
+  bind('#np', backToCoverOnFirst(i) ? backToCover : ()=>openChapter(i-1));
+  bind('#nn', ()=>openChapter(i+1));
+  bind('#nc', backToCover);
+  bind('#nf', goFinish);
+  bind('#nf2', goFinish);
+
+  stopTTS();
+  window.scrollTo({top:0, behavior:'instant'});
+  $('#markCount').textContent = S.marks.length + ' 条';
+  track(i);
+}
+function backToCoverOnFirst(i){ return i === 0; }
+function bind(sel, fn){ const n = document.querySelector(sel); if(n) n.onclick = fn; }
+
+function track(i){
+  try{
+    const q = JSON.parse(localStorage.getItem('xz2_events')||'[]');
+    q.push({bookKey:BOOK.slug, eventType:'chapter_read', chapterIndex:i, ts:Date.now()});
+    localStorage.setItem('xz2_events', JSON.stringify(q.slice(-200)));
+  }catch(e){}
+}
+
+/* ---------- 互动测验 ---------- */
+function renderQuiz(i){
+  const zone = $('#quizZone'); if(!zone) return;
+  const gi = (CHAPTERS[i].gameIndex != null) ? CHAPTERS[i].gameIndex : i;
+  const g = games[gi] || null;
+  if(!g || !g.qs || !g.qs.length){ zone.innerHTML = ''; return; }
+  const got = S.badges.includes(gi);
+  zone.innerHTML = '<div class="zoneHead">本章速测 · '+g.qs.length+' 题</div><div id="qBox"></div>';
+  const box = zone.querySelector('#qBox');
+  g.qs.forEach((qq, qi)=>{
+    const card = el('div','q');
+    card.innerHTML = '<h4><em>'+MARKERS[qi % 10]+'</em>'+esc(qq.q)+'</h4>';
+    // 选项乱序，避免"永远选第一个"
+    const opts = qq.opts.map((t,idx)=>({t, ok: idx===qq.a}));
+    for(let k=opts.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [opts[k],opts[r]]=[opts[r],opts[k]]; }
+    opts.forEach(o=>{
+      const b = el('button','opt',esc(o.t)); b.dataset.ok = o.ok ? '1' : '';
+      b.onclick = ()=>{
+        if(card.dataset.answered) return;
+        card.dataset.answered = '1';
+        card.querySelectorAll('.opt').forEach(x=>{
+          if(x.dataset.ok === '1') x.classList.add('correct');
+        });
+        if(o.ok){ b.classList.add('correct'); card.querySelector('.fb').textContent='✅ 答对了'; }
+        else { b.classList.add('wrong'); card.querySelector('.fb').textContent='❌ 正确选项已标绿'; }
+        card.dataset.right = o.ok ? '1' : '';
+        checkChapterQuiz(gi, g);
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(el('div','fb',''));
+    box.appendChild(card);
+  });
+  if(got){
+    const done = el('div','keyline','<span class="ki">🏅</span><span class="kt">本章徽章：<b>'+esc(badgeNames[gi]||'')+'</b> 已收入徽章墙</span>');
+    zone.appendChild(done);
+  }
+}
+function checkChapterQuiz(gi, g){
+  const cards = Array.from(document.querySelectorAll('#qBox .q'));
+  if(!cards.every(c=>c.dataset.answered)) return;
+  const allRight = cards.every(c=>c.dataset.right === '1');
+  if(allRight && !S.badges.includes(gi)){
+    S.badges.push(gi); save(); renderBadges();
+    ME.badges++; grant(15);
+    toast('🏅 全对 · 徽章入墙 · +15 积分');
+    const tip = el('div','keyline','<span class="ki">🎉</span><span class="kt">全对！解锁徽章 <b>'+esc(badgeNames[gi]||('第 '+(gi+1)+' 章'))+'</b>  ·  积分 +15</span>');
+    document.querySelector('#quizZone').appendChild(tip);
+  }
+}
+
+/* ---------- 语音跟读 ---------- */
+let ttsQueue = [], ttsOn = false, zhVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  zhVoice = vs.find(v=>/zh[-_]CN|Chinese|中文|Xiaoxiao|Huihui|Yunxi/i.test(v.lang+' '+v.name)) || null;
+}
+if(window.speechSynthesis){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function stopTTS(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  ttsQueue = []; ttsOn = false;
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  const b = $('#dkTts'); if(b){ b.classList.remove('on'); b.textContent='🔊'; }
+}
+function speakChapter(){
+  if(!window.speechSynthesis){ alert('当前浏览器不支持朗读，请用 Edge / Chrome 打开。'); return; }
+  if(ttsOn){ stopTTS(); return; }
+  const spans = Array.from(document.querySelectorAll('#chBody .sn'));
+  if(!spans.length) return;
+  ttsOn = true;
+  const b = $('#dkTts'); b.classList.add('on'); b.textContent = '⏸';
+  ttsQueue = spans;
+  speakNext(0);
+}
+function speakNext(k){
+  if(!ttsOn) return;
+  if(k >= ttsQueue.length){
+    if(S.auto && cur < TOTAL-1){
+      const nx = cur + 1;
+      stopTTS(); openChapter(nx);
+      setTimeout(()=>{ if($('#reader').style.display!=='none') speakChapter(); }, 650);
+      return;
+    }
+    stopTTS(); return;
+  }
+  const sp = ttsQueue[k];
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  sp.classList.add('active');
+  try{ sp.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  const u = new SpeechSynthesisUtterance(sp.textContent);
+  u.lang = 'zh-CN'; u.rate = S.rate || 1; u.pitch = 1;
+  if(zhVoice) u.voice = zhVoice;
+  u.onend = ()=>speakNext(k+1);
+  u.onerror = ()=>speakNext(k+1);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 徽章 / 完成页 ---------- */
+function renderBadges(){
+  const wall = $('#badgeWall'); if(!wall) return;
+  wall.innerHTML = '';
+  badges.forEach((e,i)=>{
+    const got = S.badges.includes(i);
+    const d = el('div','bd'+(got?' got':''),
+      '<div class="e">'+e+'</div><div class="nm">'+esc(badgeNames[i]||('第 '+(i+1)+' 章'))+'</div>');
+    wall.appendChild(d);
+  });
+}
+function goFinish(){
+  stopTTS();
+  if(S.done.length >= TOTAL && !S.fin){ S.fin = true; save(); ME.books++; grant(50); toast('🎓 全书读完 · +50 积分'); }
+  $('#reader').style.display='none'; $('#cover').style.display='none';
+  $('#finish').style.display='block'; $('#dock').style.display='none';
+  $('#barTitle').textContent='完成';
+  const mins = Math.max(1, Math.round((S.done.length/TOTAL) * Math.max(3,(BOOK.chars||0)/400)));
+  $('#finSub').textContent = '《' + BOOK.title + '》 · ' + TOTAL + ' 章精读';
+  $('#finEm').textContent = S.badges.length >= Math.min(3,badges.length) ? '🏆' : '🏅';
+  $('#finTitle').textContent = S.badges.length >= Math.min(3,badges.length) ? '读完全书，徽章到手' : '又读完一章';
+  $('#finGrid').innerHTML = [
+    ['<b>'+S.done.length+'</b>','已读章节 / '+TOTAL],
+    ['<b>'+mins+'</b>','分钟沉浸'],
+    ['<b>'+S.marks.length+'</b>','条划线'],
+    ['<b>'+S.badges.length+'</b>','枚徽章'],
+    ['<b>'+(S.days.length||1)+'</b>','天连续'],
+    ['<b>'+Math.max(1,Math.round(S.done.length/TOTAL*100))+'</b>','% 完成度'],
+    ['<b>'+ME.pts+'</b>','累计积分']
+  ].map(x=>'<div class="cell">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  renderBadges();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 金句卡片 ---------- */
+let quotePool = [], quoteIdx = 0;
+function collectQuotes(){
+  const pool = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    (ch.paras||[]).forEach(para=>{
+      para.forEach(seg=>{
+        if(seg.q && seg.t.trim().length > 8) pool.push({text: seg.t.trim(), ci});
+      });
+    });
+  });
+  if(!pool.length){
+    (BOOK.chapters||[]).forEach((ch,ci)=>{ if(ch.mini) pool.push({text: ch.mini.replace(/^[^\u4e00-\u9fa5]+/,'').trim(), ci}); });
+  }
+  quotePool = pool;
+}
+function openCard(){
+  collectQuotes();
+  if(!quotePool.length){ alert('本书暂无可提取的金句'); return; }
+  if(!quoteIdx || quoteIdx >= quotePool.length) quoteIdx = 0;
+  drawCard();
+  openSheet('#cardSheet');
+}
+function drawCard(){
+  const cv = $('#cardCv'); const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#12151c'); g.addColorStop(.55,'#191f2a'); g.addColorStop(1,'#0d1016');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // 金色细边框
+  ctx.strokeStyle = 'rgba(217,178,106,.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(46,46,W-92,H-92);
+  // 顶部标识
+  ctx.fillStyle = 'rgba(242,215,156,.85)';
+  ctx.font = '500 30px "Songti SC","SimSun",serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('熙 祺 智 书', W/2, 150);
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillRect(W/2-46, 176, 92, 2);
+
+  const q = quotePool[quoteIdx];
+  let fs = 80;
+  const maxW = W - 210;
+  // 中文换行：标点不出现在行首（悬挂标点），末行不留孤字
+  const NO_HEAD = '，。、；：？！）》”’…—·';
+  const wrap = (text)=>{
+    const lines = []; let line = '';
+    for(const ch of text){
+      if(NO_HEAD.indexOf(ch) >= 0 && line){
+        line += ch; continue;
+      }
+      const t = line + ch;
+      if(ctx.measureText(t).width > maxW){ lines.push(line); line = ch; }
+      else line = t;
+    }
+    if(line) lines.push(line);
+    if(lines.length > 1 && lines[lines.length-1].length <= 2){
+      lines[lines.length-2] += lines[lines.length-1];
+      lines.pop();
+    }
+    return lines;
+  };
+  let lines;
+  do{ ctx.font = '600 ' + fs + 'px "Songti SC","SimSun",serif'; lines = wrap(q.text); fs -= 3; }
+  while(lines.length > 6 && fs > 42);
+  fs += 3;
+  const lh = fs * 1.66;
+  const startY = H/2 - (lines.length-1)*lh/2 + 20;
+  ctx.fillStyle = '#f3efe6'; ctx.textAlign = 'center';
+  lines.forEach((ln,i)=>ctx.fillText(ln, W/2, startY + i*lh));
+  // 下部署名
+  ctx.fillStyle = 'rgba(242,215,156,.9)';
+  ctx.font = '400 34px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('《' + BOOK.title + '》 · 第 ' + (q.ci+1) + ' 章', W/2, H-190);
+  ctx.fillStyle = 'rgba(255,255,255,.34)';
+  ctx.font = '400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('— 每天一章，把好书读完 —', W/2, H-130);
+}
+function downloadCard(){
+  const cv = $('#cardCv');
+  const a = document.createElement('a');
+  a.download = '金句_' + BOOK.slug + '_' + (quoteIdx+1) + '.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
+
+/* ---------- 60 秒回顾 ---------- */
+let rcTimer = null, rcIdx = 0;
+function openRecap(){
+  const box = $('#recap');
+  const segs = $('#rcSegs');
+  box.querySelectorAll('.rc').forEach(n=>n.remove());
+  segs.innerHTML = '';
+  const slides = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    const quote = (ch.paras||[]).flatMap(p=>p.filter(s=>s.q).map(s=>s.t)).find(t=>t.length>6) || ch.mini || '';
+    slides.push({img: ch.img, no: '第 ' + (ci+1) + ' 章', t: ch.t, q: quote.replace(/^[^\u4e00-\u9fa5]+/,'').slice(0,70)});
+  });
+  slides.forEach(s=>{
+    const d = el('div','rc');
+    d.innerHTML = (s.img ? '<img src="'+esc(s.img)+'" alt="">' : '<img alt="" style="background:#111">') +
+      '<div class="g"></div><div class="txt"><div class="no">'+esc(s.no)+'</div>' +
+      '<div class="t">'+esc(s.t)+'</div>' + (s.q ? '<div class="q">'+esc(s.q)+'</div>' : '') + '</div>';
+    box.appendChild(d);
+    const i = el('i'); segs.appendChild(i);
+  });
+  box.classList.add('open');
+  rcIdx = 0; showSlide(0);
+  clearInterval(rcTimer);
+  rcTimer = setInterval(()=>{ if(rcIdx < slides.length-1) showSlide(rcIdx+1); else closeRecap(); }, 4300);
+}
+function showSlide(i){
+  rcIdx = i;
+  const slides = document.querySelectorAll('#recap .rc');
+  const segs = document.querySelectorAll('#rcSegs i');
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  segs.forEach((s,k)=>s.classList.toggle('f', k <= i));
+}
+function closeRecap(){
+  clearInterval(rcTimer);
+  $('#recap').classList.remove('open');
+}
+
+/* ---------- 面板 ---------- */
+function openSheet(sel){ $(sel).classList.add('open'); }
+function closeSheet(sel){ $(sel).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick = ()=> closeSheet('#' + b.dataset.close);
+});
+function renderToc(){
+  const list = $('#tocList');
+  list.innerHTML = '';
+  let totalChars = 0;
+  CHAPTERS.forEach(ch=>{ totalChars += (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0); });
+  const head = document.querySelector('#tocSheet .ph h3');
+  if(head) head.innerHTML = '目录<i style="font-style:normal;font-size:11.5px;color:var(--dim);margin-left:8px;letter-spacing:.02em">共 '+CHAPTERS.length+' 章 · '+totalChars+' 字 · 约 '+Math.max(1, Math.round(totalChars/380))+' 分钟</i>';
+  CHAPTERS.forEach((ch,i)=>{
+    const d = el('div','tocItem' + (S.done.includes(i)?' done':''));
+    const cnt = (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0);
+    const mins = Math.max(1, Math.round(cnt/380));
+    const hasTest = (typeof games !== 'undefined') && games && (games[ch.game!==undefined?ch.game:i] || games[i]);
+    const meta = [ch.h||'', cnt+' 字', '约 '+mins+' 分钟', hasTest?'有测验':''].filter(Boolean).join(' · ');
+    d.innerHTML = '<div class="n">'+String(i+1).padStart(2,'0')+'</div>'+
+      '<div class="tt">'+esc(ch.t)+'<small>'+esc(meta)+'</small></div>'+
+      (i===cur ? '<div class="cur">在读</div>' : (S.done.includes(i) ? '<div class="done-tag">已读</div>' : ''));
+    d.onclick = ()=>{ closeSheet('#tocSheet'); if($('#reader').style.display==='none') enterReader(i); else openChapter(i); };
+    list.appendChild(d);
+  });
+}
+
+/* ---------- 设置 ---------- */
+function applyFs(){
+  document.documentElement.style.setProperty('--fs', (S.fs||18) + 'px');
+  $('#fsVal').textContent = S.fs || 18;
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.theme || 'ink');
+  document.querySelectorAll('#themeSeg b').forEach(b=>b.classList.toggle('on', b.dataset.th === (S.theme||'ink')));
+}
+function applyRate(){
+  document.querySelectorAll('#rateSeg b').forEach(b=>b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rt) - (S.rate||1)) < 0.01));
+}
+function applyAuto(){
+  document.querySelectorAll('#autoSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.auto) === String(S.auto ? 1 : 0)));
+}
+
+/* ---------- 事件 ---------- */
+$('#btnStart').onclick = ()=>enterReader();
+$('#btnListen').onclick = ()=>{ enterReader(); setTimeout(speakChapter, 260); };
+$('#btnBack').onclick = ()=>{ if($('#reader').style.display!=='none'){ backToCover(); } else { backToCover(); } };
+$('#btnToc').onclick = ()=>{ renderToc(); openSheet('#tocSheet'); };
+$('#dkPrev').onclick = ()=>{ if(cur>0) openChapter(cur-1); };
+$('#dkNext').onclick = ()=>{ if(cur<TOTAL-1) openChapter(cur+1); else goFinish(); };
+$('#dkTts').onclick = speakChapter;
+$('#dkMark').onclick = ()=>{ openSheet('#setSheet'); $('#markCount').textContent = S.marks.length + ' 条'; };
+$('#dkCard2').onclick = openCard;
+$('#dkSet').onclick = ()=>{ openSheet('#setSheet'); };
+$('#meBar').onclick = ()=>{ refreshMe(); openSheet('#meSheet'); };
+$('#btnCheck').onclick = ()=>{
+  const t = today();
+  if(ME.last === t){ toast('今天已经签过了，明天再来'); return; }
+  ME.last = t; ME.days.push(t); ME.pts += 5; meSave();
+  const st = meStreak();
+  if(st > 0 && st % 7 === 0){ ME.pts += 20; meSave(); toast('🔥 连读 ' + st + ' 天 · 额外 +20 积分'); }
+  else toast('签到成功 · +5 积分');
+  refreshMe();
+};
+document.querySelectorAll('#bgmSeg b').forEach(b=>b.onclick = ()=>{ S.bgm = b.dataset.bgm === '1'; save(); applyBgm(); });
+$('#btnCard').onclick = openCard;
+$('#btnRecap').onclick = openRecap;
+$('#btnAgain').onclick = ()=>{ S.ch=0; save(); enterReader(0); };
+$('#btnSwapQuote').onclick = ()=>{ quoteIdx = (quoteIdx+1) % quotePool.length; drawCard(); };
+$('#btnDownload').onclick = downloadCard;
+$('#rcClose').onclick = closeRecap;
+$('#fsMinus').onclick = ()=>{ S.fs = Math.max(15,(S.fs||18)-1); save(); applyFs(); };
+$('#fsPlus').onclick = ()=>{ S.fs = Math.min(24,(S.fs||18)+1); save(); applyFs(); };
+document.querySelectorAll('#themeSeg b').forEach(b=>b.onclick = ()=>{ S.theme=b.dataset.th; save(); applyTheme(); });
+document.querySelectorAll('#rateSeg b').forEach(b=>b.onclick = ()=>{ S.rate=parseFloat(b.dataset.rt); save(); applyRate(); });
+document.querySelectorAll('#autoSeg b').forEach(b=>b.onclick = ()=>{ S.auto = b.dataset.auto === '1'; save(); applyAuto(); });
+
+// 键盘
+document.addEventListener('keydown', e=>{
+  if($('#reader').style.display==='none') return;
+  if(e.key==='ArrowRight'){ if(cur<TOTAL-1) openChapter(cur+1); }
+  if(e.key==='ArrowLeft'){ if(cur>0) openChapter(cur-1); }
+  if(e.key===' '){ e.preventDefault(); speakChapter(); }
+});
+// 顶栏阴影 + 工具栏随滚动隐现
+let lastY = 0, dockTimer = null;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  $('#bar').classList.toggle('solid', y > 12);
+  const dock = $('#dock');
+  if($('#reader').style.display !== 'none'){
+    if(y > lastY + 12 && y > 120){ dock.classList.add('away'); }
+    else if(y < lastY - 12){ dock.classList.remove('away'); }
+    clearTimeout(dockTimer);
+    dockTimer = setTimeout(()=>dock.classList.remove('away'), 900);
+  }
+  lastY = y;
+}, {passive:true});
+// 回顾页点击推进
+$('#recap').addEventListener('click', e=>{
+  if(e.target.closest('#rcClose')) return;
+  const n = document.querySelectorAll('#recap .rc').length;
+  if(rcIdx < n-1) showSlide(rcIdx+1); else closeRecap();
+});
+
+/* ---------- 初始化 ---------- */
+if(BOOK.platform){ $('#platLink').href = BOOK.platform; }
+applyFs(); applyTheme(); applyRate(); applyAuto();
+initBgm(); refreshMe();
+renderCover(); renderBadges(); setProgress();
+$('#dock').style.display = 'none';
+document.title = '《' + BOOK.title +'》精读 · 熙祺智书';
+
+// 深链接：可直接分享到某一章
+(function(){
+  const h = location.hash;
+  const m = /#ch=(\d+)/.exec(h);
+  if(m){ enterReader(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+  else if(h === '#finish'){ goFinish(); }
+  else if(h === '#card'){ openCard(); }
+  else if(h === '#set'){ enterReader(0); openSheet('#setSheet'); }
+  else if(h === '#toc'){ enterReader(0); renderToc(); openSheet('#tocSheet'); }
+  else if(h === '#me'){ refreshMe(); openSheet('#meSheet'); }
+})();
+window.addEventListener('hashchange', ()=>{
+  const m = /#ch=(\d+)/.exec(location.hash);
+  if(m && $('#reader').style.display !== 'none'){ openChapter(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+});
+})();
+</script>
+</body>
+</html>
