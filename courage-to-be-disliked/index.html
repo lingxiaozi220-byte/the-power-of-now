@@ -1,321 +1,1052 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="ink">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《被讨厌的勇气》多媒体精读 | 熙祺智书</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>熙祺智书 · 精读</title>
 <style>
-:root{--bg:#0e0f14;--card:#181a22;--gold:#d4a017;--gold2:#f2d98c;--text:#e9edf4;--muted:#818ca1;--line:#2a2f3a;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
-.hero img{width:100%;display:block}
-.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,20,.05) 0%,rgba(14,15,20,.96) 100%)}
-.hero .txt{position:absolute;left:22px;right:22px;bottom:18px}
-.hero h1{font-size:26px;color:var(--gold2);letter-spacing:2px;margin-bottom:6px}
-.hero p{font-size:13.5px;color:#c9d1d9}
-.tag{display:inline-block;background:rgba(212,160,23,.15);color:var(--gold);border:1px solid rgba(212,160,23,.4);padding:2px 10px;border-radius:20px;font-size:12px;margin:4px 6px 4px 0}
-.sec{margin:24px 0}
-.sec-t{font-size:20px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.sec-t::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;display:inline-block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{color:var(--gold2);font-size:15.5px;margin:12px 0 8px}
-.card h3:first-child{margin-top:0}
-.card p{font-size:14.5px;color:var(--text);margin-bottom:8px}
-.q{color:var(--gold);font-weight:700;font-style:italic}
-.mini{display:flex;gap:10px;align-items:flex-start;background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px;color:#d7dde8}
-.mini b{color:var(--gold2)}
-.imgbox{border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
-.imgbox img{width:100%;display:block}
-.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin:12px 0;border:1px solid var(--line);background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%}
-.audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.btn{background:linear-gradient(135deg,var(--gold),#8a6d1a);color:#140f07;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
-.game:hover{border-color:var(--gold)}
-.game h4{color:var(--gold2);font-size:14.5px;margin-bottom:6px}
-.game p{font-size:13px;color:var(--muted)}
-.game .ico{font-size:26px;margin-bottom:6px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
-.mbox h3{color:var(--gold2);margin-bottom:12px}
-.mbox .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;font-size:14px}
-.mbox .opt:hover{border-color:var(--gold)}
-.mbox .opt.correct{background:rgba(63,185,80,.15);border-color:var(--green)}
-.mbox .opt.wrong{background:rgba(248,81,73,.15);border-color:var(--red)}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.35;transition:.3s}
-.badge.got{opacity:1;border-color:var(--gold)}
-.badge .bico{font-size:30px}
-.badge .bn{font-size:12.5px;color:var(--muted);margin-top:4px}
-.progress{position:sticky;top:0;background:rgba(14,15,20,.96);border-bottom:1px solid var(--line);z-index:50;padding:10px 16px;backdrop-filter:blur(8px)}
-.progress .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.progress .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:.4s}
-.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
-.lock{display:flex;align-items:center;gap:10px;background:rgba(212,160,23,.08);border:1px dashed rgba(212,160,23,.5);border-radius:10px;padding:12px;margin-top:12px;color:var(--gold);font-size:13.5px}
-input[type=text]{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:14px;outline:none;width:100%;margin:6px 0}
-input:focus{border-color:var(--gold)}
-.quiz-ok{color:var(--green);font-size:13px;margin-top:6px}
-.quiz-ng{color:var(--red);font-size:13px;margin-top:6px}
-.notice{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--blue);margin-bottom:16px}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-th{background:rgba(212,160,23,.1);color:var(--gold)}
-.muted{color:var(--muted)}
-@media(max-width:600px){.hero h1{font-size:20px}.sec-t{font-size:17px}}
+:root{
+  --bg:#0e1014; --panel:#161a21; --panel2:#1e232c; --ink:#eae7df; --dim:#9aa2b1;
+  --gold:#d9b26a; --gold2:#f2d79c; --line:rgba(255,255,255,.09); --shadow:0 18px 50px rgba(0,0,0,.45);
+  --ok:#4ec36f; --no:#e46a6a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:18px; --rate:1;
+}
+html[data-theme="paper"]{
+  --bg:#f4efe4; --panel:#fffdf7; --panel2:#f7f1e3; --ink:#2a2420; --dim:#7c7264;
+  --gold:#9c6c2c; --gold2:#7a4f19; --line:rgba(40,30,20,.12); --shadow:0 18px 46px rgba(90,70,40,.16);
+  --ok:#2f8f52; --no:#b8443f;
+}
+html[data-theme="green"]{
+  --bg:#0f211c; --panel:#152c26; --panel2:#1b3630; --ink:#dfeae4; --dim:#8fa79f;
+  --gold:#8fc9a8; --gold2:#d6efdf; --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+img{display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hide{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.bar.solid{border-bottom-color:var(--line)}
+.bar .ic{width:38px;height:38px;display:grid;place-items:center;font-size:17px;border-radius:11px;color:var(--ink);opacity:.85}
+.bar .ic:active{background:var(--panel2);opacity:1}
+.bar .bt{flex:1;text-align:center;font-size:13px;letter-spacing:.06em;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.progline{position:fixed;top:0;left:0;right:0;height:2px;z-index:61;background:transparent}
+.progline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+
+/* ---------- 封面 ---------- */
+#cover{min-height:100vh;display:flex;flex-direction:column;padding-bottom:16px}
+.cvTop{position:relative;height:38vh;min-height:230px;max-height:340px;overflow:hidden;flex:none}
+.cvTop img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);
+  animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.09)}to{transform:scale(1.02)}}
+.cvTop .scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,12,.25) 0%,rgba(8,9,12,.55) 55%,var(--bg) 100%)}
+html[data-theme="paper"] .cvTop .scrim{background:linear-gradient(180deg,rgba(244,239,228,.05) 0%,rgba(244,239,228,.55) 60%,var(--bg) 100%)}
+.cvPanel{position:relative;margin-top:-46px;padding:0 24px;flex:1;z-index:2}
+.kicker{font-size:11.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:14px}
+.cvPanel h1{font-family:var(--serif);font-size:38px;line-height:1.22;letter-spacing:.02em;
+  font-weight:700;margin-bottom:12px;text-shadow:0 4px 24px rgba(0,0,0,.25);
+  text-wrap:balance}
+.cvAuthor{font-size:13.5px;color:var(--dim);line-height:1.9;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chip{font-size:11.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+  background:color-mix(in srgb,var(--gold) 8%,transparent);padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:11px 0;margin-bottom:14px}
+.stats div{flex:1;text-align:center;position:relative}
+.stats div+div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold2);letter-spacing:.02em}
+.stats span{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.intro{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink);opacity:.82;margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cta{display:flex;gap:10px}
+.primary{flex:1;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;
+  font-size:15.5px;font-weight:700;letter-spacing:.14em;padding:15px;border-radius:14px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--gold) 28%,transparent);transition:.2s}
+.primary:active{transform:scale(.985)}
+.ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;
+  padding:15px 20px;border-radius:14px;letter-spacing:.08em}
+.resume{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.05em}
+.resume b{color:var(--gold)}
+
+/* ---------- 阅读 ---------- */
+#reader{display:none;padding:66px 0 96px}
+.chapter{max-width:720px;margin:0 auto;padding:0 22px;animation:chIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes chIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chHead{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.chHead .num{font-family:var(--serif);font-size:34px;color:var(--gold);opacity:.5;line-height:1}
+.chHead .lbl{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.chTitle{font-family:var(--serif);font-size:29px;line-height:1.36;margin:2px 0 8px;letter-spacing:.01em}
+.chSub{font-family:var(--serif);font-size:14.5px;color:var(--gold);opacity:.85;margin-bottom:4px;
+  font-style:italic;letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.figure{margin:22px -22px;position:relative;overflow:hidden}
+.figure img{width:100%;max-height:60vh;object-fit:cover}
+.figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -40px 60px -30px var(--bg)}
+.body p{font-family:var(--serif);font-size:var(--fs);line-height:2.1;margin:0 0 20px;
+  text-align:justify;text-justify:inter-ideograph;letter-spacing:.01em}
+.body p:first-child{color:var(--ink)}
+.body p:first-child .sn:first-child{color:var(--gold2);font-weight:600}
+.qseg{color:var(--gold2);font-weight:600}
+.sn{border-radius:4px;transition:background .18s;padding:1px 0}
+.sn.active{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+p.marked .sn{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--gold) 65%,transparent)}
+.keyline{margin:24px 0 6px;padding:16px 18px;border-radius:14px;
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  display:flex;gap:12px;align-items:flex-start}
+.keyline .ki{font-size:19px;line-height:1.4}
+.keyline .kt{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink)}
+.keyline .kt b{color:var(--gold2)}
+
+/* 互动 */
+.quizZone{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.zoneHead{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--dim);margin-bottom:16px}
+.zoneHead::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 16px 12px;margin-bottom:12px}
+.q h4{font-size:14.5px;font-weight:600;line-height:1.7;margin-bottom:12px}
+.q h4 em{font-style:normal;color:var(--gold);font-family:var(--serif);margin-right:8px}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13.5px;
+  margin-bottom:8px;transition:.18s;line-height:1.5}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+.q .fb{font-size:12.5px;color:var(--dim);min-height:18px;padding-top:2px}
+
+/* 章节导航 */
+.chNav{display:flex;gap:10px;margin-top:26px}
+.navbtn{flex:1;text-align:center;padding:14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel);font-size:14px;letter-spacing:.06em;color:var(--ink);opacity:.9}
+.navbtn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700;border:none;opacity:1}
+
+/* 底部工具条 */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;z-index:55;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:opacity .3s,transform .3s}
+.dock.away{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.dock button{width:44px;height:40px;border-radius:99px;display:grid;place-items:center;font-size:16px;color:var(--ink);opacity:.8}
+.dock button:active{background:var(--panel2);opacity:1}
+.dock button.on{color:var(--gold);opacity:1}
+.dock .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+
+/* ---------- 抽屉 / 设置 ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;
+  background:var(--panel);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  animation:up .3s cubic-bezier(.2,.8,.3,1);border-top:1px solid var(--line)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel .ph h3{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+.tocItem{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
+.tocItem .n{font-family:var(--serif);font-size:15px;color:var(--dim);width:24px;flex:none}
+.tocItem .tt{flex:1;font-size:14px;line-height:1.5}
+.tocItem .tt small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+.tocItem.done .n{color:var(--gold)}
+.done-tag{font-size:10px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:4px;padding:1px 5px;flex:none;letter-spacing:.05em}
+.tocItem .cur{font-size:11px;color:var(--gold)}
+.setRow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);gap:14px}
+.setRow .lb{font-size:13.5px;color:var(--ink)}
+.setRow .lb small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg b{padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--dim);background:var(--panel2)}
+.seg b.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1408;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:16px}
+.stepper span{font-size:13px;min-width:34px;text-align:center;color:var(--gold)}
+
+/* ---------- 完成页 ---------- */
+#finish{display:none;padding:76px 22px 40px;max-width:680px;margin:0 auto}
+.finHead{text-align:center;margin-bottom:26px}
+.finHead .em{font-size:40px;line-height:1;margin-bottom:12px}
+.finHead h2{font-family:var(--serif);font-size:26px;letter-spacing:.04em;margin-bottom:8px}
+.finHead p{font-size:12.5px;color:var(--dim);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.cell b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1.2}
+.cell span{font-size:11px;color:var(--dim);letter-spacing:.08em}
+.badgeWall{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 24px}
+.bd{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 4px;text-align:center;opacity:.28;transition:.3s}
+.bd.got{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.bd .e{font-size:23px;line-height:1.3}
+.bd .nm{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.bd.got .nm{color:var(--gold2)}
+.bigBtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cta2{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:15px;
+  font-size:14px;letter-spacing:.1em}
+.hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.9}
+.hint a{color:var(--gold);text-decoration:none}
+
+/* ---------- 金句卡片 ---------- */
+#cardSheet .panel{text-align:center}
+#cardCv{width:100%;max-width:330px;border-radius:14px;box-shadow:var(--shadow);margin:6px auto 16px}
+.cardActs{display:flex;gap:10px}
+.cardActs .ghost{flex:1;padding:13px}
+.cardActs .primary{flex:1.4;padding:13px;font-size:14px}
+
+/* ---------- 60 秒回顾 ---------- */
+#recap{position:fixed;inset:0;z-index:90;background:#05060a;display:none;overflow:hidden}
+#recap.open{display:block}
+.rcSegs{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.rcSegs i{flex:1;height:2.5px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.rcSegs i::after{content:"";display:block;height:100%;width:0;background:#f2d79c;transition:width .2s linear}
+.rcSegs i.f::after{width:100%}
+.rc{position:absolute;inset:0;display:none}
+.rc.on{display:block;animation:rcIn .6s}
+@keyframes rcIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.rc img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.rc .g{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.42),rgba(0,0,0,.88) 72%)}
+.rc .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:0 30px;gap:14px}
+.rc .no{font-size:11px;letter-spacing:.3em;color:#f2d79c}
+.rc .t{font-family:var(--serif);font-size:26px;line-height:1.5;color:#fff;letter-spacing:.03em;text-wrap:balance}
+.rc .q{font-family:var(--serif);font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.72);max-width:520px}
+.rcClose{position:absolute;right:14px;top:34px;z-index:4;width:36px;height:36px;border-radius:9px;
+  color:#fff;opacity:.6;font-size:18px}
+.rcFoot{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:3;font-size:11px;color:rgba(255,255,255,.42);letter-spacing:.2em}
+
+/* ---------- 阅读宇宙：积分 / 签到 / 成就 ---------- */
+.meBar{margin-top:16px;padding:11px 14px;border-radius:13px;display:flex;align-items:center;gap:8px;
+  background:rgba(232,195,126,.07);border:1px solid rgba(232,195,126,.24);font-size:12px;color:#c4b58b;cursor:pointer}
+.meBar b{color:var(--gold);font-family:var(--serif);font-size:14px}
+.meBar .sp{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.meBar .dot{width:7px;height:7px;border-radius:50%;background:#e0654f;box-shadow:0 0 0 3px rgba(224,101,79,.16);flex:none}
+.ptsBig{font-family:var(--serif);font-size:36px;color:var(--gold);line-height:1;letter-spacing:.02em}
+.meRow{display:flex;gap:9px;margin:15px 0 12px}
+.meRow .cellM{flex:1;text-align:center;padding:12px 5px;border-radius:11px;background:#161a21;border:1px solid rgba(255,255,255,.07)}
+.meRow .cellM b{display:block;font-family:var(--serif);font-size:19px;color:#f0e9db;margin-bottom:3px}
+.meRow .cellM span{font-size:10px;color:var(--dim);letter-spacing:.05em}
+.achWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.ach{padding:12px 7px;border-radius:11px;text-align:center;background:#14181f;border:1px solid rgba(255,255,255,.06);opacity:.4}
+.ach.got{opacity:1;border-color:rgba(232,195,126,.45);background:rgba(232,195,126,.08)}
+.ach .e{font-size:19px;line-height:1}
+.ach .n{font-size:10.5px;color:#c5ccd6;margin-top:5px}
+.ach .t{font-size:9px;color:var(--dim);margin-top:2px}
+.checkBtn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(100deg,#e8c37e,#f2d79c);
+  color:#1a1508;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.checkBtn.dis{background:rgba(255,255,255,.08);color:#8a93a1;font-weight:500}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);z-index:120;padding:11px 18px;
+  border-radius:999px;background:rgba(20,23,29,.94);border:1px solid rgba(232,195,126,.5);color:#f2d79c;
+  font-size:12.5px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.28s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<meta name="description" content="岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离">
-<link rel="canonical" href="https://the-power-of-now.pages.dev/courage-to-be-disliked/">
-<meta property="og:type" content="book">
-<meta property="og:site_name" content="熙祺智书">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="《被讨厌的勇气》多媒体精读 | 熙祺智书">
-<meta property="og:description" content="岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离">
-<meta property="og:url" content="https://the-power-of-now.pages.dev/courage-to-be-disliked/">
-<meta property="og:image" content="https://the-power-of-now.pages.dev/courage-to-be-disliked/art_cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="《被讨厌的勇气》多媒体精读 | 熙祺智书">
-<meta name="twitter:description" content="岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离">
-<meta name="twitter:image" content="https://the-power-of-now.pages.dev/courage-to-be-disliked/art_cover.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"《被讨厌的勇气》多媒体精读 | 熙祺智书","url":"https://the-power-of-now.pages.dev/courage-to-be-disliked/","inLanguage":"zh-CN","bookFormat":"https://schema.org/EBook","publisher":{"@type":"Organization","name":"熙祺智书"},"description":"岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离","image":"https://the-power-of-now.pages.dev/courage-to-be-disliked/art_cover.jpg"}</script>
 </head>
 <body>
-<div class="progress">
-  <div class="row"><span>📚 《被讨厌的勇气》</span><span id="pgTxt">0%</span></div>
-  <div class="bar"><div class="fill" id="pgFill"></div></div>
+
+<div class="progline"><i id="progFill"></i></div>
+<header class="bar" id="bar">
+  <button class="ic" id="btnBack">←</button>
+  <div class="bt" id="barTitle">封面</div>
+  <button class="ic" id="btnToc">☰</button>
+</header>
+
+<section id="cover">
+  <div class="cvTop"><img id="cvImg" alt=""><div class="scrim"></div></div>
+  <div class="cvPanel">
+    <div class="kicker">熙祺智书 · 多媒体精读</div>
+    <h1 id="cvTitle"></h1>
+    <p class="cvAuthor" id="cvAuthor"></p>
+    <div class="chips" id="cvTags"></div>
+    <div class="stats" id="cvStats"></div>
+    <p class="intro" id="cvIntro"></p>
+    <div class="cta">
+      <button class="primary" id="btnStart">开始阅读</button>
+      <button class="ghost" id="btnListen">听书</button>
+    </div>
+    <div class="resume" id="cvResume"></div>
+    <div class="meBar" id="meBar"></div>
+  </div>
+</section>
+
+<section id="reader"><div id="stage"></div></section>
+
+<section id="finish">
+  <div class="finHead">
+    <div class="em" id="finEm">🏅</div>
+    <h2 id="finTitle">读完了</h2>
+    <p id="finSub"></p>
+  </div>
+  <div class="grid" id="finGrid"></div>
+  <div class="zoneHead">成就徽章</div>
+  <div class="badgeWall" id="badgeWall"></div>
+  <div class="bigBtns">
+    <button class="primary" id="btnCard">生成我的金句卡片</button>
+    <button class="cta2" id="btnRecap">60 秒回顾 · 重温全书</button>
+    <button class="cta2" id="btnAgain">从第一章重读</button>
+  </div>
+  <p class="hint">本书来自「熙祺智书」多媒体书库<br><a href="../library.html" target="_blank" rel="noopener">← 回书库，挑下一本</a><br><a id="platLink" href="#" target="_blank" rel="noopener">更多精读 · 音频 · 互动测验 →</a></p>
+</section>
+
+<div class="dock" id="dock">
+  <button id="dkPrev" title="上一章">‹</button>
+  <div class="sep"></div>
+  <button id="dkTts" title="朗读本章">🔊</button>
+  <button id="dkMark" title="划线">✎</button>
+  <button id="dkCard2" title="金句卡片">❖</button>
+  <button id="dkSet" title="设置">Aa</button>
+  <div class="sep"></div>
+  <button id="dkNext" title="下一章">›</button>
 </div>
-<div class="wrap">
 
-<div class="notice">🧠 本多媒体书含 10 节课 · 16 个互动游戏 · 7 个精讲视频 · 语音领读 · 12 枚成就徽章。前 7 节免费试读，解锁全部后可玩所有游戏、收集全部徽章。管理员账号可直读全书。</div>
-
-<div class="hero">
-  <img src="art_cover.jpg" alt="封面">
-  <div class="mask"></div>
-  <div class="txt">
-    <h1>被讨厌的勇气</h1>
-    <p>岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离</p>
-    <span class="tag">课题分离</span><span class="tag">目的论</span><span class="tag">自卑感</span><span class="tag">共同体感觉</span><span class="tag">活在当下</span>
+<div class="sheet" id="tocSheet">
+  <div class="mask" data-close="tocSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>目录</h3><button class="ic" data-close="tocSheet">✕</button></div>
+    <div id="tocList"></div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">📖 开场 · 本书速览</div>
-  <div class="card">
-    <p><span class="q">《被讨厌的勇气》</span>　·　岸见一郎 × 古贺史健 · 阿德勒心理学 · 课题分离</p>
-    <p>共 10 节课：图 · 声 · 影 · 互动一体，每节课末有速测，读完全书可收全部徽章。</p>
-    <div class="audio-row">
-      <button class="btn" onclick="playVoice('voice_open')">▶ 语音领读 · 序章</button>
-      <button class="btn ghost" onclick="toggleBgm()">🎵 背景音乐</button>
+<div class="sheet" id="setSheet">
+  <div class="mask" data-close="setSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>阅读设置</h3><button class="ic" data-close="setSheet">✕</button></div>
+    <div class="setRow">
+      <div class="lb">字号<small>正文缩放</small></div>
+      <div class="stepper"><button id="fsMinus">A−</button><span id="fsVal">18</span><button id="fsPlus">A+</button></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">主题<small>夜读 / 纸感 / 护眼</small></div>
+      <div class="seg" id="themeSeg">
+        <b data-th="ink">墨黑</b><b data-th="paper">纸感</b><b data-th="green">护眼</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">朗读语速<small>跟读 / 听书</small></div>
+      <div class="seg" id="rateSeg">
+        <b data-rt="0.85">慢</b><b data-rt="1">常速</b><b data-rt="1.2">快</b>
+      </div>
+    </div>
+    <div class="setRow">
+      <div class="lb">连续听书<small>一章读完自动接下一章</small></div>
+      <div class="seg" id="autoSeg"><b data-auto="0">关</b><b data-auto="1">开</b></div>
+    </div>
+    <div class="setRow" id="bgmRow">
+      <div class="lb">背景音乐<small>低音量环境音，随书播放</small></div>
+      <div class="seg" id="bgmSeg"><b data-bgm="0">关</b><b data-bgm="1">开</b></div>
+    </div>
+    <div class="setRow">
+      <div class="lb">本章标注<small>点句子即可划线收藏</small></div>
+      <div class="stepper"><span id="markCount">0 条</span></div>
     </div>
   </div>
 </div>
 
-<div class="sec">
-  <div class="sec-t">第 1 课 · 目的论（免费）</div>
-  <div class="card">
-    <h3>理解 · 过去不能决定现在</h3>
-    <p><span class="q">阿德勒：你的不幸，是你自己选择的。不是因为过去创伤，而是因为"现在的目的"——害怕改变、不想努力，所以拿过去当借口。目的论：现在，由你决定。</span></p>
-    <div class="imgbox"><img src="art_cover.jpg" alt="青年与哲人"></div>
-    <div class="mini">🎭 <b>关键：</b>决定你的不是经历，而是你赋予经历的意义。</div>
-    <button class="btn" onclick="openGame(0)">🎮 练习：游戏「目的论」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 2 课 · 一切烦恼来自人际关系（免费）</div>
-  <div class="card">
-    <h3>理解 · 烦恼的根源是"比较"</h3>
-    <p><span class="q">只要有人存在，就有人际关系，就有烦恼。自卑感来自和他人比较。而"竞争"让人把世界当成战场，处处是敌人。跳出竞争，世界就是伙伴。</span></p>
-    <div class="imgbox"><img src="art_purpose.jpg" alt="目的论"></div>
-    <div class="mini">🤝 <b>关键：</b>敌人是自己制造的，世界本无敌人。</div>
-    <button class="btn" onclick="openGame(1)">🎮 练习：游戏「人际关系」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 3 课 · 课题分离（免费）</div>
-  <div class="card">
-    <h3>理解 · 这是谁的课题？</h3>
-    <p><span class="q">区分课题：这件事的结果由谁承担，就是谁的课题。别人的评价、讨厌、期待——是别人的课题。怎么活——是我的课题。分清了，烦恼减半。</span></p>
-    <div class="imgbox"><img src="art_task.jpg" alt="课题分离"></div>
-    <div class="mini">✂️ <b>关键：</b>不干涉别人的课题，也不让别人干涉我的课题。</div>
-    <button class="btn" onclick="openGame(2)">🎮 练习：游戏「课题分离」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 4 课 · 自卑感不是病（免费）</div>
-  <div class="card">
-    <h3>理解 · 自卑是改变的起点</h3>
-    <p><span class="q">自卑感人人都有，是追求进步的起点。但"自卑情结"是拿自卑当借口不改变；"优越情结"是虚假的优越（炫耀）。健康的自卑：承认不足，努力成长。</span></p>
-    <div class="imgbox"><img src="art_inferiority.jpg" alt="自卑感"></div>
-    <div class="mini">🌱 <b>关键：</b>健全的自卑感，来自与"理想的自己"比较。</div>
-    <button class="btn" onclick="openGame(3)">🎮 练习：游戏「自卑感」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 5 课 · 共同体感觉（免费）</div>
-  <div class="card">
-    <h3>理解 · 归属感来自贡献</h3>
-    <p><span class="q">幸福不是被认可，而是有贡献感——我对他人有用。把"我"放到"我们"中：家庭、职场、社会。归属感靠"他者贡献"获得，不需要讨好任何人。</span></p>
-    <div class="imgbox"><img src="art_community.jpg" alt="共同体感觉"></div>
-    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1kqjdzpEiU&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
-    <div class="mini">🏡 <b>关键：</b>贡献感，是通往幸福的钥匙。</div>
-    <button class="btn" onclick="openGame(4)">🎮 练习：游戏「共同体感觉」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 6 课 · 横向关系（免费）</div>
-  <div class="card">
-    <h3>理解 · 表扬也是操控</h3>
-    <p><span class="q">纵向关系=上下级（表扬/批评都是操控）；横向关系=平等（鼓励/感谢是交流）。"你很棒"是操控，"谢谢你"是平等。用横向关系，人人都是伙伴。</span></p>
-    <div class="imgbox"><img src="art_horizontal.jpg" alt="横向关系"></div>
-    <div class="mini">⚖️ <b>关键：</b>不表扬，不批评；要感谢，要鼓励。</div>
-    <button class="btn" onclick="openGame(5)">🎮 练习：游戏「横向关系」</button>
-  </div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">第 7 课 · 系统全览（免费）</div>
-  <div class="card">
-    <h3>理解 · 五夜对话的闭环</h3>
-    <p><span class="q">目的论（重新选择）→ 课题分离（分清边界）→ 自卑超越（接纳起点）→ 共同体感觉（贡献归属）→ 横向关系（平等自由）。五步，从内耗到自由。</span></p>
-    <div class="imgbox"><img src="art_relation.jpg" alt="人际关系"></div>
-    <div class="mini">🧭 <b>关键：</b>自由，就是不再寻求认可。</div>
-    <button class="btn" onclick="openGame(6)">🎮 练习：游戏「决策演练」</button>
-  </div>
-</div>
-
-<div class="sec" id="locked">
-  <div class="sec-t">第 8-10 课 · 付费内容</div>
-  <div class="card lock">🔒 本节为付费内容 · 解锁后可阅读：活在当下、被讨厌的勇气、总结复盘 + 全部游戏与徽章</div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🔓 解锁 · 开通全部内容</div>
-  <div class="card">
-    <p style="font-size:14px">解锁你将获得：第 8-10 课完整内容（活在当下、被讨厌的勇气、总结复盘）+ 全部 16 个互动游戏 + 全部 12 枚徽章 + 深度精读视频。</p>
-    <input type="text" id="codeIn" placeholder="输入激活码（如 XQ2026 开头的激活码）">
-    <div class="audio-row">
-      <button class="btn" onclick="tryUnlock()">🔓 解锁全书</button>
-      <button class="btn ghost" onclick="openAdmin()">🔑 管理员入口</button>
+<div class="sheet" id="meSheet">
+  <div class="mask" data-close="meSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>我的阅读宇宙</h3><button class="ic" data-close="meSheet">✕</button></div>
+    <div style="text-align:center;margin:8px 0 0">
+      <div class="ptsBig" id="mePts">0</div>
+      <div style="font-size:10.5px;color:var(--dim);letter-spacing:.2em;margin-top:7px">累计积分</div>
     </div>
-    <div id="unlockMsg"></div>
+    <div class="meRow" id="meRow"></div>
+    <button class="checkBtn" id="btnCheck">今日签到 +5</button>
+    <div class="zoneHead" style="margin-top:20px">成就墙 · <span id="achCnt" style="color:var(--gold)">0</span></div>
+    <div class="achWrap" id="achWrap"></div>
+    <p class="hint" style="margin-top:16px;text-align:left">积分规则：读一章 +10 · 速测全对 +15 · 划线 +2 · 读完一本 +50 · 每日签到 +5（连读 7 天 +20）</p>
   </div>
 </div>
 
-<div class="sec" id="secExtra" style="display:none">
-  <div class="sec-t">第 8 课 · 活在当下</div>
-  <div class="card">
-    <h3>理解 · 人生是连续的刹那</h3>
-    <p><span class="q">人生不是登山（目标达成才幸福），而是跳舞——每个当下都是完整的。计划是必要，但不要沉迷"未来幸福"。认真过好"此时此刻"，幸福就在当下。</span></p>
-    <div class="video"><iframe src="https://player.bilibili.com/player.html?bvid=BV1woRDBUEwo&page=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div>
-    <div class="mini">⏳ <b>关键：</b>聚焦此时此刻，认真而谨慎地做好现在能做的事。</div>
-    <button class="btn" onclick="openGame(7)">🎮 练习：游戏「生存法则」</button>
-  </div>
-
-  <div class="sec-t">第 9 课 · 被讨厌的勇气</div>
-  <div class="card">
-    <h3>理解 · 自由就是被别人讨厌</h3>
-    <p><span class="q">不害怕被讨厌，是自由的代价。课题分离的极致：别人怎么看我，是别人的课题。我怎么做，是我的课题。敢于被人讨厌，才能真正为自己而活。</span></p>
-    <div class="mini">🛡️ <b>关键：</b>自由 = 被别人讨厌的勇气。</div>
-    <button class="btn" onclick="openGame(8)">🎮 练习：游戏「术语配对」</button>
-  </div>
-
-  <div class="sec-t">第 10 课 · 总结复盘（附行动清单）</div>
-  <div class="card">
-    <h3>理解 · 课题分离 · 当下 · 自由</h3>
-    <p>分课题 → 转自卑 → 去贡献 → 敢被讨厌 → 活当下，五步闭环，一生践行。</p>
-    <div class="imgbox"><img src="art_checklist.jpg" alt="行动清单"></div>
-    <table>
-      <tr><th>步骤</th><th>行动</th></tr>
-      <tr><td>1</td><td>写下最近一个烦恼，问：这是谁的课题</td></tr>
-      <tr><td>2</td><td>把"竞争心态"换成"伙伴心态"</td></tr>
-      <tr><td>3</td><td>今天做一件对他人有用的小事</td></tr>
-      <tr><td>4</td><td>练习说"不"，不解释</td></tr>
-      <tr><td>5</td><td>每天留 10 分钟只专注当下</td></tr>
-      <tr><td>6</td><td>睡前问：今天我为自己活了吗</td></tr>
-    </table>
-    <button class="btn" onclick="openGame(15)">🎮 终局测验：阿德勒大师挑战</button>
+<div class="sheet" id="cardSheet">
+  <div class="mask" data-close="cardSheet"></div>
+  <div class="panel">
+    <div class="ph"><h3>金句卡片</h3><button class="ic" data-close="cardSheet">✕</button></div>
+    <canvas id="cardCv" width="1080" height="1440"></canvas>
+    <div class="cardActs">
+      <button class="ghost" id="btnSwapQuote">换一句</button>
+      <button class="primary" id="btnDownload">保存图片</button>
+    </div>
   </div>
 </div>
 
+<div id="recap">
+  <div class="rcSegs" id="rcSegs"></div>
+  <button class="rcClose" id="rcClose">✕</button>
+  <div class="rcFoot">熙祺智书 · 60 秒回顾</div>
 </div>
+<div id="toast"></div>
 
-<div class="sec">
-  <div class="sec-t">🎮 游戏大厅（16 个互动游戏）</div>
-  <div class="games" id="gameHall"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">🏅 成就徽章（12 枚）</div>
-  <div class="badges" id="badgeBox"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-t">📌 更多推荐</div>
-  <div class="card">
-    <p class="muted">本书出自「熙祺智书」心灵成长专题 · 心理自救。配套阅读：《自卑与超越》《活出生命的意义》《少有人走的路》。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal">
-  <div class="mbox" id="mbox"></div>
-</div>
-
-<audio id="bgm" loop preload="auto"><source src="bgm.wav" type="audio/wav"></audio>
-<audio id="voice"><source id="voiceSrc" type="audio/wav"></audio>
-
+<script id="bookData" type="application/json">{"slug": "courage-to-be-disliked", "title": "被讨厌的勇气", "author": "岸见一郎 / 古贺史健 · 著", "tags": ["阿德勒", "人际关系", "课题分离", "自我成长"], "intro": "一个哲人和一个青年，在一间屋子里谈了五个夜晚。青年带着整套反驳来踢馆：过去怎么可能不影响现在？人怎么可能不在乎别人怎么看？哲人一刀一刀拆：先松开“过去决定我”，再松开“别人评价我”，最后把人生的位置从“被看见”挪到“在贡献”。", "cover": "art_cover.jpg", "chapters": [{"n": 1, "t": "五个夜晚", "h": "一本哲学书，用两个人在房间里吵架的方式写成", "ico": "🌙", "img": "art_nights.jpg", "mini": "一个相信“人可以被改变”的哲人，一个认定“我就是我、改不了”的青年，在一间屋子里谈了五个夜晚。全书没有论述，只有对话。", "paras": [[{"t": "这本书没有一个字是“讲授”。它的形式是两个人在一间屋子里谈话，一共五个夜晚。", "q": false}], [{"t": "哲人是一位研究阿德勒心理学的学者；青年是个普通的图书管理员，二十几岁，觉得自己活得失败。", "q": false}], [{"t": "青年不是来求教的，是来踢馆的。他带着一整套反驳：人怎么可能想改就改？过去的事怎么可能不影响现在？", "q": false}], [{"t": "所以这本书读起来像旁听一场辩论。哲人每给一个说法，青年就顶回去一句；顶不住的地方，就是读者心里那个“可是”。", "q": false}], [{"t": "书里的对话有一种少见的好处：它不装。青年会说“这太理想化了”“这在现实里行不通”，而这些话正是我们想说的。", "q": false}], [{"t": "两个人谈的不是玄学，是具体处境：被上司否定、被父母安排、怕被人讨厌、觉得自己不如别人。", "q": false}], [{"t": "阿德勒（1870—1937）是奥地利人，个体心理学的创立者。他 1911 年与弗洛伊德分裂，之后走了一条相反的路：弗洛伊德往过去看，他往目的看。", "q": false}], [{"t": "岸见一郎与古贺史健把阿德勒的思想写成了这本对话录，2013 年在日本出版，之后长期在畅销榜上。它的传播靠的不是理论完整，是那些“被说中了”的瞬间。", "q": false}], [{"t": "五个夜晚有一条清晰的线：第一夜破“过去决定现在”，第二夜讲人际关系，第三夜讲课题分离，第四夜讲横向关系，第五夜讲共同体感觉与当下。", "q": false}], [{"t": "这条线是有讲究的：先拆掉你对自己的判决，再告诉你判决是怎么在关系里形成的，最后给你一套可以今天就用做法。", "q": false}], [{"t": "读法建议：不要一次读完。一夜读完，合上书，想一件今天让你难受的事，用这一夜的说法重新看它一遍。", "q": false}], [{"t": "阿德勒创立的学派叫“个体心理学”。这个“个体”不是“个人主义”，原意是“不可分割”——他认为人不能被拆成身体、情绪、社会关系几块来看。", "q": false}], [{"t": "书里之所以用对话，是因为阿德勒本人就反对灌输。他早年在维也纳的诊所里做咨询，靠的是一问一答，让人自己看见自己的推论。", "q": false}], [{"t": "哲人在书里有一个固定动作：先承认青年说得对，再把那句“对”往下推一层。这个动作本身就是示范——不争位次，才有对话。", "q": false}], [{"t": "书的日文原版出版于 2013 年。它在本土长期在榜，后来被译成多种语言。真正让它传开的，是读者在书里认出了自己。", "q": false}], [{"t": "读这本书最好的位置，是把它当成一面镜子而不是一本教材：凡是读到你想反驳的地方，那里往往就是你卡住的地方。", "q": false}], [{"t": "书里还有一个细节：哲人从不让青年“先相信”，他要青年先看见自己已经在用的那套逻辑。看见，比相信有用。", "q": false}], [{"t": "重要的不是被给予了什么，而是如何利用被给予的东西。", "q": true}]], "game": 0, "gameIndex": 0}, {"n": 2, "t": "原因论与目的论", "h": "“因为过去那样，所以我现在这样”是一种解释，不是事实", "ico": "🎭", "img": "art_purpose.jpg", "mini": "哲人第一刀砍向“原因论”：过去的事确实发生过，但把它当成“现在的唯一原因”，是一种方便的解释，也是一种免责。", "paras": [[{"t": "第一夜最锋利的一刀，砍向“原因论”：因为过去那样，所以我现在这样。", "q": false}], [{"t": "哲人不否认过去发生过。他否认的是“过去是唯一原因”这个推论——因为同样的过去，不同的人活出了不同的人生。", "q": false}], [{"t": "他提出另一套看法：目的论。不是“过去推着你走”，而是“你此刻在朝着某个目的走，于是你挑选了某种解释”。", "q": false}], [{"t": "书里最典型的例子是“脸红恐惧症”：一个女孩想向喜欢的男生表白，却一见他就脸红。用原因论看，是“脸红导致我不敢表白”。", "q": false}], [{"t": "用目的论看，顺序反了：她其实害怕被拒绝，于是“脸红”成了一个体面的理由——不是脸红让我不能表白，是我需要脸红来不必表白。", "q": false}], [{"t": "这个解释听起来有点冷，但它的用处很大：它把“我没有办法”换成了“我在保护自己”，而后者是可以改的。", "q": false}], [{"t": "愤怒的例子更狠。青年说，有人在路上撞了他，他立刻火冒三丈，这总是被激起的吧？", "q": false}], [{"t": "哲人说，愤怒是被“制造”出来的。母亲正在训孩子，电话响了，是上司；她立刻换成客气的语气；挂了电话，火又回来。愤怒不是不能停，是需要时才打开。", "q": false}], [{"t": "这个例子不好受，但它给了一个自由：情绪不是天气，情绪有时候是工具。", "q": false}], [{"t": "哲人也强调，目的论不是“你活该”。它的意思是：你现在也在做选择，哪怕你没意识到。", "q": false}], [{"t": "书里还有一句常被引用的话：重要的不是被给予了什么，而是如何利用被给予的东西。", "q": false}], [{"t": "所以第一夜结束时，青年没有被说服，但他动摇了。动摇就是这本书要的第一个效果：先松开“我改不了”的那块石头。", "q": false}], [{"t": "阿德勒与弗洛伊德的分裂不是小事。1911 年他离开维也纳精神分析学会，核心分歧之一就是：人到底是被过去推动，还是被目标牵引。", "q": false}], [{"t": "目的论常被误读成“责怪受害者”。书里反复澄清：它的意思不是“你活该”，而是“你现在仍在参与自己的处境”，所以仍有改动的一格。", "q": false}], [{"t": "哲人还有一句话很重要：不是过去的事件本身，而是你对事件的解释，决定了它对你的作用。解释可以换，作用就可以换。", "q": false}], [{"t": "用目的论看自己，有一个实用的问题：我现在这个反应，帮我避免了什么？答案常常是“避免了被拒绝”“避免了承认我不行”。", "q": false}], [{"t": "这个问题不温柔，但它能让人从“我没有办法”走到“我在保护自己”，而保护的方式是可以改的。", "q": false}], [{"t": "哲人提醒：目的论不是万能解释。它只是一把钥匙，用来打开“我还有选择”这一格，而不是用来给别人定罪。", "q": false}], [{"t": "不是世界怎么了，而是你怎么看这个世界。", "q": true}]], "game": 1, "gameIndex": 1}, {"n": 3, "t": "一切烦恼都是人际关系的烦恼", "h": "阿德勒的原话，听着绝对，其实很具体", "ico": "🧍", "img": "art_relation.jpg", "mini": "阿德勒说：人的一切烦恼都来自人际关系。这句话听着夸张，但你把它套在自己的烦心事上，会发现几乎没有例外。", "paras": [[{"t": "第二夜开场，哲人抛出一句阿德勒的原话：人的一切烦恼，都来自人际关系。", "q": false}], [{"t": "这句话听着太绝对，所以青年立刻反驳：那我的自卑、我的焦虑、我的不甘心，难道都是别人造成的？", "q": false}], [{"t": "哲人没有退，他让青年把烦心事一件件摆出来：怕被同事看不起、怕父母失望、怕朋友觉得自己混得差、怕喜欢的人不喜欢自己。", "q": false}], [{"t": "摆完之后，几乎没有一件是“关起门来自己和自己”的。每一件都指向一个具体的人，或者一群想象中的观众。", "q": false}], [{"t": "他补了一句更细的：孤独也不是“没有人”，孤独是“觉得自己被排除在关系之外”。所以孤独也是一种人际关系。", "q": false}], [{"t": "这个说法对今天的人特别扎心：社交软件让“被看见”变得容易，也让“被比较”变得无处不在。", "q": false}], [{"t": "哲人不是要你“别在乎别人”。他说的是：人在关系里才有烦恼，也只有在关系里才能解决烦恼。", "q": false}], [{"t": "书里有一个区分很关键：自卑本身不是问题，“不想在关系里落后”的竞争心才是。人一进入比较，就开始痛。", "q": false}], [{"t": "他还说，人不是要“赢过所有人”，而是要“被当作一个人对待”。前者是战场，后者是关系。", "q": false}], [{"t": "这一夜之后，青年承认了一件事：他所有的“我不行”，背后都站着一个“别人会怎么看”。", "q": false}], [{"t": "承认这一点不舒服，但它有价值：它把问题从“我有病”换成了“我在关系里卡住了”，后者有路可走。", "q": false}], [{"t": "阿德勒用“生活样式”这个词描述一个人处理关系的习惯：怎么看待自己、怎么看待别人、怎么应对冲突。它是学来的，所以也能改。", "q": false}], [{"t": "书里青年讲自己羡慕别人：同事升职、朋友买房、同学结婚。哲人问他：你羡慕的是那些东西，还是“被人看见”？", "q": false}], [{"t": "这个追问很关键。人常说“我想要钱”“我想要成功”，往下一层，常常是“我想被当作重要的人”。", "q": false}], [{"t": "阿德勒不否认这种渴望。他说，人本来就是关系动物，渴望被看见不是虚荣，是基本需求；问题在于把它变成唯一的尺子。", "q": false}], [{"t": "当“被看见”成为唯一尺度，人就会把每一段关系都变成评审现场：对方的一个表情、一句回复，都能决定你今天的分值。", "q": false}], [{"t": "书里说，人最难的不是“被别人讨厌”，是“被自己讨厌”。前者是外部评价，后者是你把外部的尺子搬进了屋里。", "q": false}], [{"t": "人的一切烦恼，都来自人际关系。", "q": true}]], "game": 2, "gameIndex": 2}, {"n": 4, "t": "自卑感与自卑情结", "h": "一个是油门，一个是手刹", "ico": "🪞", "img": "art_inferior.jpg", "mini": "阿德勒把“自卑感”看成中性的事实：人都想变强，发现自己不足就会不安。问题出在“自卑情结”——把自卑当成不去行动的借口。", "paras": [[{"t": "阿德勒对“自卑”的处理，和大众理解很不一样。他说，自卑感是中性的事实：人都想变强，一发现自己不足，就会不安。", "q": false}], [{"t": "这种不安是油门。它推着人去学、去练、去靠近别人。阿德勒甚至说，文明本身就是对“不足”的回应。", "q": false}], [{"t": "问题出在第二步：自卑情结。它不是“我不够好”，而是“因为我不好，所以我什么也做不了”。", "q": false}], [{"t": "书里举的例子很典型：一个人说“我学历低，所以我找不到好工作”。前半句是事实，后半句是判决，中间那一步是被偷偷加上去的。", "q": false}], [{"t": "哲人说，自卑情结最舒服的地方，是它替你免了责：不是我做不到，是我条件不行。于是人就可以停在原地，还显得很无辜。", "q": false}], [{"t": "还有第三种，优越情结。它看起来是反面，其实是同一枚硬币：必须显得比别人强，才能不看自己的虚。", "q": false}], [{"t": "书里写得很细：优越情结的人常常要“夸耀不幸”——把自己的苦说得比别人重，用苦难换关注；或者反过来，靠贬低别人来抬高自己。", "q": false}], [{"t": "这两条路都不通向关系，只通向比较。比较一旦开始，人就永远在输，因为总有人更强。", "q": false}], [{"t": "哲人给出的转向很朴素：从“我比别人差多少”换成“我今天能往前一点吗”。前者的坐标是别人，后者的坐标是昨天的自己。", "q": false}], [{"t": "他还提醒，自卑感不会消失，也不需要消失。它一直在，像仪表盘上的灯；灯亮着，说明你还在往前走。", "q": false}], [{"t": "阿德勒有一句常被引用的话：健全的自卑感不是来自与别人的比较，而是来自与“理想的自己”比较。", "q": false}], [{"t": "这句话的分寸很细：与理想自我比，会产生方向；与他人比，会产生敌意。前者让你想变强，后者让你想让人变弱。", "q": false}], [{"t": "书里还提到“自卑感的补偿”：人发现自己不足，会想办法补上。补得上就成长，补不上就找替代——贬低别人、逃避、装强。", "q": false}], [{"t": "所以自卑感本身不可怕，可怕的是它被用来做“不行动”的理由。一旦成了理由，它就从仪表盘变成了刹车。", "q": false}], [{"t": "哲人给的自检问题是：我这件事没做，是因为我不能，还是因为我不想承担做了之后的后果？", "q": false}], [{"t": "阿德勒把“追求优越”看作人的基本动力。动力本身没有错，错的是把优越理解成“压过别人”，而不是“比昨天多走一步”。", "q": false}], [{"t": "健全的自卑感不是来自与别人的比较，而是来自与理想的自己比较。", "q": true}]], "game": 3, "gameIndex": 3}, {"n": 5, "t": "课题分离", "h": "先问一句：这件事的后果，最后由谁承担", "ico": "🧷", "img": "art_separation.jpg", "mini": "课题分离是全书最实用的一把刀：判断一件事是谁的课题，只看结果最后由谁承担。你的课题你负责，别人的课题你不越界。", "paras": [[{"t": "第三夜讲的是全书最实用的一把刀：课题分离。", "q": false}], [{"t": "判断方法只有一句：这件事的后果，最后由谁来承担？谁承担，就是谁的课题。", "q": false}], [{"t": "孩子不写作业，后果由孩子承担（成绩、老师、自己的感受），所以那是孩子的课题；父母的责任是提供环境与提醒，不是替他把作业写完。", "q": false}], [{"t": "书里用了一句很土的话：可以把马带到水边，但不能强迫它喝水。", "q": false}], [{"t": "这句话最难的地方在于，它同时要求两件事：你要真的把马带到水边（不能放任），又真的要接受它可能不喝（不能强迫）。", "q": false}], [{"t": "上司的例子也一样。你可以把方案做好、把话讲清，但上司怎么评价，是上司的课题。你越界去改造他的评价，只会把自己搭进去。", "q": false}], [{"t": "哲人说，很多人的累，不是事多，是“替别人承担了别人的课题”，还替得理直气壮。", "q": false}], [{"t": "反过来还有一层：你也不用把“别人怎么看我”当成自己的课题。别人怎么看你，用的是他的经验、他的偏见、他的心情，你既管不了，也不必管。", "q": false}], [{"t": "这句话容易被听成“自私”。书里特意澄清：课题分离不是不关心，是先分清边界，再在边界内尽力。", "q": false}], [{"t": "他还给了一个检验：当你焦虑时，问自己“我在替谁操心”。答案常常是别人，而那个人根本没请你操心。", "q": false}], [{"t": "第三夜结束时，青年第一次感到轻松，也第一次感到害怕：如果不管别人，我是不是会变成一个冷漠的人？", "q": false}], [{"t": "哲人的回答很关键：不会。分清边界之后，你才有余力真正去帮，而不是一边帮一边怨。", "q": false}], [{"t": "课题分离还有一个常被忽略的方向：不要把自己的课题推给别人。“我不行，你来替我做”也是一种越界。", "q": false}], [{"t": "书里的标准始终是同一个：后果谁承担。你替孩子写作业，后果他承担，但过程你承担了——关系就在这种错位里变得黏稠。", "q": false}], [{"t": "哲人说，真正的帮助是“在旁边”，不是“在上面”，也不是“替他去”。在旁边意味着：你需要时我在，你不需要时我不闯进去。", "q": false}], [{"t": "这一点和后面的横向关系接得上：只有承认对方是能承担自己课题的人，你才会真的站在旁边，而不是站在上面。", "q": false}], [{"t": "青年在这里问：那看着亲人走错路也不管吗？哲人的回答是：你可以说，可以说得很清楚，但说完要放手。", "q": false}], [{"t": "课题分离之后，还有一个动作叫“交付”：把自己的课题做到位，然后允许结果不如预期。做到位是责任，结果不是。", "q": false}], [{"t": "可以把马带到水边，但不能强迫它喝水。", "q": true}]], "game": 4, "gameIndex": 4}, {"n": 6, "t": "被讨厌的勇气", "h": "自由不是“想干什么就干什么”，是“敢承担被讨厌的代价”", "ico": "🛡", "img": "art_freedom.jpg", "mini": "你想让所有人满意，就等于把人生的方向盘交到所有人手里。所谓“被讨厌的勇气”，不是去招人厌，而是接受“总有人不喜欢我”这件事。", "paras": [[{"t": "第四夜前半段，哲人把话说得很直：如果你无法不在意别人的评价，你就无法自由。", "q": false}], [{"t": "他先拆掉一个误解：自由不是“想干什么就干什么”。那是任性，任性的人往往最在意别人的眼光。", "q": false}], [{"t": "他给的定义是：自由是“按自己的方式活”，而它的代价，是总有人不喜欢你。", "q": false}], [{"t": "书里把这叫“被讨厌的勇气”。注意，它不是“去讨人厌”，它是“接受被讨厌的可能，然后仍然按自己的判断活”。", "q": false}], [{"t": "青年在这里最难受。他说，我从小到大都在让人满意：父母、老师、领导，连同事的活我都抢着干。", "q": false}], [{"t": "哲人问他：那你满意吗？青年沉默。这就是书里最狠的地方：讨好换来的不是关系，是疲惫。", "q": false}], [{"t": "他提出“认可欲求”这个概念：人都想被认可，但如果把“被认可”当成活着的条件，你的一生就变成了别人评价的应答机。", "q": false}], [{"t": "书里有一句话值得抄下来：为了不被讨厌而活，等于把人生交给别人。", "q": false}], [{"t": "哲人还讲了一个具体的画面：一个人走在路上，怕别人看他穿得不好；其实路人只看他一眼，就想着自己的事。我们想象中的审判庭，多半是空的。", "q": false}], [{"t": "这不是要你“不在乎任何人”。它是说：在乎可以，但不能把判断权交出去。", "q": false}], [{"t": "书里给了一个更稳的替代：把“他们会怎么看我”换成“我自己怎么看这件事”。", "q": false}], [{"t": "青年问：那被讨厌了怎么办？哲人说，会难受，但你还在。难受不等于错。", "q": false}], [{"t": "这一夜的结论是：勇气不是“不怕”，是“怕，但还是按自己的判断做”。", "q": false}], [{"t": "青年在书里讲过一件小事：同事让他帮忙，他明明很累，还是答应了；回家后越想越气，气同事，也气自己。", "q": false}], [{"t": "哲人说，这不是善良，这是“不敢被讨厌”。你答应的那一刻，就把自己的边界交出去了，后面的气是账单。", "q": false}], [{"t": "书里没有教人“拒绝一切”。它教的是一个顺序：先问自己愿不愿意，再决定怎么表达；而不是先答应，再抱怨。", "q": false}], [{"t": "被讨厌的勇气也不是一次练成。它更像肌肉：从一件小事开始，比如今天不回一条不重要的消息，看看天会不会塌。", "q": false}], [{"t": "天通常不会塌。人会发现，那些真正的关系经得起你说“不”，经不起的，本来也不是关系。", "q": false}], [{"t": "青年问：如果我按自己的判断活，关系会不会都散了？哲人说，会散一些，但留下的那些，才是真的在和你说话。", "q": false}], [{"t": "自由就是被别人讨厌。", "q": true}]], "game": 5, "gameIndex": 5}, {"n": 7, "t": "权力斗争与横向关系", "h": "一开口就赢的人，往往输了关系", "ico": "⚔", "img": "art_power.jpg", "mini": "第四夜的另一半讲关系里的“位次”：纵向关系里，人忙着争高下、争对错；横向关系里，人才有可能真的听见对方。", "paras": [[{"t": "书里对“吵架”的分析很实用：人际关系一旦进入权力斗争，目的就从“解决问题”变成了“赢”。", "q": false}], [{"t": "赢了会怎样？赢了争论，输掉关系；对方表面服了，心里记账。下次他用别的方式赢回来。", "q": false}], [{"t": "哲人说，愤怒在这类斗争里是工具：声音大、脸色沉，是为了让对方退。真正想解决问题的人，语气往往更平。", "q": false}], [{"t": "他还讲了一个细节：认错不等于认输。承认“这件事我处理得不好”，是事实判断；认输是位次判断。两者混在一起，人就不肯认错。", "q": false}], [{"t": "接着是本书另一个关键概念：纵向关系与横向关系。", "q": false}], [{"t": "纵向关系里，人是有高低上下的：上级与下级、评价者与被评价者、成功者与失败者。奖惩、表扬、批评，都建立在这条纵轴上。", "q": false}], [{"t": "横向关系里，人是“不同但平等”的：你是上司，我是下属，这是分工不同，不是人格高低。", "q": false}], [{"t": "书里对“表扬”说了一句很反直觉的话：表扬也是一种评价，而评价来自纵向关系。你表扬他，说明你站在上面看他。", "q": false}], [{"t": "这不是说不能肯定别人。它说的是：把“你真棒”换成“这件事你处理得很细，我学到了”，关系就从上下变成了并排。", "q": false}], [{"t": "哲人还给了一个可操作的做法：用“我”开头表达需求，而不是用“你”开头下判断。", "q": false}], [{"t": "“你总是迟到”是判决；“你迟到的时候我会担心进度”是信息。前者引发防御，后者才可能被听见。", "q": false}], [{"t": "这一夜结束时，青年意识到：他一直在关系里争位次，所以每一句话都像在打仗。", "q": false}], [{"t": "书里给“横向关系”补了一个具体标准：在这段关系里，你能不能说出“我需要什么”，而不是只能说出“你应该怎样”。", "q": false}], [{"t": "还有一个标准：对方犯错时，你是想纠正他，还是想让他丢脸。前者是横向，后者是纵向——纵向关系里，纠正只是罚站的别名。", "q": false}], [{"t": "阿德勒把“竞争”看作纵向关系的产物。竞争的前提是比较，比较的前提是有一条高低线。", "q": false}], [{"t": "横向关系不是没有分工。上司仍然下指令，老师仍然打分；区别在于，他们不把分工当成人的等级。", "q": false}], [{"t": "这一点在家庭里最难。父母很容易把“我吃过的盐比你吃过的饭多”当成纵轴，于是孩子听到的每一句话都像审判。", "q": false}], [{"t": "横向关系最难的一步，是承认对方也可以是对的。不是各让一半，而是承认“我们看的是不同的面”。", "q": false}], [{"t": "表扬也是一种评价，而评价来自纵向关系。", "q": true}]], "game": 6, "gameIndex": 6}, {"n": 8, "t": "共同体感觉", "h": "从“我”到“我们”，但你不是世界的中心", "ico": "🤝", "img": "art_community.jpg", "mini": "第五夜给出全书的目标：共同体感觉。它不是集体主义，也不是讨好，而是“我在这里，我对这里有贡献”。", "paras": [[{"t": "第五夜是全书的目的地：共同体感觉（Gemeinschaftsgefühl）。这个德文词，阿德勒用它指“把他人看作伙伴，并感到自己属于其中”。", "q": false}], [{"t": "书里特意澄清：共同体感觉不是集体主义。集体主义要求你服从，共同体感觉要求你先作为一个人被看见。", "q": false}], [{"t": "它也不是“以我为中心”。哲人说，觉得自己是中心的人，其实最孤独——因为世界必须围着他转，他才安全。", "q": false}], [{"t": "他给了一个转换：从“世界能给我什么”换成“我能为这里做什么”。这不是道德要求，是心理位置的变化。", "q": false}], [{"t": "位置一变，人就不再用“别人是否重视我”来衡量自己，而用“我是否在贡献”。", "q": false}], [{"t": "书里把这条路拆成三步：自我接纳、他者信赖、他者贡献。", "q": false}], [{"t": "自我接纳，不是自我肯定。自我肯定是“我能行”；自我接纳是“我现在就是这样，能做的先做，做不到的先承认”。", "q": false}], [{"t": "他者信赖，是在没有担保的情况下选择相信。哲人承认这有风险，但他说，没有风险的信赖不叫信赖，叫交易。", "q": false}], [{"t": "他者贡献，不是牺牲。它可以是把一份活干好、把一句话说清、把一个新人带熟。贡献感不需要别人发证书。", "q": false}], [{"t": "书里有一句很重要：幸福就是贡献感。不是被表扬的感觉，是“我对某个人、某件事有用”的感觉。", "q": false}], [{"t": "青年问：如果我的贡献没人看见呢？哲人说，那也成立。贡献感是你自己的判断，不是别人的回执。", "q": false}], [{"t": "这一夜讲完，全书的骨架就完整了：先松开过去，再松开评价，最后把位置从“被看见”挪到“在贡献”。", "q": false}], [{"t": "“自我接纳、他者信赖、他者贡献”这三步，顺序不能倒。没有接纳，信赖会变成讨好；没有信赖，贡献会变成交易。", "q": false}], [{"t": "书里对“他者信赖”有一个限定：它不等于盲目。你可以选择不信某个人，那是判断；但你不必先把所有人当成敌人。", "q": false}], [{"t": "哲人说，信赖的反面不是怀疑，是“设防”。设防的人看似安全，实际上把自己关在了一个很小的房间里。", "q": false}], [{"t": "“他者贡献”也不必宏大。书里举的例子都很小：把工作做好、把话说清、把该做的事做到位。", "q": false}], [{"t": "他还有一句：贡献感不需要别人的回执。你做了，你自己知道；如果一直等回执，你做的其实是要表扬。", "q": false}], [{"t": "书里说，共同体感觉不是“找到一个温暖的团体”，而是“在任何一段具体关系里，先把自己当成一个伙伴”。", "q": false}], [{"t": "幸福就是贡献感。", "q": true}]], "game": 7, "gameIndex": 7}, {"n": 9, "t": "人生是一连串的刹那", "h": "不是登山，是跳舞", "ico": "🕺", "img": "art_dance.jpg", "mini": "书里最容易被忽略、也最有用的一章：人生不是一条通向某个山顶的线，而是一连串此刻。计划式的人生，常常把现在变成准备期。", "paras": [[{"t": "第五夜后半段，哲人给出了一个比喻：人生不是登山，是跳舞。", "q": false}], [{"t": "登山式的人生有一个目标：登顶。于是途中的每一步都只是手段，只有到顶那一刻才算“活过”。", "q": false}], [{"t": "跳舞不一样。跳舞的每一步本身就是完整的，跳完这一段，它已经成立，不需要一个终点来给它发证书。", "q": false}], [{"t": "书里由此说了一句重话：人生最大的谎言，就是不活在“此时此刻”。", "q": false}], [{"t": "这句话不是鸡汤。它指出一种常见的活法：把现在当成“等……之后”的准备期——等考上、等升职、等孩子长大、等退休。", "q": false}], [{"t": "准备期的问题在于，它永远在延期。你在这段时间里不生活，只等待；等到的那天，又开始等下一个。", "q": false}], [{"t": "青年反问：那人就不该有梦想吗？哲人说，可以有，但不要把梦想当成“现在不值得过”的理由。", "q": false}], [{"t": "他还讲了“计划式人生”的幻觉：我们以为人生可以规划，其实能握住的只有当下这一格。", "q": false}], [{"t": "书里有一个细节很动人：他说，即使你的人生现在看起来像一团乱，只要你此刻在认真做一件事，这一刹那就没有白过。", "q": false}], [{"t": "这不是“及时行乐”。它要求你在当下这一格里有判断、有投入、有承担，而不是滑过去。", "q": false}], [{"t": "哲人最后把这套说法收在一句：把“我要去哪里”暂时放下，先问“我此刻在做什么”。", "q": false}], [{"t": "“此时此刻”这一章，书里还有一个区分：行为标准与存在标准。", "q": false}], [{"t": "用行为标准看人，只看他做了什么、产出了多少；用存在标准看人，先承认他在这里，本身就有意义。", "q": false}], [{"t": "这个区分用在孩子和老人身上最明显。孩子还小、老人已老，产出很少，但他们在关系里的存在仍然重要。", "q": false}], [{"t": "哲人说，人对自己也常常只用行为标准：这个月没做出成绩，就觉得自己没价值。于是价值变成了一张月度报表。", "q": false}], [{"t": "把存在标准放回来，不是给自己找借口，而是先把“我在”这一格承认下来，再谈“我做了什么”。", "q": false}], [{"t": "哲人给了一个很具体的练习：吃饭时就吃饭，走路时就走路。听着像废话，但试一天就知道，做到的人很少。", "q": false}], [{"t": "他说，能把一顿饭吃完而不刷手机，就已经在练“此时此刻”了。", "q": false}], [{"t": "人生最大的谎言，就是不活在此时此刻。", "q": true}]], "game": 8, "gameIndex": 8}, {"n": 10, "t": "甘于平凡的勇气", "h": "你不需要变成“特别的人”，才配好好活", "ico": "🌱", "img": "art_ordinary.jpg", "mini": "最后一夜收在一个不太好听的词：平凡。阿德勒的答案不是“你要更努力”，而是“你需要的不是能力，是勇气”。", "paras": [[{"t": "全书最后，青年问了一个很多人都想问的问题：如果我只是个普通人，那我活着算什么？", "q": false}], [{"t": "哲人的回答是“甘于平凡的勇气”。他说，人之所以痛苦，常常是因为把“普通”理解成“失败”。", "q": false}], [{"t": "书里区分了两种追求：一种是想变得特别优秀，一种是想变得特别不幸。两者都在逃离“普通”，都在争取被看见。", "q": false}], [{"t": "他说，普通不是无能。普通是承认自己有边界，然后在边界内把事做好。", "q": false}], [{"t": "这句话对“必须优秀”的一代人格外难。我们从小被教会的是：你要出众，才值得被爱。", "q": false}], [{"t": "哲人把“勇气”重新定义了。他说，你缺的不是能力，是“承认自己现在就是这样，然后仍然往前走”的勇气。", "q": false}], [{"t": "书里回到阿德勒本人：1870 年生于维也纳，1911 年与弗洛伊德分裂，之后独自走了一条路，1937 年在阿伯丁去世。", "q": false}], [{"t": "他一生并不“成功学”。他关心的是普通人如何在具体的关系里少受一点苦，多一点行动。", "q": false}], [{"t": "最后一夜，青年说：我明白了，我明天开始改变。哲人拦住了他：不是明天，是今天。", "q": false}], [{"t": "这个收尾很妙：全书讲了一整夜的“现在”，如果读者合上书说“我以后要……”，那这本书就白读了。", "q": false}], [{"t": "所以哲人给了三件今天就能做的事：把一件替别人操心的课题还回去；用“我”开头说一句真话；把此刻手里这件事做完。", "q": false}], [{"t": "书到这里结束，但它没有给“从此幸福”的承诺。它给的是一种更朴素的可能：你可以不必先变得优秀，才开始生活。", "q": false}], [{"t": "书里对“普通”还有一个补充：普通不等于没有追求，它是把追求放在“今天能做的事”上，而不是放在“必须成为谁”上。", "q": false}], [{"t": "青年最后问：那我还会不甘心吗？哲人没有说不甘会消失。他说，不甘会来，但它不必变成判决。", "q": false}], [{"t": "这也是全书最克制的部分：它不承诺你会成功，也不承诺你会被喜欢；它只承诺一件事——你今天可以换个做法。", "q": false}], [{"t": "阿德勒 1937 年在苏格兰阿伯丁去世，走得很突然。他没看到自己的思想变成畅销书，但他留下的问题今天仍然有效。", "q": false}], [{"t": "那个问题是：如果你不被过去判决，也不被别人的评价定价，你今天打算怎么活？", "q": false}], [{"t": "最后一页没有励志口号。哲人只是把话说回原处：你要的答案不在书里，在你今天愿不愿意做那一件小事。", "q": false}], [{"t": "你需要的不是能力，是勇气。", "q": true}]], "game": 9, "gameIndex": 9}], "games": [{"ico": "🌙", "t": "五个夜晚", "d": "第 1 章 · 一本哲学书，用两个人在房间里吵架的方式写成", "qs": [{"q": "这本书的写法是？", "opts": ["案例合集", "两个人在五个夜晚的对话", "作者独白", "课堂讲义"], "a": 1}, {"q": "青年在书里的角色是？", "opts": ["作者的化身", "带着反驳来质疑的普通人", "心理学教授", "哲人的学生"], "a": 1}, {"q": "阿德勒与弗洛伊德的关系是？", "opts": ["师生", "从未相识", "同一学派", "曾共事，1911 年分裂"], "a": 3}]}, {"ico": "🎭", "t": "原因论与目的论", "d": "第 2 章 · “因为过去那样，所以我现在这样”是一种解释，不是事实", "qs": [{"q": "“目的论”主张的是？", "opts": ["人此刻朝某个目的走，并挑选解释", "性格天生", "情绪无法控制", "过去决定一切"], "a": 0}, {"q": "“脸红恐惧症”的例子说明？", "opts": ["症状有时在为“避免被拒绝”服务", "表白一定失败", "女孩不够勇敢", "脸红是生理疾病"], "a": 0}, {"q": "母亲接电话的例子说明什么？", "opts": ["愤怒有时是被制造出来的工具", "电话让人焦虑", "上司很重要", "母亲不爱孩子"], "a": 0}]}, {"ico": "🧍", "t": "一切烦恼都是人际关系的烦恼", "d": "第 3 章 · 阿德勒的原话，听着绝对，其实很具体", "qs": [{"q": "阿德勒说烦恼来自哪里？", "opts": ["童年创伤", "遗传", "经济状况", "人际关系"], "a": 3}, {"q": "作者对“孤独”的解释是？", "opts": ["经济独立", "身边没有人", "不喜欢社交", "觉得自己被排除在关系之外"], "a": 3}, {"q": "这一夜的关键区分是？", "opts": ["自卑本身不是问题，比较心才是", "自卑是病", "人际关系不重要", "要赢过所有人"], "a": 0}]}, {"ico": "🪞", "t": "自卑感与自卑情结", "d": "第 4 章 · 一个是油门，一个是手刹", "qs": [{"q": "“自卑情结”与“自卑感”的差别是？", "opts": ["自卑感是病", "情结是拿自卑当不行动的借口", "两者完全相同", "情结更健康"], "a": 1}, {"q": "“夸耀不幸”属于什么？", "opts": ["优越情结的一种表现", "健康的表达", "自卑感本身", "一种治疗手段"], "a": 0}, {"q": "作者建议把比较的坐标换成什么？", "opts": ["社会标准", "昨天的自己", "最强的同事", "父母的期待"], "a": 1}]}, {"ico": "🧷", "t": "课题分离", "d": "第 5 章 · 先问一句：这件事的后果，最后由谁承担", "qs": [{"q": "判断“是谁的课题”的标准是？", "opts": ["后果最后由谁承担", "谁更有能力", "谁的辈分高", "谁更着急"], "a": 0}, {"q": "“把马带到水边”这句话强调？", "opts": ["不要管别人", "马比人重要", "尽力提供条件，但不强迫对方", "要强迫喝水"], "a": 2}, {"q": "课题分离是否等于冷漠？", "opts": ["是，不关心他人", "是，各管自己", "不是，是先分清边界再尽力", "不是，要替人承担"], "a": 2}]}, {"ico": "🛡", "t": "被讨厌的勇气", "d": "第 6 章 · 自由不是“想干什么就干什么”，是“敢承担被讨厌的代价”", "qs": [{"q": "“被讨厌的勇气”指的是？", "opts": ["接受可能被讨厌，仍按自己的判断活", "故意惹人厌", "不在乎任何人", "讨好所有人"], "a": 0}, {"q": "“认可欲求”若成为活着的条件，会导致？", "opts": ["人生变成对别人评价的应答", "更容易成功", "更自由", "关系更稳固"], "a": 0}, {"q": "作者说“想象中的审判庭”多半？", "opts": ["无法避免", "坐满了人", "是空的，路人各有心事", "由父母组成"], "a": 2}]}, {"ico": "⚔", "t": "权力斗争与横向关系", "d": "第 7 章 · 一开口就赢的人，往往输了关系", "qs": [{"q": "进入权力斗争后，目的会变成？", "opts": ["赢，而不是解决问题", "道歉", "合作", "倾听"], "a": 0}, {"q": "“表扬”在书里被如何看待？", "opts": ["与关系无关", "它是一种来自纵向关系的评价", "必须禁止", "最好的激励"], "a": 1}, {"q": "作者建议的表达方式是？", "opts": ["沉默", "用“你”开头下判断", "用“我”开头说需求", "争到底"], "a": 2}]}, {"ico": "🤝", "t": "共同体感觉", "d": "第 8 章 · 从“我”到“我们”，但你不是世界的中心", "qs": [{"q": "共同体感觉的意思是？", "opts": ["以自我为中心", "讨好所有人", "把他人看作伙伴并感到自己属于其中", "服从集体"], "a": 2}, {"q": "“自我接纳”与“自我肯定”的差别是？", "opts": ["自我接纳是放弃", "接纳现状，而不是宣称我能行", "完全相同", "自我肯定更真实"], "a": 1}, {"q": "书里说幸福是什么？", "opts": ["被表扬", "财富", "地位", "贡献感"], "a": 3}]}, {"ico": "🕺", "t": "人生是一连串的刹那", "d": "第 9 章 · 不是登山，是跳舞", "qs": [{"q": "“人生是跳舞”这个比喻强调？", "opts": ["要有终点", "每一步本身就是完整的", "跳舞比登山轻松", "计划最重要"], "a": 1}, {"q": "作者说“人生最大的谎言”是？", "opts": ["不努力", "没有梦想", "不计划", "不活在此时此刻"], "a": 3}, {"q": "“计划式人生”的问题在于？", "opts": ["把现在变成永远延期的准备期", "缺少执行", "目标太低", "计划不够细"], "a": 0}]}, {"ico": "🌱", "t": "甘于平凡的勇气", "d": "第 10 章 · 你不需要变成“特别的人”，才配好好活", "qs": [{"q": "“甘于平凡的勇气”意思是？", "opts": ["不求上进", "承认边界，在边界内把事做好", "甘于失败", "放弃努力"], "a": 1}, {"q": "哲人说人缺的往往不是能力，而是？", "opts": ["勇气", "天赋", "资源", "运气"], "a": 0}, {"q": "最后一夜哲人对“明天开始”的回应是？", "opts": ["不是明天，是今天", "先做计划", "找个人监督", "慢慢来"], "a": 0}]}, {"ico": "🏆", "t": "全书通关", "d": "五个夜晚之后 · 把“勇气”变成今天就能做的三件事", "qs": [{"q": "“目的论”与“原因论”的根本差别是？", "opts": ["前者否认过去", "前者看此刻朝向的目的，后者只看过去的原因", "后者更科学", "两者完全相同"], "a": 1}, {"q": "判断“这是谁的课题”，书里给的标准是？", "opts": ["谁更有能力", "谁先开口", "谁年纪大", "后果最后由谁承担"], "a": 3}, {"q": "书里为什么说“表扬”也属于纵向关系？", "opts": ["表扬让人骄傲", "表扬不真诚", "表扬是一种自上而下的评价", "表扬太少"], "a": 2}, {"q": "“人生是跳舞而不是登山”反对的是？", "opts": ["把当下当成通往终点的准备期", "设定目标", "努力训练", "享受过程"], "a": 0}, {"q": "“甘于平凡的勇气”指的是？", "opts": ["放弃追求", "接受失败", "承认边界，在边界内把事做好", "不求上进"], "a": 2}, {"q": "这本书最终没有承诺什么？", "opts": ["“从此幸福、再无烦恼”", "关系可以改善", "人可以改变", "当下可以开始"], "a": 0}]}], "badges": ["🌙", "🎭", "🧍", "🪞", "🧷", "🛡", "⚔", "🤝", "🕺", "🌱", "🏆"], "badgeNames": ["五个夜晚", "目的论", "关系", "自卑", "课题分离", "自由", "横向关系", "共同体", "跳舞", "平凡", "通关"], "bgm": "bgm.wav", "platform": "https://4kyy5784jsu53.doubao.link/app/app_17dxnfyt8s2", "chars": 8560, "quizCount": 36, "badgeCount": 11, "_src": "json"}</script>
 <script>
-const SLUG='courage-to-be-disliked';
-const FREE=7;
-let unlocked = localStorage.getItem('xz_unlock_'+SLUG)==='1' || localStorage.getItem('xz_admin')==='1';
-const games=[
- {ico:'🎭',t:'目的论',d:'现在决定未来',qs:[{q:'过去？',opts:['不能决定现在','决定一切','宿命'],a:0},{q:'现在？',opts:['由我选择','被过去定','无选择'],a:0},{q:'不幸？',opts:['自己选择的','天生注定','别人造成'],a:0}]},
- {ico:'🤝',t:'人际关系',d:'烦恼之源',qs:[{q:'烦恼？',opts:['都来自人际关系','来自钱','无来源'],a:0},{q:'竞争？',opts:['造成痛苦','带来动力','无影响'],a:0},{q:'敌人？',opts:['是自己制造的','天生的','不存在'],a:0}]},
- {ico:'✂️',t:'课题分离',d:'分清谁的事',qs:[{q:'别人的课题？',opts:['不干涉','全管','操心'],a:0},{q:'我的课题？',opts:['我负责','推给别人','无所谓'],a:0},{q:'被讨厌？',opts:['是自由','是灾难','必须避免'],a:0}]},
- {ico:'🌱',t:'自卑感',d:'起点不是病',qs:[{q:'自卑感？',opts:['是改变的起点','是病','无意义'],a:0},{q:'自卑情结？',opts:['找借口不改变','努力奋斗','正常'],a:0},{q:'优越情结？',opts:['虚假优越','真优越','无'],a:0}]},
- {ico:'🏡',t:'共同体感觉',d:'归属无需讨好',qs:[{q:'归属感？',opts:['贡献获得','讨好获得','地位获得'],a:0},{q:'他者贡献？',opts:['能感受到价值','是牺牲','无意义'],a:0},{q:'纵向关系？',opts:['该转向横向','很好','无问题'],a:0}]},
- {ico:'⚖️',t:'横向关系',d:'表扬也是操控',qs:[{q:'表扬？',opts:['是操控','是鼓励','无问题'],a:0},{q:'感谢？',opts:['平等交流','操控','讨好'],a:0},{q:'横向？',opts:['人人平等','分高低','不重要'],a:0}]},
- {ico:'🧭',t:'决策演练',d:'生活应用',qs:[{q:'我的课题？',opts:['分清了吗','混在一起','无'],a:0},{q:'我的被讨厌？',opts:['敢承担吗','害怕','回避'],a:0},{q:'我的自卑？',opts:['转化为动力了吗','陷在里面','无'],a:0}]},
- {ico:'🛡️',t:'生存法则',d:'避开陷阱',qs:[{q:'讨好别人？',opts:['不','习惯','经常'],a:0},{q:'活在别人期待？',opts:['不','是','一直'],a:0},{q:'怪罪过去？',opts:['不','经常','一直'],a:0}]},
- {ico:'💎',t:'术语配对',d:'核心概念',qs:[{q:'目的论=？',opts:['现在由我选择','过去决定一切','宿命'],a:0},{q:'课题分离=？',opts:['分清谁的事','全管','操心'],a:0},{q:'共同体感觉=？',opts:['贡献中归属','讨好中归属','地位中归属'],a:0}]},
- {ico:'🔍',t:'自省练习',d:'检查自己',qs:[{q:'我的关系？',opts:['横向还是纵向','无所谓','不知道'],a:0},{q:'我的自由？',opts:['敢于被讨厌吗','害怕','回避'],a:0},{q:'我的现在？',opts:['认真活在当下吗','活在过去','活在未来'],a:0}]},
- {ico:'⏳',t:'时间感',d:'活在当下',qs:[{q:'人生？',opts:['是连续的刹那','是直线','是终点'],a:0},{q:'当下？',opts:['唯一真实','过去重要','未来重要'],a:0},{q:'计划？',opts:['是必要不沉迷','沉迷','不必要'],a:0}]},
- {ico:'🌟',t:'自由宣言',d:'勇气练习',qs:[{q:'被讨厌？',opts:['是自由的代价','是失败','要避免'],a:0},{q:'认可？',opts:['不再寻求','必须寻求','越多越好'],a:0},{q:'为自己活？',opts:['现在就做','等以后','做不到'],a:0}]},
- {ico:'🗺️',t:'五夜地图',d:'全书脉络',qs:[{q:'第一步？',opts:['目的论','课题分离','共同体'],a:0},{q:'第二步？',opts:['课题分离','目的论','横向'],a:0},{q:'终点？',opts:['自由（被讨厌）','财富','地位'],a:0}]},
- {ico:'📖',t:'金句补全',d:'经典语句',qs:[{q:'"决定你的不是经历，而是"？',opts:['你赋予经历的意义','你的出身','你的命运'],a:0},{q:'"自由，就是不再寻求"？',opts:['认可','财富','爱情'],a:0},{q:'"归属感不是靠"？',opts:['讨好获得','贡献获得','地位获得'],a:0}]},
- {ico:'🧩',t:'情境判断',d:'对号入座',qs:[{q:'被批评就崩溃？',opts:['把评价当我的课题','正常','无解'],a:0},{q:'总跟别人比？',opts:['退回自己的赛道','继续比','无解'],a:0},{q:'害怕拒绝别人？',opts:['练习课题分离','继续讨好','无解'],a:0}]},
- {ico:'👑',t:'阿德勒挑战',d:'10题综合测验',qs:[{q:'过去？',opts:['不能决定现在','决定一切','宿命'],a:0},{q:'别人的课题？',opts:['不干涉','全管','操心'],a:0},{q:'自卑感？',opts:['是改变的起点','是病','无意义'],a:0},{q:'烦恼？',opts:['都来自人际关系','来自钱','无来源'],a:0},{q:'归属感？',opts:['贡献获得','讨好获得','地位获得'],a:0},{q:'表扬？',opts:['是操控','是鼓励','无问题'],a:0},{q:'讨好别人？',opts:['不','习惯','经常'],a:0},{q:'目的论=？',opts:['现在由我选择','过去决定一切','宿命'],a:0},{q:'人生？',opts:['是连续的刹那','是直线','是终点'],a:0},{q:'被讨厌？',opts:['是自由','是灾难','必须避免'],a:0}]}
-];
-const badges=['🎭','✂️','🌱','🤝','🏡','⚖️','🧭','🛡️','💎','🔍','⏳','👑'];
-const badgeNames=['目的论者','课题分离者','自卑超越者','关系觉察者','共同体成员','平等对话者','决策者','自由守护者','概念掌握者','自省者','当下行者','阿德勒大师'];
-let done = JSON.parse(localStorage.getItem('xz_badges_'+SLUG)||'[]');
-function save(){localStorage.setItem('xz_badges_'+SLUG,JSON.stringify(done));renderBadges();}
-function renderBadges(){const b=document.getElementById('badgeBox');b.innerHTML='';badges.forEach((ic,i)=>{const d=document.createElement('div');d.className='badge'+(done.includes(i)?' got':'');d.innerHTML=`<div class="bico">${ic}</div><div>${badgeNames[i]}</div>`;b.appendChild(d);});}
-function track(ev){try{fetch('https://the-power-of-now.pages.dev/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookKey:SLUG,eventType:ev,visitorId:localStorage.getItem('xiqi_vid')||'guest'})}).catch(()=>{});}catch(e){}}
-function playVoice(n){const v=document.getElementById('voice');document.getElementById('voiceSrc').src=n+'.wav';v.load();v.play();track('chapter_read');}
-function toggleBgm(){const b=document.getElementById('bgm');if(b.paused){b.play();}else{b.pause();}}
-function tryUnlock(){const c=document.getElementById('codeIn').value.trim().toUpperCase();const ok=c.startsWith('XQ2026')||/^[A-Z0-9]{8}$/.test(c)||c==='XIQI2026';if(ok){unlocked=true;localStorage.setItem('xz_unlock_'+SLUG,'1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">🎉 解锁成功！全书内容已开启。</div>';showAll();track('finish');}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">激活码无效，请检查后重试。</div>';}}
-function openAdmin(){const c=prompt('请输入管理员口令：');if(c==='xiqi-admin-2026'){unlocked=true;localStorage.setItem('xz_admin','1');document.getElementById('unlockMsg').innerHTML='<div class="quiz-ok">👑 管理员权限已开启，全书直读。</div>';showAll();}else{document.getElementById('unlockMsg').innerHTML='<div class="quiz-ng">口令错误。</div>';}}
-function showAll(){document.getElementById('secExtra').style.display='block';document.getElementById('locked').style.display='none';updateProgress();}
-function updateProgress(){const total=11;let n=FREE;if(unlocked){n=11;}const p=Math.round(n/total*100);document.getElementById('pgFill').style.width=p+'%';document.getElementById('pgTxt').textContent=p+'%';}
-function openGame(i){if(i>=FREE&&!unlocked){alert('🔒 解锁后可玩此游戏');return;}const m=document.getElementById('modal');const b=document.getElementById('mbox');const g=games[i];b.innerHTML=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:12px">${g.d}</p><button class="btn" onclick="startQ(${i})">开始挑战</button>`;m.classList.add('open');track('chapter_read');}
-function startQ(i){const g=games[i];const b=document.getElementById('mbox');let qi=0;window['qidx'+i]=qi;const q=g.qs[qi];let h=`<h3>${g.ico} ${g.t}</h3><p style="margin-bottom:10px">${q.q}</p>`;q.opts.forEach((o,j)=>{h+=`<button class="opt" onclick="ans(${i},${j},this)">${o}</button>`;});h+=`<div id="ansMsg"></div>`;b.innerHTML=h;window['qidx'+i]=qi;}
-function ans(g,j,el){const gd=games[g];const qi=window['qidx'+g]||0;const q=gd.qs[qi];const opts=el.parentNode.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);if(j===q.a){el.classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ok">✅ 正确！</div>';}else{el.classList.add('wrong');opts[q.a].classList.add('correct');document.getElementById('ansMsg').innerHTML='<div class="quiz-ng">❌ 正确答案已标绿，记下来！</div>';}
-setTimeout(()=>{const nq=qi+1;if(nq<gd.qs.length){window['qidx'+g]=nq;startQ(g);}else{if(!done.includes(g)){done.push(g);save();}document.getElementById('mbox').innerHTML=`<h3>${gd.ico} ${gd.t}</h3><div class="quiz-ok" style="font-size:16px">🎉 挑战成功！获得徽章：${badgeNames[g]}</div><br><button class="btn" onclick="document.getElementById('modal').classList.remove('open')">继续学习</button>`;}},1600);}
-function initGames(){const h=document.getElementById('gameHall');h.innerHTML='';games.forEach((g,i)=>{const d=document.createElement('div');d.className='game';d.innerHTML=`<div class="ico">${g.ico}</div><h4>${g.t}</h4><p>${g.d}</p>`;d.onclick=()=>openGame(i);h.appendChild(d);});}
-document.getElementById('modal').onclick=function(e){if(e.target===this)this.classList.remove('open');};
-if(unlocked){showAll();}
-initGames();renderBadges();updateProgress();track('view');
+const BOOK = JSON.parse(document.getElementById('bookData').textContent);
+const games = [{"ico": "🌙", "t": "五个夜晚", "d": "第 1 章 · 一本哲学书，用两个人在房间里吵架的方式写成", "qs": [{"q": "这本书的写法是？", "opts": ["案例合集", "两个人在五个夜晚的对话", "作者独白", "课堂讲义"], "a": 1}, {"q": "青年在书里的角色是？", "opts": ["作者的化身", "带着反驳来质疑的普通人", "心理学教授", "哲人的学生"], "a": 1}, {"q": "阿德勒与弗洛伊德的关系是？", "opts": ["师生", "从未相识", "同一学派", "曾共事，1911 年分裂"], "a": 3}]}, {"ico": "🎭", "t": "原因论与目的论", "d": "第 2 章 · “因为过去那样，所以我现在这样”是一种解释，不是事实", "qs": [{"q": "“目的论”主张的是？", "opts": ["人此刻朝某个目的走，并挑选解释", "性格天生", "情绪无法控制", "过去决定一切"], "a": 0}, {"q": "“脸红恐惧症”的例子说明？", "opts": ["症状有时在为“避免被拒绝”服务", "表白一定失败", "女孩不够勇敢", "脸红是生理疾病"], "a": 0}, {"q": "母亲接电话的例子说明什么？", "opts": ["愤怒有时是被制造出来的工具", "电话让人焦虑", "上司很重要", "母亲不爱孩子"], "a": 0}]}, {"ico": "🧍", "t": "一切烦恼都是人际关系的烦恼", "d": "第 3 章 · 阿德勒的原话，听着绝对，其实很具体", "qs": [{"q": "阿德勒说烦恼来自哪里？", "opts": ["童年创伤", "遗传", "经济状况", "人际关系"], "a": 3}, {"q": "作者对“孤独”的解释是？", "opts": ["经济独立", "身边没有人", "不喜欢社交", "觉得自己被排除在关系之外"], "a": 3}, {"q": "这一夜的关键区分是？", "opts": ["自卑本身不是问题，比较心才是", "自卑是病", "人际关系不重要", "要赢过所有人"], "a": 0}]}, {"ico": "🪞", "t": "自卑感与自卑情结", "d": "第 4 章 · 一个是油门，一个是手刹", "qs": [{"q": "“自卑情结”与“自卑感”的差别是？", "opts": ["自卑感是病", "情结是拿自卑当不行动的借口", "两者完全相同", "情结更健康"], "a": 1}, {"q": "“夸耀不幸”属于什么？", "opts": ["优越情结的一种表现", "健康的表达", "自卑感本身", "一种治疗手段"], "a": 0}, {"q": "作者建议把比较的坐标换成什么？", "opts": ["社会标准", "昨天的自己", "最强的同事", "父母的期待"], "a": 1}]}, {"ico": "🧷", "t": "课题分离", "d": "第 5 章 · 先问一句：这件事的后果，最后由谁承担", "qs": [{"q": "判断“是谁的课题”的标准是？", "opts": ["后果最后由谁承担", "谁更有能力", "谁的辈分高", "谁更着急"], "a": 0}, {"q": "“把马带到水边”这句话强调？", "opts": ["不要管别人", "马比人重要", "尽力提供条件，但不强迫对方", "要强迫喝水"], "a": 2}, {"q": "课题分离是否等于冷漠？", "opts": ["是，不关心他人", "是，各管自己", "不是，是先分清边界再尽力", "不是，要替人承担"], "a": 2}]}, {"ico": "🛡", "t": "被讨厌的勇气", "d": "第 6 章 · 自由不是“想干什么就干什么”，是“敢承担被讨厌的代价”", "qs": [{"q": "“被讨厌的勇气”指的是？", "opts": ["接受可能被讨厌，仍按自己的判断活", "故意惹人厌", "不在乎任何人", "讨好所有人"], "a": 0}, {"q": "“认可欲求”若成为活着的条件，会导致？", "opts": ["人生变成对别人评价的应答", "更容易成功", "更自由", "关系更稳固"], "a": 0}, {"q": "作者说“想象中的审判庭”多半？", "opts": ["无法避免", "坐满了人", "是空的，路人各有心事", "由父母组成"], "a": 2}]}, {"ico": "⚔", "t": "权力斗争与横向关系", "d": "第 7 章 · 一开口就赢的人，往往输了关系", "qs": [{"q": "进入权力斗争后，目的会变成？", "opts": ["赢，而不是解决问题", "道歉", "合作", "倾听"], "a": 0}, {"q": "“表扬”在书里被如何看待？", "opts": ["与关系无关", "它是一种来自纵向关系的评价", "必须禁止", "最好的激励"], "a": 1}, {"q": "作者建议的表达方式是？", "opts": ["沉默", "用“你”开头下判断", "用“我”开头说需求", "争到底"], "a": 2}]}, {"ico": "🤝", "t": "共同体感觉", "d": "第 8 章 · 从“我”到“我们”，但你不是世界的中心", "qs": [{"q": "共同体感觉的意思是？", "opts": ["以自我为中心", "讨好所有人", "把他人看作伙伴并感到自己属于其中", "服从集体"], "a": 2}, {"q": "“自我接纳”与“自我肯定”的差别是？", "opts": ["自我接纳是放弃", "接纳现状，而不是宣称我能行", "完全相同", "自我肯定更真实"], "a": 1}, {"q": "书里说幸福是什么？", "opts": ["被表扬", "财富", "地位", "贡献感"], "a": 3}]}, {"ico": "🕺", "t": "人生是一连串的刹那", "d": "第 9 章 · 不是登山，是跳舞", "qs": [{"q": "“人生是跳舞”这个比喻强调？", "opts": ["要有终点", "每一步本身就是完整的", "跳舞比登山轻松", "计划最重要"], "a": 1}, {"q": "作者说“人生最大的谎言”是？", "opts": ["不努力", "没有梦想", "不计划", "不活在此时此刻"], "a": 3}, {"q": "“计划式人生”的问题在于？", "opts": ["把现在变成永远延期的准备期", "缺少执行", "目标太低", "计划不够细"], "a": 0}]}, {"ico": "🌱", "t": "甘于平凡的勇气", "d": "第 10 章 · 你不需要变成“特别的人”，才配好好活", "qs": [{"q": "“甘于平凡的勇气”意思是？", "opts": ["不求上进", "承认边界，在边界内把事做好", "甘于失败", "放弃努力"], "a": 1}, {"q": "哲人说人缺的往往不是能力，而是？", "opts": ["勇气", "天赋", "资源", "运气"], "a": 0}, {"q": "最后一夜哲人对“明天开始”的回应是？", "opts": ["不是明天，是今天", "先做计划", "找个人监督", "慢慢来"], "a": 0}]}, {"ico": "🏆", "t": "全书通关", "d": "五个夜晚之后 · 把“勇气”变成今天就能做的三件事", "qs": [{"q": "“目的论”与“原因论”的根本差别是？", "opts": ["前者否认过去", "前者看此刻朝向的目的，后者只看过去的原因", "后者更科学", "两者完全相同"], "a": 1}, {"q": "判断“这是谁的课题”，书里给的标准是？", "opts": ["谁更有能力", "谁先开口", "谁年纪大", "后果最后由谁承担"], "a": 3}, {"q": "书里为什么说“表扬”也属于纵向关系？", "opts": ["表扬让人骄傲", "表扬不真诚", "表扬是一种自上而下的评价", "表扬太少"], "a": 2}, {"q": "“人生是跳舞而不是登山”反对的是？", "opts": ["把当下当成通往终点的准备期", "设定目标", "努力训练", "享受过程"], "a": 0}, {"q": "“甘于平凡的勇气”指的是？", "opts": ["放弃追求", "接受失败", "承认边界，在边界内把事做好", "不求上进"], "a": 2}, {"q": "这本书最终没有承诺什么？", "opts": ["“从此幸福、再无烦恼”", "关系可以改善", "人可以改变", "当下可以开始"], "a": 0}]}];
+const badges = ["🌙", "🎭", "🧍", "🪞", "🧷", "🛡", "⚔", "🤝", "🕺", "🌱", "🏆"];
+const badgeNames = ["五个夜晚", "目的论", "关系", "自卑", "课题分离", "自由", "横向关系", "共同体", "跳舞", "平凡", "通关"];
 </script>
-<a class="xz-lib" href="../books.html" title="熙祺智书 · 书库" style="position:fixed;right:12px;bottom:70px;z-index:9999;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(18,16,14,.84);color:#e8c98a;font:12px/1 system-ui,-apple-system,'PingFang SC',sans-serif;text-decoration:none;border:1px solid rgba(232,201,138,.34);box-shadow:0 6px 18px rgba(0,0,0,.3)">📚 书库</a>
+<script>
+(function(){
+'use strict';
+const SKEY = 'xz2_' + BOOK.slug;
+const DEF = {ch:0, done:[], marks:[], badges:[], sec:0, days:[], lastDay:'', awarded:[], bgm:false, fin:false};
+let S = (function(){
+  try{ const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(SKEY)||'{}')); return s; }catch(e){ return Object.assign({},DEF); }
+})();
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function touchStreak(){
+  const t = today();
+  if(S.lastDay !== t){
+    if(S.lastDay){
+      const p = new Date(S.lastDay), n = new Date(t);
+      const diff = Math.round((n-p)/86400000);
+      if(diff === 1) S.days.push(t); else if(diff > 1) S.days = [t];
+    } else S.days = [t];
+    S.lastDay = t; save();
+  }
+}
+touchStreak();
+
+/* ---------- 阅读宇宙：跨书积分 / 签到 / 成就 ---------- */
+const MKEY = 'xz_me';
+const ACH = [
+  {id:'c1',  e:'📖', n:'翻开第一页', t:'读完第 1 章',      ok:s=>s.chapters>=1},
+  {id:'c10', e:'📚', n:'十章精读',   t:'累计读满 10 章',   ok:s=>s.chapters>=10},
+  {id:'c30', e:'🏛', n:'三十章通读', t:'累计读满 30 章',   ok:s=>s.chapters>=30},
+  {id:'s3',  e:'🔥', n:'连读三日',   t:'连续签到 3 天',    ok:s=>s.streak>=3},
+  {id:'s7',  e:'⚡', n:'七日不断',   t:'连续签到 7 天',    ok:s=>s.streak>=7},
+  {id:'b1',  e:'🏅', n:'第一枚徽章', t:'章末速测全对',     ok:s=>s.badges>=1},
+  {id:'k20', e:'✎', n:'二十条划线', t:'划满 20 条',       ok:s=>s.marks>=20},
+  {id:'f1',  e:'🎓', n:'读完一本',   t:'读完任意一本',     ok:s=>s.books>=1},
+  {id:'f3',  e:'👑', n:'读完三本',   t:'累计读完 3 本',    ok:s=>s.books>=3},
+];
+let ME = (function(){
+  const d = {pts:0, days:[], last:'', chapters:0, badges:0, marks:0, books:0, achv:[]};
+  try{ return Object.assign(d, JSON.parse(localStorage.getItem(MKEY)||'{}')); }catch(e){ return d; }
+})();
+function meSave(){ try{ localStorage.setItem(MKEY, JSON.stringify(ME)); }catch(e){} }
+function meStreak(){
+  if(!ME.days.length) return 0;
+  const t = today(), y = (()=>{ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); })();
+  const last = ME.days[ME.days.length-1];
+  if(last !== t && last !== y) return 0;
+  let n = 1;
+  for(let i=ME.days.length-1; i>0; i--){
+    const a = new Date(ME.days[i]), b = new Date(ME.days[i-1]);
+    if(Math.round((a-b)/86400000) === 1) n++; else break;
+  }
+  return n;
+}
+function meStats(){
+  return {pts:ME.pts, chapters:ME.chapters, badges:ME.badges, marks:ME.marks, books:ME.books, streak:meStreak()};
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+function grant(n){
+  ME.pts = Math.max(0, ME.pts + n); meSave(); refreshMe();
+}
+function refreshMe(){
+  const s = meStats();
+  ACH.forEach(a=>{ if(!ME.achv.includes(a.id) && a.ok(s)){ ME.achv.push(a.id); meSave(); toast('🏅 解锁成就 · ' + a.n); } });
+  const bar = $('#meBar');
+  if(bar){
+    const checked = ME.last === today();
+    bar.innerHTML = '<span>🏅</span><span>阅读宇宙 · <b>'+ME.pts+'</b> 积分</span>'+
+      '<span style="color:var(--dim)">连读 '+s.streak+' 天 · 成就 '+ME.achv.length+'/'+ACH.length+'</span>'+
+      '<span class="sp">'+(checked?'今日已签到':'签到 +5')+'</span>'+(checked?'':'<i class="dot"></i>');
+  }
+  const pts = $('#mePts'); if(pts) pts.textContent = ME.pts;
+  const row = $('#meRow');
+  if(row) row.innerHTML = [
+    ['<b>'+ME.chapters+'</b>','累计精读章'],
+    ['<b>'+ME.badges+'</b>','枚徽章'],
+    ['<b>'+ME.marks+'</b>','条划线'],
+    ['<b>'+s.streak+'</b>','天连读']
+  ].map(x=>'<div class="cellM">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const wrap = $('#achWrap');
+  if(wrap) wrap.innerHTML = ACH.map(a=>{
+    const got = ME.achv.includes(a.id);
+    return '<div class="ach'+(got?' got':'')+'"><div class="e">'+(got?a.e:'🔒')+'</div>'+
+      '<div class="n">'+a.n+'</div><div class="t">'+a.t+'</div></div>';
+  }).join('');
+  const cnt = $('#achCnt'); if(cnt) cnt.textContent = ME.achv.length;
+  const btn = $('#btnCheck');
+  if(btn){
+    const checked = ME.last === today();
+    btn.classList.toggle('dis', checked);
+    btn.textContent = checked ? '今天已签到 · 明天再来' : '今日签到 +5';
+  }
+}
+
+/* ---------- 背景音乐 ---------- */
+let bgmEl = null, bgmTimer = null;
+function fadeBgm(target){
+  if(!bgmEl) return;
+  clearInterval(bgmTimer);
+  const step = bgmEl.volume < target ? 0.025 : -0.025;
+  bgmTimer = setInterval(()=>{
+    const v = bgmEl.volume + step;
+    if((step > 0 && v >= target) || (step < 0 && v <= target)){
+      bgmEl.volume = Math.max(0, Math.min(1, target)); clearInterval(bgmTimer);
+      if(target === 0) bgmEl.pause();
+    } else bgmEl.volume = Math.max(0, Math.min(1, v));
+  }, 70);
+}
+function initBgm(){
+  if(!BOOK.bgm){ const r = $('#bgmRow'); if(r) r.style.display = 'none'; return; }
+  bgmEl = new Audio(encodeURI(BOOK.bgm));
+  bgmEl.loop = true; bgmEl.volume = 0;
+  applyBgm();
+}
+function applyBgm(){
+  document.querySelectorAll('#bgmSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.bgm) === String(S.bgm?1:0)));
+  if(!bgmEl) return;
+  if(S.bgm){ bgmEl.play().then(()=>fadeBgm(0.16)).catch(()=>{ S.bgm=false; save(); applyBgm(); }); }
+  else fadeBgm(0);
+}
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const d=document.createElement(tag); if(cls)d.className=cls; if(html!=null)d.innerHTML=html; return d; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHAPTERS = BOOK.chapters || [];
+const TOTAL = CHAPTERS.length;
+const MARKERS = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+
+/* ---------- 状态与进度 ---------- */
+function overallPct(){
+  if(!TOTAL) return 0;
+  const n = Math.max(S.ch, 0) / TOTAL * 100;
+  return Math.min(100, Math.round(n));
+}
+function setProgress(){
+  const p = overallPct();
+  $('#progFill').style.width = p + '%';
+}
+
+/* ---------- 封面 ---------- */
+function renderCover(){
+  document.title = '《' + BOOK.title + '》精读 · 熙祺智书';
+  const cover = BOOK.cover;
+  if(cover){ $('#cvImg').src = cover; } else { $('.cvTop').style.display='none'; }
+  $('#cvTitle').textContent = BOOK.title;
+  $('#cvAuthor').textContent = BOOK.author || '';
+  $('#cvTags').innerHTML = (BOOK.tags||[]).slice(0,5).map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
+  const minutes = Math.max(3, Math.round((BOOK.chars||0)/400));
+  $('#cvStats').innerHTML = [
+    ['<b>'+TOTAL+'</b>','章精读'],
+    ['<b>'+minutes+'</b>','分钟读完'],
+    ['<b>'+((BOOK.quizCount||0))+'</b>','道互动题'],
+    ['<b>'+((BOOK.badgeCount||0))+'</b>','枚徽章']
+  ].map(x=>'<div>'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  const intro = (BOOK.intro||'').replace(/\s+/g,' ').slice(0,150);
+  $('#cvIntro').textContent = intro;
+  const resume = $('#cvResume');
+  if(S.ch > 0 && S.ch < TOTAL){
+    resume.innerHTML = '上次读到 <b>第 '+(S.ch+1)+' 章</b> · 已读 '+S.done.length+'/'+TOTAL+' 章';
+  } else if(S.done.length >= TOTAL && TOTAL){
+    resume.innerHTML = '全书已读完 · 可以重温或生成金句卡片';
+  } else {
+    resume.innerHTML = '建议边读边听：每章约 2 分钟';
+  }
+  setProgress();
+  if(typeof refreshMe === 'function') refreshMe();
+}
+
+/* ---------- 进入阅读 ---------- */
+function enterReader(chIdx){
+  $('#cover').style.display = 'none';
+  $('#finish').style.display = 'none';
+  $('#reader').style.display = 'block';
+  $('#dock').style.display = 'flex';
+  openChapter(chIdx == null ? (S.ch || 0) : chIdx);
+}
+function backToCover(){
+  stopTTS();
+  $('#reader').style.display='none';
+  $('#finish').style.display='none';
+  $('#cover').style.display='flex';
+  $('#dock').style.display='none';
+  $('#barTitle').textContent='封面';
+  renderCover();
+  window.scrollTo(0,0);
+}
+
+let cur = -1;
+function openChapter(i){
+  if(i < 0 || i >= TOTAL) return;
+  stopTTS();
+  cur = i; S.ch = i;
+  if(!S.done.includes(i)) S.done.push(i);
+  save();
+  // 首次读本章：记积分 + 记录"最近在读"给书库首页
+  if(!S.awarded.includes(i)){ S.awarded.push(i); save(); ME.chapters++; grant(10); }
+  try{ localStorage.setItem('xz_last', JSON.stringify({slug:BOOK.slug, title:BOOK.title, ch:i, ts:Date.now()})); }catch(e){}
+  $('#barTitle').textContent = '第 ' + (i+1) + ' 章 · ' + CHAPTERS[i].t;
+  $('#progFill').style.width = Math.round((i+1)/TOTAL*100) + '%';
+
+  const ch = CHAPTERS[i];
+  const stage = $('#stage');
+  stage.innerHTML = '';
+  const art = el('article','chapter');
+  art.innerHTML =
+    '<div class="chHead"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span class="lbl">第 '+(i+1)+' 章 · 共 '+TOTAL+' 章 · 约 '+
+        Math.max(1, Math.round((ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0)/380))+' 分钟</span></div>'+
+    '<h2 class="chTitle">'+esc(ch.t)+'</h2>'+
+    (ch.h ? '<p class="chSub">'+esc(ch.h)+'</p>' : '')+
+    (ch.img ? '<figure class="figure"><img src="'+esc(ch.img)+'" alt=""></figure>' : '<div class="rule"></div>')+
+    '<div class="body" id="chBody"></div>'+
+    (ch.mini ? '<div class="keyline"><span class="ki">'+esc((ch.ico||'💡'))+'</span><span class="kt">'+esc(ch.mini)+'</span></div>' : '')+
+    '<div class="quizZone" id="quizZone"></div>'+
+    '<div class="chNav">'+
+      (i>0 ? '<button class="navbtn" id="np">‹ 上一章</button>' : '<button class="navbtn" id="nc">回封面</button>')+
+      (i<TOTAL-1 ? '<button class="navbtn main" id="nn">下一章 ›</button>'
+                 : '<button class="navbtn main" id="nf">读完本书 ✓</button>')+
+    '</div>';
+  stage.appendChild(art);
+
+  // 正文：保留金句强调，切句为可高亮单元
+  const body = art.querySelector('#chBody');
+  let si = 0;
+  (ch.paras||[]).forEach((para, pi)=>{
+    const p = el('p');
+    if(S.marks.includes(pi)) p.classList.add('marked');
+    p.dataset.pi = pi;
+    para.forEach(seg=>{
+      const parts = seg.t.match(/[^。！？!?；;…]+[。！？!?；;…]*/g) || [seg.t];
+      parts.forEach(tx=>{
+        const sp = el('span', 'sn' + (seg.q ? ' qseg' : ''), esc(tx));
+        sp.dataset.si = si++;
+        p.appendChild(sp);
+      });
+    });
+    body.appendChild(p);
+  });
+  // 点击句子划线
+  body.addEventListener('click', e=>{
+    const sp = e.target.closest('.sn'); if(!sp) return;
+    const p = sp.closest('p'); const pi = +p.dataset.pi;
+    const k = pi;
+    if(S.marks.includes(k)){ S.marks = S.marks.filter(x=>x!==k); p.classList.remove('marked'); }
+    else { S.marks.push(k); p.classList.add('marked'); ME.marks++; grant(2); }
+    save(); $('#markCount').textContent = S.marks.length + ' 条';
+  });
+
+  renderQuiz(i);
+  bind('#np', backToCoverOnFirst(i) ? backToCover : ()=>openChapter(i-1));
+  bind('#nn', ()=>openChapter(i+1));
+  bind('#nc', backToCover);
+  bind('#nf', goFinish);
+  bind('#nf2', goFinish);
+
+  stopTTS();
+  window.scrollTo({top:0, behavior:'instant'});
+  $('#markCount').textContent = S.marks.length + ' 条';
+  track(i);
+}
+function backToCoverOnFirst(i){ return i === 0; }
+function bind(sel, fn){ const n = document.querySelector(sel); if(n) n.onclick = fn; }
+
+function track(i){
+  try{
+    const q = JSON.parse(localStorage.getItem('xz2_events')||'[]');
+    q.push({bookKey:BOOK.slug, eventType:'chapter_read', chapterIndex:i, ts:Date.now()});
+    localStorage.setItem('xz2_events', JSON.stringify(q.slice(-200)));
+  }catch(e){}
+}
+
+/* ---------- 互动测验 ---------- */
+function renderQuiz(i){
+  const zone = $('#quizZone'); if(!zone) return;
+  const gi = (CHAPTERS[i].gameIndex != null) ? CHAPTERS[i].gameIndex : i;
+  const g = games[gi] || null;
+  if(!g || !g.qs || !g.qs.length){ zone.innerHTML = ''; return; }
+  const got = S.badges.includes(gi);
+  zone.innerHTML = '<div class="zoneHead">本章速测 · '+g.qs.length+' 题</div><div id="qBox"></div>';
+  const box = zone.querySelector('#qBox');
+  g.qs.forEach((qq, qi)=>{
+    const card = el('div','q');
+    card.innerHTML = '<h4><em>'+MARKERS[qi % 10]+'</em>'+esc(qq.q)+'</h4>';
+    // 选项乱序，避免"永远选第一个"
+    const opts = qq.opts.map((t,idx)=>({t, ok: idx===qq.a}));
+    for(let k=opts.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [opts[k],opts[r]]=[opts[r],opts[k]]; }
+    opts.forEach(o=>{
+      const b = el('button','opt',esc(o.t)); b.dataset.ok = o.ok ? '1' : '';
+      b.onclick = ()=>{
+        if(card.dataset.answered) return;
+        card.dataset.answered = '1';
+        card.querySelectorAll('.opt').forEach(x=>{
+          if(x.dataset.ok === '1') x.classList.add('correct');
+        });
+        if(o.ok){ b.classList.add('correct'); card.querySelector('.fb').textContent='✅ 答对了'; }
+        else { b.classList.add('wrong'); card.querySelector('.fb').textContent='❌ 正确选项已标绿'; }
+        card.dataset.right = o.ok ? '1' : '';
+        checkChapterQuiz(gi, g);
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(el('div','fb',''));
+    box.appendChild(card);
+  });
+  if(got){
+    const done = el('div','keyline','<span class="ki">🏅</span><span class="kt">本章徽章：<b>'+esc(badgeNames[gi]||'')+'</b> 已收入徽章墙</span>');
+    zone.appendChild(done);
+  }
+}
+function checkChapterQuiz(gi, g){
+  const cards = Array.from(document.querySelectorAll('#qBox .q'));
+  if(!cards.every(c=>c.dataset.answered)) return;
+  const allRight = cards.every(c=>c.dataset.right === '1');
+  if(allRight && !S.badges.includes(gi)){
+    S.badges.push(gi); save(); renderBadges();
+    ME.badges++; grant(15);
+    toast('🏅 全对 · 徽章入墙 · +15 积分');
+    const tip = el('div','keyline','<span class="ki">🎉</span><span class="kt">全对！解锁徽章 <b>'+esc(badgeNames[gi]||('第 '+(gi+1)+' 章'))+'</b>  ·  积分 +15</span>');
+    document.querySelector('#quizZone').appendChild(tip);
+  }
+}
+
+/* ---------- 语音跟读 ---------- */
+let ttsQueue = [], ttsOn = false, zhVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  zhVoice = vs.find(v=>/zh[-_]CN|Chinese|中文|Xiaoxiao|Huihui|Yunxi/i.test(v.lang+' '+v.name)) || null;
+}
+if(window.speechSynthesis){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function stopTTS(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  ttsQueue = []; ttsOn = false;
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  const b = $('#dkTts'); if(b){ b.classList.remove('on'); b.textContent='🔊'; }
+}
+function speakChapter(){
+  if(!window.speechSynthesis){ alert('当前浏览器不支持朗读，请用 Edge / Chrome 打开。'); return; }
+  if(ttsOn){ stopTTS(); return; }
+  const spans = Array.from(document.querySelectorAll('#chBody .sn'));
+  if(!spans.length) return;
+  ttsOn = true;
+  const b = $('#dkTts'); b.classList.add('on'); b.textContent = '⏸';
+  ttsQueue = spans;
+  speakNext(0);
+}
+function speakNext(k){
+  if(!ttsOn) return;
+  if(k >= ttsQueue.length){
+    if(S.auto && cur < TOTAL-1){
+      const nx = cur + 1;
+      stopTTS(); openChapter(nx);
+      setTimeout(()=>{ if($('#reader').style.display!=='none') speakChapter(); }, 650);
+      return;
+    }
+    stopTTS(); return;
+  }
+  const sp = ttsQueue[k];
+  document.querySelectorAll('.sn.active').forEach(s=>s.classList.remove('active'));
+  sp.classList.add('active');
+  try{ sp.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  const u = new SpeechSynthesisUtterance(sp.textContent);
+  u.lang = 'zh-CN'; u.rate = S.rate || 1; u.pitch = 1;
+  if(zhVoice) u.voice = zhVoice;
+  u.onend = ()=>speakNext(k+1);
+  u.onerror = ()=>speakNext(k+1);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 徽章 / 完成页 ---------- */
+function renderBadges(){
+  const wall = $('#badgeWall'); if(!wall) return;
+  wall.innerHTML = '';
+  badges.forEach((e,i)=>{
+    const got = S.badges.includes(i);
+    const d = el('div','bd'+(got?' got':''),
+      '<div class="e">'+e+'</div><div class="nm">'+esc(badgeNames[i]||('第 '+(i+1)+' 章'))+'</div>');
+    wall.appendChild(d);
+  });
+}
+function goFinish(){
+  stopTTS();
+  if(S.done.length >= TOTAL && !S.fin){ S.fin = true; save(); ME.books++; grant(50); toast('🎓 全书读完 · +50 积分'); }
+  $('#reader').style.display='none'; $('#cover').style.display='none';
+  $('#finish').style.display='block'; $('#dock').style.display='none';
+  $('#barTitle').textContent='完成';
+  const mins = Math.max(1, Math.round((S.done.length/TOTAL) * Math.max(3,(BOOK.chars||0)/400)));
+  $('#finSub').textContent = '《' + BOOK.title + '》 · ' + TOTAL + ' 章精读';
+  $('#finEm').textContent = S.badges.length >= Math.min(3,badges.length) ? '🏆' : '🏅';
+  $('#finTitle').textContent = S.badges.length >= Math.min(3,badges.length) ? '读完全书，徽章到手' : '又读完一章';
+  $('#finGrid').innerHTML = [
+    ['<b>'+S.done.length+'</b>','已读章节 / '+TOTAL],
+    ['<b>'+mins+'</b>','分钟沉浸'],
+    ['<b>'+S.marks.length+'</b>','条划线'],
+    ['<b>'+S.badges.length+'</b>','枚徽章'],
+    ['<b>'+(S.days.length||1)+'</b>','天连续'],
+    ['<b>'+Math.max(1,Math.round(S.done.length/TOTAL*100))+'</b>','% 完成度'],
+    ['<b>'+ME.pts+'</b>','累计积分']
+  ].map(x=>'<div class="cell">'+x[0]+'<span>'+x[1]+'</span></div>').join('');
+  renderBadges();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 金句卡片 ---------- */
+let quotePool = [], quoteIdx = 0;
+function collectQuotes(){
+  const pool = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    (ch.paras||[]).forEach(para=>{
+      para.forEach(seg=>{
+        if(seg.q && seg.t.trim().length > 8) pool.push({text: seg.t.trim(), ci});
+      });
+    });
+  });
+  if(!pool.length){
+    (BOOK.chapters||[]).forEach((ch,ci)=>{ if(ch.mini) pool.push({text: ch.mini.replace(/^[^\u4e00-\u9fa5]+/,'').trim(), ci}); });
+  }
+  quotePool = pool;
+}
+function openCard(){
+  collectQuotes();
+  if(!quotePool.length){ alert('本书暂无可提取的金句'); return; }
+  if(!quoteIdx || quoteIdx >= quotePool.length) quoteIdx = 0;
+  drawCard();
+  openSheet('#cardSheet');
+}
+function drawCard(){
+  const cv = $('#cardCv'); const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#12151c'); g.addColorStop(.55,'#191f2a'); g.addColorStop(1,'#0d1016');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // 金色细边框
+  ctx.strokeStyle = 'rgba(217,178,106,.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(46,46,W-92,H-92);
+  // 顶部标识
+  ctx.fillStyle = 'rgba(242,215,156,.85)';
+  ctx.font = '500 30px "Songti SC","SimSun",serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('熙 祺 智 书', W/2, 150);
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillRect(W/2-46, 176, 92, 2);
+
+  const q = quotePool[quoteIdx];
+  let fs = 80;
+  const maxW = W - 210;
+  // 中文换行：标点不出现在行首（悬挂标点），末行不留孤字
+  const NO_HEAD = '，。、；：？！）》”’…—·';
+  const wrap = (text)=>{
+    const lines = []; let line = '';
+    for(const ch of text){
+      if(NO_HEAD.indexOf(ch) >= 0 && line){
+        line += ch; continue;
+      }
+      const t = line + ch;
+      if(ctx.measureText(t).width > maxW){ lines.push(line); line = ch; }
+      else line = t;
+    }
+    if(line) lines.push(line);
+    if(lines.length > 1 && lines[lines.length-1].length <= 2){
+      lines[lines.length-2] += lines[lines.length-1];
+      lines.pop();
+    }
+    return lines;
+  };
+  let lines;
+  do{ ctx.font = '600 ' + fs + 'px "Songti SC","SimSun",serif'; lines = wrap(q.text); fs -= 3; }
+  while(lines.length > 6 && fs > 42);
+  fs += 3;
+  const lh = fs * 1.66;
+  const startY = H/2 - (lines.length-1)*lh/2 + 20;
+  ctx.fillStyle = '#f3efe6'; ctx.textAlign = 'center';
+  lines.forEach((ln,i)=>ctx.fillText(ln, W/2, startY + i*lh));
+  // 下部署名
+  ctx.fillStyle = 'rgba(242,215,156,.9)';
+  ctx.font = '400 34px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('《' + BOOK.title + '》 · 第 ' + (q.ci+1) + ' 章', W/2, H-190);
+  ctx.fillStyle = 'rgba(255,255,255,.34)';
+  ctx.font = '400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('— 每天一章，把好书读完 —', W/2, H-130);
+}
+function downloadCard(){
+  const cv = $('#cardCv');
+  const a = document.createElement('a');
+  a.download = '金句_' + BOOK.slug + '_' + (quoteIdx+1) + '.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+}
+
+/* ---------- 60 秒回顾 ---------- */
+let rcTimer = null, rcIdx = 0;
+function openRecap(){
+  const box = $('#recap');
+  const segs = $('#rcSegs');
+  box.querySelectorAll('.rc').forEach(n=>n.remove());
+  segs.innerHTML = '';
+  const slides = [];
+  (BOOK.chapters||[]).forEach((ch, ci)=>{
+    const quote = (ch.paras||[]).flatMap(p=>p.filter(s=>s.q).map(s=>s.t)).find(t=>t.length>6) || ch.mini || '';
+    slides.push({img: ch.img, no: '第 ' + (ci+1) + ' 章', t: ch.t, q: quote.replace(/^[^\u4e00-\u9fa5]+/,'').slice(0,70)});
+  });
+  slides.forEach(s=>{
+    const d = el('div','rc');
+    d.innerHTML = (s.img ? '<img src="'+esc(s.img)+'" alt="">' : '<img alt="" style="background:#111">') +
+      '<div class="g"></div><div class="txt"><div class="no">'+esc(s.no)+'</div>' +
+      '<div class="t">'+esc(s.t)+'</div>' + (s.q ? '<div class="q">'+esc(s.q)+'</div>' : '') + '</div>';
+    box.appendChild(d);
+    const i = el('i'); segs.appendChild(i);
+  });
+  box.classList.add('open');
+  rcIdx = 0; showSlide(0);
+  clearInterval(rcTimer);
+  rcTimer = setInterval(()=>{ if(rcIdx < slides.length-1) showSlide(rcIdx+1); else closeRecap(); }, 4300);
+}
+function showSlide(i){
+  rcIdx = i;
+  const slides = document.querySelectorAll('#recap .rc');
+  const segs = document.querySelectorAll('#rcSegs i');
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  segs.forEach((s,k)=>s.classList.toggle('f', k <= i));
+}
+function closeRecap(){
+  clearInterval(rcTimer);
+  $('#recap').classList.remove('open');
+}
+
+/* ---------- 面板 ---------- */
+function openSheet(sel){ $(sel).classList.add('open'); }
+function closeSheet(sel){ $(sel).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick = ()=> closeSheet('#' + b.dataset.close);
+});
+function renderToc(){
+  const list = $('#tocList');
+  list.innerHTML = '';
+  let totalChars = 0;
+  CHAPTERS.forEach(ch=>{ totalChars += (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0); });
+  const head = document.querySelector('#tocSheet .ph h3');
+  if(head) head.innerHTML = '目录<i style="font-style:normal;font-size:11.5px;color:var(--dim);margin-left:8px;letter-spacing:.02em">共 '+CHAPTERS.length+' 章 · '+totalChars+' 字 · 约 '+Math.max(1, Math.round(totalChars/380))+' 分钟</i>';
+  CHAPTERS.forEach((ch,i)=>{
+    const d = el('div','tocItem' + (S.done.includes(i)?' done':''));
+    const cnt = (ch.paras||[]).reduce((a,p)=>a+p.reduce((b,s)=>b+s.t.length,0),0);
+    const mins = Math.max(1, Math.round(cnt/380));
+    const hasTest = (typeof games !== 'undefined') && games && (games[ch.game!==undefined?ch.game:i] || games[i]);
+    const meta = [ch.h||'', cnt+' 字', '约 '+mins+' 分钟', hasTest?'有测验':''].filter(Boolean).join(' · ');
+    d.innerHTML = '<div class="n">'+String(i+1).padStart(2,'0')+'</div>'+
+      '<div class="tt">'+esc(ch.t)+'<small>'+esc(meta)+'</small></div>'+
+      (i===cur ? '<div class="cur">在读</div>' : (S.done.includes(i) ? '<div class="done-tag">已读</div>' : ''));
+    d.onclick = ()=>{ closeSheet('#tocSheet'); if($('#reader').style.display==='none') enterReader(i); else openChapter(i); };
+    list.appendChild(d);
+  });
+}
+
+/* ---------- 设置 ---------- */
+function applyFs(){
+  document.documentElement.style.setProperty('--fs', (S.fs||18) + 'px');
+  $('#fsVal').textContent = S.fs || 18;
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.theme || 'ink');
+  document.querySelectorAll('#themeSeg b').forEach(b=>b.classList.toggle('on', b.dataset.th === (S.theme||'ink')));
+}
+function applyRate(){
+  document.querySelectorAll('#rateSeg b').forEach(b=>b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rt) - (S.rate||1)) < 0.01));
+}
+function applyAuto(){
+  document.querySelectorAll('#autoSeg b').forEach(b=>b.classList.toggle('on', String(b.dataset.auto) === String(S.auto ? 1 : 0)));
+}
+
+/* ---------- 事件 ---------- */
+$('#btnStart').onclick = ()=>enterReader();
+$('#btnListen').onclick = ()=>{ enterReader(); setTimeout(speakChapter, 260); };
+$('#btnBack').onclick = ()=>{ if($('#reader').style.display!=='none'){ backToCover(); } else { backToCover(); } };
+$('#btnToc').onclick = ()=>{ renderToc(); openSheet('#tocSheet'); };
+$('#dkPrev').onclick = ()=>{ if(cur>0) openChapter(cur-1); };
+$('#dkNext').onclick = ()=>{ if(cur<TOTAL-1) openChapter(cur+1); else goFinish(); };
+$('#dkTts').onclick = speakChapter;
+$('#dkMark').onclick = ()=>{ openSheet('#setSheet'); $('#markCount').textContent = S.marks.length + ' 条'; };
+$('#dkCard2').onclick = openCard;
+$('#dkSet').onclick = ()=>{ openSheet('#setSheet'); };
+$('#meBar').onclick = ()=>{ refreshMe(); openSheet('#meSheet'); };
+$('#btnCheck').onclick = ()=>{
+  const t = today();
+  if(ME.last === t){ toast('今天已经签过了，明天再来'); return; }
+  ME.last = t; ME.days.push(t); ME.pts += 5; meSave();
+  const st = meStreak();
+  if(st > 0 && st % 7 === 0){ ME.pts += 20; meSave(); toast('🔥 连读 ' + st + ' 天 · 额外 +20 积分'); }
+  else toast('签到成功 · +5 积分');
+  refreshMe();
+};
+document.querySelectorAll('#bgmSeg b').forEach(b=>b.onclick = ()=>{ S.bgm = b.dataset.bgm === '1'; save(); applyBgm(); });
+$('#btnCard').onclick = openCard;
+$('#btnRecap').onclick = openRecap;
+$('#btnAgain').onclick = ()=>{ S.ch=0; save(); enterReader(0); };
+$('#btnSwapQuote').onclick = ()=>{ quoteIdx = (quoteIdx+1) % quotePool.length; drawCard(); };
+$('#btnDownload').onclick = downloadCard;
+$('#rcClose').onclick = closeRecap;
+$('#fsMinus').onclick = ()=>{ S.fs = Math.max(15,(S.fs||18)-1); save(); applyFs(); };
+$('#fsPlus').onclick = ()=>{ S.fs = Math.min(24,(S.fs||18)+1); save(); applyFs(); };
+document.querySelectorAll('#themeSeg b').forEach(b=>b.onclick = ()=>{ S.theme=b.dataset.th; save(); applyTheme(); });
+document.querySelectorAll('#rateSeg b').forEach(b=>b.onclick = ()=>{ S.rate=parseFloat(b.dataset.rt); save(); applyRate(); });
+document.querySelectorAll('#autoSeg b').forEach(b=>b.onclick = ()=>{ S.auto = b.dataset.auto === '1'; save(); applyAuto(); });
+
+// 键盘
+document.addEventListener('keydown', e=>{
+  if($('#reader').style.display==='none') return;
+  if(e.key==='ArrowRight'){ if(cur<TOTAL-1) openChapter(cur+1); }
+  if(e.key==='ArrowLeft'){ if(cur>0) openChapter(cur-1); }
+  if(e.key===' '){ e.preventDefault(); speakChapter(); }
+});
+// 顶栏阴影 + 工具栏随滚动隐现
+let lastY = 0, dockTimer = null;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  $('#bar').classList.toggle('solid', y > 12);
+  const dock = $('#dock');
+  if($('#reader').style.display !== 'none'){
+    if(y > lastY + 12 && y > 120){ dock.classList.add('away'); }
+    else if(y < lastY - 12){ dock.classList.remove('away'); }
+    clearTimeout(dockTimer);
+    dockTimer = setTimeout(()=>dock.classList.remove('away'), 900);
+  }
+  lastY = y;
+}, {passive:true});
+// 回顾页点击推进
+$('#recap').addEventListener('click', e=>{
+  if(e.target.closest('#rcClose')) return;
+  const n = document.querySelectorAll('#recap .rc').length;
+  if(rcIdx < n-1) showSlide(rcIdx+1); else closeRecap();
+});
+
+/* ---------- 初始化 ---------- */
+if(BOOK.platform){ $('#platLink').href = BOOK.platform; }
+applyFs(); applyTheme(); applyRate(); applyAuto();
+initBgm(); refreshMe();
+renderCover(); renderBadges(); setProgress();
+$('#dock').style.display = 'none';
+document.title = '《' + BOOK.title +'》精读 · 熙祺智书';
+
+// 深链接：可直接分享到某一章
+(function(){
+  const h = location.hash;
+  const m = /#ch=(\d+)/.exec(h);
+  if(m){ enterReader(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+  else if(h === '#finish'){ goFinish(); }
+  else if(h === '#card'){ openCard(); }
+  else if(h === '#set'){ enterReader(0); openSheet('#setSheet'); }
+  else if(h === '#toc'){ enterReader(0); renderToc(); openSheet('#tocSheet'); }
+  else if(h === '#me'){ refreshMe(); openSheet('#meSheet'); }
+})();
+window.addEventListener('hashchange', ()=>{
+  const m = /#ch=(\d+)/.exec(location.hash);
+  if(m && $('#reader').style.display !== 'none'){ openChapter(Math.min(TOTAL-1, Math.max(0, parseInt(m[1],10)-1))); }
+});
+})();
+</script>
 </body>
 </html>
