@@ -246,13 +246,37 @@ function renderPick(show){
     var mins = Math.max(3, Math.round(b.ch / 400));
     return (b.ch >= 8000 ? '精读版 · ' : '') + (b.ch || 0) + ' 字 · 约 ' + mins + ' 分钟读完全书';
   }
+  // 公平轮换：当天已定则固定不变；未推荐过的新书优先，其次最久未推荐
+  function pickFair(pool, key){
+    if (!pool.length) return [];
+    var K = 'xz_pick_' + key, log = {};
+    try { log = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { log = {}; }
+    var d0 = new Date();
+    var today = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
+    for (var s in log) if (log[s] === today) {
+      var hit = pool.filter(function(b){ return b.s === s; });
+      if (hit.length) return [hit[0]];
+    }
+    var scored = pool.map(function(b, i){
+      var d = log[b.s] || '';
+      return { b: b, age: d ? Math.max(0, (Date.parse(today) - Date.parse(d)) / 86400000) : 1e9, i: i };
+    });
+    scored.sort(function(x, y){ return y.age - x.age || (x.i - y.i); });
+    var top = scored.filter(function(x){ return x.age === scored[0].age; });
+    var pick = top[day % top.length].b;
+    log[pick.s] = today;
+    var ks = Object.keys(log).sort(function(a, b){ return Date.parse(log[b]) - Date.parse(log[a]); });
+    ks.slice(40).forEach(function(k){ delete log[k]; });
+    try { localStorage.setItem(K, JSON.stringify(log)); } catch (e) {}
+    return [pick];
+  }
   var deep = DATA.filter(function(b){ return b.ch >= 8000; });
   var shortp = DATA.filter(function(b){ return b.ch > 0 && b.ch <= 2500; });
   var mid = DATA.filter(function(b){ return b.ch > 2500 && b.ch < 8000; });
   box.innerHTML =
-      slot(deep, day, {k: '今日精读', href: '#toc'}, note) +
-      slot(shortp, day + 3, {k: '今日短读', href: ''}, note) +
-      slot(mid, day + 7, {k: '今日扩展', href: ''}, note);
+      slot(pickFair(deep, 'deep'), day, {k: '今日精读', href: '#toc'}, note) +
+      slot(pickFair(shortp, 'short'), day + 3, {k: '今日短读', href: ''}, note) +
+      slot(pickFair(mid, 'mid'), day + 7, {k: '今日扩展', href: ''}, note);
 }
 
 function near(kw){
